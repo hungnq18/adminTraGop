@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════════════
+   CHECKOUT PAGE STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Upload Box */
+.upload-box {
+    margin-right: 10px;
+    position: relative;
+}
+
+.upload-box:last-child {
+    margin-right: 0;
+}
+
+.upload-box .inputImage {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.upload-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.upload-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.upload-box button i {
+    margin-right: 5px;
+}
+
+.upload-box button p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Image Selected State */
+.upload-box button.image-selected {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+    color: #155724;
+}
+
+.upload-box button.image-selected i {
+    color: #28a745;
+}
+
+/* Checkout Form Enhancements */
+.checkout-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.checkout-primary-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.checkout-note {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+.checkout-note p,
+.checkout-note li {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+/* Form Control Focus */
+.checkout .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .upload-box {
+        margin-right: 5px;
+        margin-bottom: 10px;
+    }
+    
+    .upload-box button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .upload-box button p {
+        font-size: 12px;
+    }
+}
+
+

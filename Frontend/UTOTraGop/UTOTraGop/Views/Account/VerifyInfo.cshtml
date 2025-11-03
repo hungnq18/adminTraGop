@@ -1,0 +1,343 @@
+﻿@{
+    ViewBag.Title = "Xác minh thông tin";
+    var kycStatus = ViewBag.KYCStatus as dynamic;
+    bool hasKYC = kycStatus != null;
+    string status = kycStatus?.Status?.ToString() ?? "";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="checkout">
+        <div class="container">
+            @if (hasKYC)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="alert @(status == "Approved" ? "alert-success" : status == "Rejected" ? "alert-danger" : "alert-warning")">
+                            <h5>
+                                @if (status == "Approved")
+                                {
+                                    <i class="fas fa-check-circle"></i> <text>Đã xác minh thành công</text>
+                                }
+                                else if (status == "Rejected")
+                                {
+                                    <i class="fas fa-times-circle"></i> <text>Yêu cầu xác minh bị từ chối</text>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-clock"></i> <text>Đang chờ xác minh</text>
+                                }
+                            </h5>
+                            @if (status == "Rejected" && !string.IsNullOrEmpty(kycStatus.RejectReason))
+                            {
+                                <p class="mb-0"><strong>Lý do:</strong> @kycStatus.RejectReason</p>
+                            }
+                            @if (status == "Pending")
+                            {
+                                <p class="mb-0">Thông tin của bạn đang được xét duyệt. Chúng tôi sẽ thông báo kết quả trong vòng 24-48 giờ.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @* Error/Success Messages *@
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fa fa-exclamation-triangle"></i> @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (!hasKYC || status == "Rejected")
+            {
+                using (Html.BeginForm("VerifyInfo", "Account", FormMethod.Post, new { @class = "row", @id = "formVerifyInfo", @enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-7">
+                    <div class="primary-block mb-3">
+                        <div class="row px-2">
+                            <div class="checkout-primary-title col-12">
+                                Thông tin xác minh
+                            </div>
+                            
+                            <div class="form-group col-12">
+                                <div class="checkout-title">
+                                    Họ và tên đầy đủ<span class="primary-text">*</span>
+                                </div>
+                                <input class="form-control" placeholder="Nhập họ và tên đầy đủ" name="FullName" autocomplete="off" value="" required>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <div class="checkout-title">
+                                        Tên<span class="primary-text">*</span>
+                                    </div>
+                                    <input class="form-control" placeholder="Tên" name="FirstName" autocomplete="off" value="">
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <div class="checkout-title">
+                                        Họ<span class="primary-text">*</span>
+                                    </div>
+                                    <input class="form-control" placeholder="Họ" name="LastName" autocomplete="off" value="">
+                                </div>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Quốc gia/ Khu vực<span class="primary-text">*</span></div>
+                                <select class="form-control" name="Country" required>
+                                    <option value="VN" selected>Việt Nam</option>
+                                    <option value="CN">Trung Quốc</option>
+                                    <option value="TH">Thái Lan</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Địa chỉ<span class="primary-text">*</span></div>
+                                <input class="form-control" placeholder="Địa chỉ" name="Address" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Phường/xã<span class="primary-text">*</span></div>
+                                <input class="form-control" placeholder="Phường/xã" name="Ward" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Thị trấn / Thành phố<span class="primary-text">*</span></div>
+                                <input class="form-control" placeholder="Thị trấn / Thành phố" name="City" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Số điện thoại<span class="primary-text">*</span></div>
+                                <input class="form-control" placeholder="Số điện thoại" name="PhoneNumber" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Địa chỉ email<span class="primary-text">*</span></div>
+                                <input class="form-control" type="email" placeholder="Địa chỉ email" name="Email" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Số CMND / CCCD<span class="primary-text">*</span></div>
+                                <input class="form-control" placeholder="Số CMND / CCCD" name="IdentityCard" autocomplete="off" value="" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Ngày sinh<span class="primary-text">*</span></div>
+                                <input class="form-control" type="date" name="BirthDate" autocomplete="off" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Giới tính<span class="primary-text">*</span></div>
+                                <select class="form-control" name="Gender" required>
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="Male">Nam</option>
+                                    <option value="Female">Nữ</option>
+                                    <option value="Other">Khác</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Nghề nghiệp</div>
+                                <input class="form-control" placeholder="Nghề nghiệp" name="Occupation" autocomplete="off" value="">
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Nơi làm việc</div>
+                                <input class="form-control" placeholder="Nơi làm việc" name="Workplace" autocomplete="off" value="">
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Thu nhập hàng tháng</div>
+                                <select class="form-control" name="MonthlyIncome">
+                                    <option value="">Chọn mức thu nhập</option>
+                                    <option value="under-5m">Dưới 5 triệu</option>
+                                    <option value="5m-10m">5-10 triệu</option>
+                                    <option value="10m-20m">10-20 triệu</option>
+                                    <option value="20m-50m">20-50 triệu</option>
+                                    <option value="over-50m">Trên 50 triệu</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="primary-block mb-3">
+                        <div class="row px-2">
+                            <div class="checkout-primary-title col-12">
+                                Tải lên giấy tờ tùy thân
+                            </div>
+                            
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Ảnh mặt trước CMND/CCCD<span class="primary-text">*</span></div>
+                                <input class="form-control" type="file" name="FrontIdCard" accept="image/*" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Ảnh mặt sau CMND/CCCD<span class="primary-text">*</span></div>
+                                <input class="form-control" type="file" name="BackIdCard" accept="image/*" required>
+                            </div>
+
+                            <div class="form-group col-12">
+                                <div class="checkout-title">Ảnh chân dung (Selfie với CMND/CCCD)<span class="primary-text">*</span></div>
+                                <input class="form-control" type="file" name="SelfieWithId" accept="image/*" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" name="AgreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            Tôi xác nhận rằng tất cả thông tin đã cung cấp là chính xác và đồng ý với 
+                            @Html.ActionLink("điều khoản sử dụng", "Policy", "Home", null, new { @class = "primary-text" }) của UniMart.
+                        </label>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <input type="submit" value="Gửi thông tin xác minh" class="btn btn-gradient-modal-login" style="min-width: 250px;" />
+                    </div>
+                </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                    <div class="primary-block">
+                        <div class="checkout-primary-title">
+                            Hướng dẫn xác minh
+                        </div>
+                        
+                        <div class="verification-guide">
+                            <div class="guide-item">
+                                <i class="fa-solid fa-check-circle primary-text"></i>
+                                <div class="guide-content">
+                                    <h6>Thông tin chính xác</h6>
+                                    <p>Vui lòng cung cấp thông tin chính xác trùng khớp với giấy tờ tùy thân.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="guide-item">
+                                <i class="fa-solid fa-camera primary-text"></i>
+                                <div class="guide-content">
+                                    <h6>Chất lượng ảnh</h6>
+                                    <p>Ảnh phải rõ nét, đủ sáng, không bị mờ hoặc che khuất thông tin.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="guide-item">
+                                <i class="fa-solid fa-clock primary-text"></i>
+                                <div class="guide-content">
+                                    <h6>Thời gian xử lý</h6>
+                                    <p>Thông tin sẽ được xác minh trong vòng 24-48 giờ làm việc.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="guide-item">
+                                <i class="fa-solid fa-shield-alt primary-text"></i>
+                                <div class="guide-content">
+                                    <h6>Bảo mật thông tin</h6>
+                                    <p>Thông tin của bạn được bảo mật tuyệt đối theo chính sách của UniMart.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            }
+            else
+            {
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Thông tin KYC đã xác minh</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Họ tên:</strong> @(kycStatus.FullName ?? "")</p>
+                                        <p><strong>Số CMND/CCCD:</strong> @(kycStatus.IdentityNumber ?? "")</p>
+                                        <p><strong>Ngày sinh:</strong> @(kycStatus.DateOfBirth?.ToString("dd/MM/yyyy") ?? "")</p>
+                                        <p><strong>Giới tính:</strong> @(kycStatus.Gender ?? "")</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Số điện thoại:</strong> @(kycStatus.PhoneNumber ?? "")</p>
+                                        <p><strong>Email:</strong> @(kycStatus.Email ?? "")</p>
+                                        <p><strong>Địa chỉ:</strong> @(kycStatus.Address ?? "")</p>
+                                        <p><strong>Ngày xác minh:</strong> @(kycStatus.CreatedDate?.ToString("dd/MM/yyyy") ?? "")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .verification-guide {
+            padding: 20px;
+        }
+        
+        .guide-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .guide-item i {
+            font-size: 24px;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .guide-content h6 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .guide-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}
+

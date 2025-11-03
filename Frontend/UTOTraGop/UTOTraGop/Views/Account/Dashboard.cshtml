@@ -1,0 +1,276 @@
+﻿@{
+    ViewBag.Title = "Tổng quan tài khoản";
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin: 20px;">
+        <strong>Lỗi:</strong> @ViewBag.Error
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="main-content hiden-scroll-bar">
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="breadcrumb-custom mb-2 mb-0-m" style="padding: 10px 12px;">
+                    <div class="primary-block">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item"><a href="">Tổng quan tài khoản</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12">
+                <div class="product-list-doi-diem product-list-5 product-list-m-1 mt-2 mb-2">
+                    @{
+                        var balances = ViewBag.Balance as System.Collections.IEnumerable;
+                        var stats = ViewBag.Stats as dynamic;
+                        
+                        // ═══════════════════════════════════════════════════════════════
+                        // WALLET TYPES - Backend Enum_WalletType
+                        // ═══════════════════════════════════════════════════════════════
+                        // 0 = ViTienMat    - Tiền mặt (VNĐ) - Dùng để rút về ngân hàng
+                        // 1 = ViMuaHang    - Ví mua hàng (UP) - Dùng để mua sản phẩm đổi điểm
+                        // 2 = ViDiem       - Ví điểm - Hoa hồng, thưởng từ hệ thống
+                        // ═══════════════════════════════════════════════════════════════
+                        
+                        decimal cashBalance = 0;         // Ví tiền mặt (VNĐ)
+                        decimal pointsBalance = 0;       // Ví mua hàng (UP)
+                        decimal commissionBalance = 0;   // Ví điểm
+                        
+                        if (balances != null)
+                        {
+                            foreach (dynamic bal in balances)
+                            {
+                                // Backend trả về property "id" chứ không phải "walletType"
+                                if (bal.id == 0)  // Ví tiền mặt (VNĐ)
+                                {
+                                    cashBalance = bal.balance ?? 0;
+                                }
+                                else if (bal.id == 1)  // Ví mua hàng (UP - Points)
+                                {
+                                    pointsBalance = bal.balance ?? 0;
+                                }
+                                else if (bal.id == 2)  // Ví điểm (Commission)
+                                {
+                                    commissionBalance = bal.balance ?? 0;
+                                }
+                            }
+                        }
+                        
+                        // Stats từ Backend (hiện tại API chưa có)
+                        int totalReferrals = stats?.TotalReferrals ?? 0;
+                        decimal totalCommission = stats?.TotalCommission ?? 0;
+                        decimal totalSales = stats?.TotalSales ?? 0;
+                    }
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1">
+                                <div class="card-icon">
+                                    <i class="fa-solid fa-money-bill-wave primary-text"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase">ĐIỂM TIÊU DÙNG</h3>
+                            </div>
+                            <h4 class="card-value">@cashBalance.ToString("N0")đ</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1">
+                                <div class="card-icon">
+                                    <i class="fa-solid fa-wallet primary-text"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase">ĐIỂM MUA SẮM</h3>
+                            </div>
+                            <h4 class="card-value">@pointsBalance.ToString("N0") UP</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1">
+                                <div class="card-icon">
+                                    <i class="fa-solid fa-users-rays primary-text"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase">GIỚI THIỆU</h3>
+                            </div>
+                            <h4 class="card-value">@totalReferrals <span class="text-md">ID</span></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1">
+                                <div class="card-icon">
+                                    <i class="fa-solid fa-circle-dollar-to-slot primary-text"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase">HOA HỒNG</h3>
+                            </div>
+                            <h4 class="card-value">@commissionBalance.ToString("N0")đ</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1">
+                                <div class="card-icon">
+                                    <i class="fa-solid fa-money-bill-trend-up primary-text"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase">DOANH SỐ</h3>
+                            </div>
+                            <h4 class="card-value">@totalSales.ToString("N0")đ</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card mb-2" style="position: relative">
+                    <input value="http://utotragop.vn/r/@(User.Identity.IsAuthenticated ? User.Identity.Name : "user")" class="form-control" readonly />
+                    <button
+                        text="http://utotragop.vn/r/@(User.Identity.IsAuthenticated ? User.Identity.Name : "user")"
+                        class="btn primary-button m-0 justify-content-center copy"
+                        style="position: absolute; right: 0px; top: 0px; width: 80px">
+                        Copy
+                    </button>
+                    <i
+                        class="fa fa-qrcode"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modelQRCode"
+                        style="position: absolute; right: 85px; top: 3px; font-size: 32px; cursor: pointer;">
+                    </i>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-column">
+            <a href="@Url.Action("Finance", "Account")">
+                <button class="primary-button-flat button-table btn-xs">
+                    Lịch sử giao dịch
+                </button>
+            </a>
+            <div
+                class="dataTables_wrapper card card-block card-stretch card-height rtl-mode"
+                style="overflow-y: auto">
+                <table class="table">
+                    <thead>
+                        <tr class="data-item data-head">
+                            <th class="data-col">Thời gian</th>
+                            <th class="data-col">Mã giao dịch</th>
+                            <th class="data-col">Người gửi / Người nhận</th>
+                            <th class="data-col">Số tiền</th>
+                            <th class="data-col">Tài khoản UTO</th>
+                            <th class="data-col">Trạng thái</th>
+                            <th class="data-col">Loại</th>
+                            <th class="data-col">Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var transactions = ViewBag.Transactions as IEnumerable<dynamic>;
+                            
+                            if (transactions != null && transactions.Any())
+                            {
+                                foreach (var trans in transactions)
+                                {
+                                    <tr class="data-content">
+                                        <td class="data-col">@(trans.DateCreate?.ToString("dd/MM/yyyy") ?? "")</td>
+                                        <td class="data-col">@(trans.Code ?? "")</td>
+                                        <td class="data-col">@(trans.UserIdIncurred ?? "")</td>
+                                        <td class="data-col">@((trans.Amount ?? 0).ToString("N0"))đ</td>
+                                        <td class="data-col">
+                                            @if (trans.WalletType == 0)
+                                            {
+                                                <text>Điểm tiêu dùng</text>
+                                            }
+                                            else if (trans.WalletType == 1)
+                                            {
+                                                <text>Điểm mua sắm</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Khác</text>
+                                            }
+                                        </td>
+                                        <td class="data-col">
+                                            @if (trans.Status == true)
+                                            {
+                                                <text>Hoàn thành</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Đang xử lý</text>
+                                            }
+                                        </td>
+                                        <td class="data-col">
+                                            @if (trans.TransactionType == 0)
+                                            {
+                                                <text>Nạp tiền</text>
+                                            }
+                                            else if (trans.TransactionType == 1)
+                                            {
+                                                <text>Rút tiền</text>
+                                            }
+                                            else if (trans.TransactionType == 2)
+                                            {
+                                                <text>Chuyển tiền</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Khác</text>
+                                            }
+                                        </td>
+                                        <td class="data-col"></td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr class="data-content">
+                                    <td colspan="8" class="data-col text-center" style="padding: 30px;">
+                                        <i class="fa fa-inbox" style="font-size: 48px; color: #ddd; display: block; margin-bottom: 10px;"></i>
+                                        <p style="color: #999; margin: 0;">Chưa có giao dịch nào</p>
+                                        <small style="color: #bbb;">Lịch sử giao dịch sẽ hiển thị ở đây khi bạn thực hiện giao dịch</small>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                        </div>
+                    </div>
+        <div>
+            <div class="pagination-container">
+                <ul class="pagination">
+                    <li class="PagedList-skipToPrevious disabled"><a rel="prev">&lt;</a></li>
+                    <li class="PagedList-skipToNext disabled"><a rel="next">&gt;</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Copy functionality
+            $('.copy').on('click', function() {
+                var text = $(this).attr('text');
+                navigator.clipboard.writeText(text).then(function() {
+                    alert('Đã copy link giới thiệu!');
+                }).catch(function(err) {
+                    console.error('Copy failed', err);
+                });
+            });
+        });
+    </script>
+}
+

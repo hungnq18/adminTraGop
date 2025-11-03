@@ -1,0 +1,236 @@
+﻿@{
+    ViewBag.Title = "Hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tragop-container">
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-row-top">
+            <div class="filter-group-inline">
+                <label>Tìm khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="Tìm khóa" />
+            </div>
+            <div class="filter-group-inline">
+                <label>Văn phòng</label>
+                <select class="form-control" id="filterOffice">
+                    <option value="">Văn phòng</option>
+                    <option value="VP A">VP A</option>
+                    <option value="VP B">VP B</option>
+                </select>
+            </div>
+            <div class="filter-group-inline">
+                <label>Trả cả văn phòng</label>
+                <select class="form-control" id="filterAllOffice">
+                    <option value="">Trả cả văn phòng</option>
+                </select>
+            </div>
+            <div class="filter-group-inline">
+                <label>Trạng thái thanh toán</label>
+                <select class="form-control" id="filterPaymentStatus">
+                    <option value="">Trạng thái thanh toán</option>
+                    <option value="Chưa thanh toán">Chưa thanh toán</option>
+                    <option value="Đã thanh toán">Đã thanh toán</option>
+                </select>
+            </div>
+            <div class="filter-group-inline">
+                <label>Tìm theo ngày/tháng</label>
+                <select class="form-control" id="filterDate">
+                    <option value="">Tìm theo ngày/tháng</option>
+                </select>
+            </div>
+            <div class="filter-group-inline">
+                <label>Kỳ thanh toán</label>
+                <input type="text" class="form-control" id="filterPeriod" placeholder="Kỳ thanh toán" />
+            </div>
+            <button type="button" class="btn btn-search" onclick="searchRecords()">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
+            <button type="button" class="btn btn-download" onclick="downloadFile()">
+                <i class="fas fa-download"></i> Tải file
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-container">
+        <table class="table table-bordered" id="tragopTable">
+            <thead>
+                <tr>
+                    <th>Tên khách hàng</th>
+                    <th>Văn phòng</th>
+                    <th>Mã hợp đồng</th>
+                    <th>Số tiền cần thu</th>
+                    <th>Hạn thanh toán</th>
+                    <th>Trạng thái thanh toán</th>
+                    <th>Trạng thái giao nhắc</th>
+                    <th>Lần nhắc nhở gần nhất</th>
+                    <th>Ghi chú VP</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nguyễn Văn A</td>
+                    <td>VP A</td>
+                    <td>HD001</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-blue">Chưa thanh toán</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>08/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn B</td>
+                    <td>VP B</td>
+                    <td>HD002</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn C</td>
+                    <td>VP A</td>
+                    <td>HD003</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-red">Chưa</span></td>
+                    <td><span class="badge badge-red">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn D</td>
+                    <td>VP B</td>
+                    <td>HD004</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-red">Trễ hạn</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td>Khách hàm nộp bổ trễ 2 ngày</td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn D</td>
+                    <td>VP B</td>
+                    <td>HD005</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-red">Trễ hạn</span></td>
+                    <td><span class="badge badge-red">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn F</td>
+                    <td>VP A</td>
+                    <td>HD006</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-green">Đã thanh toán</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn G</td>
+                    <td>VP B</td>
+                    <td>HD007</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-green">Đã thanh toán</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn H</td>
+                    <td>VP A</td>
+                    <td>HD008</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-green">Đã thanh toán</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn I</td>
+                    <td>VP A</td>
+                    <td>HD009</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="badge badge-green">Đã thanh toán</span></td>
+                    <td><span class="badge badge-green">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="pagination-container">
+            <nav>
+                <ul class="pagination">
+                    <li class="page-item disabled"><a class="page-link" href="#">&lt;</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">&gt;</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleSelectAll() {
+    const selectAll = document.getElementById('selectAll');
+    const checkboxes = document.querySelectorAll('.record-checkbox');
+    checkboxes.forEach(cb => cb.checked = selectAll.checked);
+}
+
+function searchRecords() {
+    console.log('Searching...');
+}
+
+function clearFilters() {
+    document.getElementById('filterKeyword').value = '';
+    document.getElementById('filterFromDate').value = '2020-01-01';
+    document.getElementById('filterToDate').value = '2025-12-31';
+    document.getElementById('filterVP').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterPayment').value = '';
+}
+
+function approveSelected() {
+    const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+    if (checkboxes.length === 0) {
+        alert('Vui lòng chọn ít nhất một hồ sơ');
+        return;
+    }
+    if (confirm('Bạn có chắc chắn muốn duyệt ' + checkboxes.length + ' hồ sơ đã chọn?')) {
+        alert('Đã duyệt hồ sơ thành công');
+    }
+}
+
+function sendReminder() {
+    const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+    if (checkboxes.length === 0) {
+        alert('Vui lòng chọn ít nhất một hồ sơ');
+        return;
+    }
+    if (confirm('Bạn có chắc chắn muốn gửi nhắc nhở cho ' + checkboxes.length + ' khách hàng?')) {
+        alert('Đã gửi nhắc nhở thành công');
+    }
+}
+
+function printCurrent() {
+    window.print();
+}
+
+function viewDetails(id) {
+    window.location.href = '@Url.Action("InstallmentDetail", "Orders")?id=' + id;
+}
+</script>

@@ -1,0 +1,212 @@
+﻿@{
+    ViewBag.Title = "Trang chủ Admin - UTOTraGop";
+}
+
+<div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);">
+    <!-- Welcome Banner -->
+    <div class="container-fluid">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            <div class="me-3">
+                                <img src="~/Content/img/unilucky.png" class="img-fluid" style="height: 60px;" alt="UTOTraGop">
+                            </div>
+                            <div>
+                                <h2 class="card-title mb-1">Chào mừng đến với Trang quản trị UTOTraGop</h2>
+                                <p class="card-text mb-0">Hệ thống quản lý đơn hàng trả góp, sỉ và đổi điểm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Đơn hàng trả góp
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">1,240</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Đơn hàng sỉ
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">856</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Đơn hàng đổi điểm
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">432</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-coins fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Doanh thu tháng
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">2.4 tỷ VNĐ</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Quản lý đơn hàng</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            @Html.ActionLink("Quản lý đơn hàng trả góp", "TraGop", "Orders", null, new { @class = "btn btn-gradient-modal-login mb-2" })
+                            @Html.ActionLink("Quản lý đơn hàng sỉ", "GiaSi", "Orders", null, new { @class = "btn btn-gradient-modal-signin mb-2" })
+                            @Html.ActionLink("Quản lý đơn hàng đổi điểm", "DoiDiem", "Orders", null, new { @class = "btn btn-outline-primary mb-2" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Quản lý sản phẩm</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            @Html.ActionLink("Sản phẩm trả góp", "TraGop", "Products", null, new { @class = "btn btn-gradient-modal-login mb-2" })
+                            @Html.ActionLink("Sản phẩm giá sỉ", "GiaSi", "Products", null, new { @class = "btn btn-gradient-modal-signin mb-2" })
+                            @Html.ActionLink("Sản phẩm đổi điểm", "DoiDiem", "Products", null, new { @class = "btn btn-outline-primary mb-2" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-success">Báo cáo & Thống kê</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            @Html.ActionLink("Thống kê tài chính", "Index", "Statistics", null, new { @class = "btn btn-success mb-2" })
+                            @Html.ActionLink("Báo cáo đơn hàng", "Orders", "Statistics", null, new { @class = "btn btn-outline-success mb-2" })
+                            @Html.ActionLink("Thống kê tổng hợp", "Financial", "Statistics", null, new { @class = "btn btn-outline-success mb-2" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hoạt động gần đây</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Thời gian</th>
+                                        <th>Loại đơn hàng</th>
+                                        <th>Mã giao dịch</th>
+                                        <th>Khách hàng</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>02/10/2025 10:30</td>
+                                        <td><span class="badge bg-primary">Trả góp</span></td>
+                                        <td class="text-orange">TG123456</td>
+                                        <td>Nguyễn Văn A</td>
+                                        <td><span class="badge bg-success">Được duyệt</span></td>
+                                        <td><a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>02/10/2025 09:15</td>
+                                        <td><span class="badge bg-success">Sỉ</span></td>
+                                        <td class="text-orange">SI789123</td>
+                                        <td>Trần Thị B</td>
+                                        <td><span class="badge bg-warning">Chờ duyệt</span></td>
+                                        <td><a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>02/10/2025 08:45</td>
+                                        <td><span class="badge bg-info">Đổi điểm</span></td>
+                                        <td class="text-orange">DD456789</td>
+                                        <td>Lê Văn C</td>
+                                        <td><span class="badge bg-success">Hoàn thành</span></td>
+                                        <td><a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add any dashboard-specific JavaScript here
+        $(document).ready(function() {
+            // Initialize dashboard functionality
+            console.log('Admin Dashboard loaded');
+        });
+    </script>
+}

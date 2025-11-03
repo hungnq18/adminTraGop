@@ -1,0 +1,290 @@
+/* ==========================================================================
+   MOBILE RESPONSIVE CSS SUMMARY - Admin Panel
+   Quick reference for mobile-specific styles added to base.css
+   ========================================================================== */
+
+/* 
+ * BREAKPOINTS USED:
+ * - 992px: Tablet (sidebar becomes off-canvas)
+ * - 768px: Mobile (compact layout)
+ * - 576px: Small mobile (further optimizations)
+ * - 480px: Extra small devices
+ * - 375px: Very small devices
+ */
+
+/* ==========================================================================
+   1. TABLET & BELOW (max-width: 992px)
+   ========================================================================== */
+
+/* Main layout changes to accommodate off-canvas sidebar */
+.admin-wrapper { flex-direction: column; }
+.admin-sidebar { 
+    width: 100%;
+    position: fixed;
+    transform: translateX(-100%);
+    z-index: 9999;
+}
+.admin-sidebar.show { transform: translateX(0); }
+.admin-content { margin-left: 0; width: 100%; }
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+    display: block !important;
+    background: #c41e3a;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+/* Sidebar overlay for closing menu */
+.sidebar-overlay { 
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+.sidebar-overlay.show { display: block; }
+
+/* ==========================================================================
+   2. MOBILE (max-width: 768px)
+   ========================================================================== */
+
+/* Header adjustments */
+.admin-header { 
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.admin-header h1 { font-size: 18px; }
+.admin-user { font-size: 12px; }
+
+/* Sidebar sizing */
+.admin-sidebar { width: 280px; }
+.admin-nav a { padding: 12px 15px; font-size: 14px; }
+
+/* Stats cards */
+.stats-card { 
+    padding: 20px;
+    margin-bottom: 12px;
+}
+.stats-card h3 { font-size: 26px; }
+.stats-card p { font-size: 12px; }
+
+/* Forms */
+.filter-section { padding: 15px; }
+.filter-section .form-control { padding: 8px 12px; }
+.btn-search { width: 100%; padding: 10px; }
+
+/* Tables */
+.table { 
+    font-size: 12px;
+    min-width: 600px; /* Forces horizontal scroll */
+}
+.table th, .table td { padding: 10px 8px; }
+
+/* Buttons */
+.btn { 
+    font-size: 13px;
+    padding: 8px 15px;
+}
+
+/* ==========================================================================
+   3. SMALL MOBILE (max-width: 576px)
+   ========================================================================== */
+
+/* Header further compressed */
+.admin-header h1 { font-size: 16px; }
+.admin-user span { display: none; } /* Hide username text */
+.admin-user i.fa-user-circle { font-size: 20px; }
+
+/* Sidebar smaller */
+.admin-sidebar { width: 260px; }
+.admin-brand { padding: 15px 12px; }
+.logo-wrapper img { max-width: 80px; }
+
+/* Navigation smaller */
+.admin-nav a { padding: 10px 12px; }
+.admin-nav i { width: 18px; font-size: 14px; }
+.admin-nav .nav-text { font-size: 12px; }
+.admin-nav .submenu a { padding: 8px 12px 8px 40px; font-size: 11px; }
+
+/* Stats cards more compact */
+.stats-card { padding: 15px; }
+.stats-card h3 { font-size: 24px; }
+.stats-card p { font-size: 11px; }
+
+/* Forms compact */
+.filter-section { padding: 12px; }
+.filter-section .form-control { font-size: 13px; padding: 6px 10px; }
+
+/* Tables very compact */
+.table { font-size: 11px; min-width: 550px; }
+.table th, .table td { padding: 8px 6px; }
+.table .btn { padding: 4px 8px; font-size: 11px; }
+
+/* Modals */
+.modal-dialog { margin: 10px; }
+.modal-body { padding: 15px; }
+
+/* Breadcrumb scrollable */
+.breadcrumb-custom { 
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. EXTRA SMALL (max-width: 480px)
+   ========================================================================== */
+
+.admin-sidebar { width: 240px; }
+.admin-header h1 { font-size: 14px; }
+.stats-card h3 { font-size: 20px; }
+.table { font-size: 10px; min-width: 500px; }
+
+/* ==========================================================================
+   5. VERY SMALL (max-width: 375px)
+   ========================================================================== */
+
+.stats-card { padding: 12px; }
+.stats-card h3 { font-size: 18px; }
+.stats-card p { font-size: 9px; }
+.btn { font-size: 12px; padding: 6px 12px; }
+
+/* ==========================================================================
+   6. LANDSCAPE ORIENTATION
+   ========================================================================== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    .admin-sidebar { width: 240px; }
+    .admin-nav a { padding: 8px 12px; }
+    .stats-card { padding: 15px; }
+}
+
+/* ==========================================================================
+   7. UTILITY CLASSES
+   ========================================================================== */
+
+/* Show/hide based on screen size */
+.mobile-only { display: none !important; }
+.desktop-only { display: block !important; }
+
+@media (max-width: 768px) {
+    .mobile-only { display: block !important; }
+    .desktop-only { display: none !important; }
+    .mobile-inline { display: inline-block !important; }
+    .mobile-flex { display: flex !important; }
+}
+
+/* ==========================================================================
+   8. TOUCH ENHANCEMENTS
+   ========================================================================== */
+
+/* Touch-friendly minimum sizes */
+@media (max-width: 768px) {
+    a, button, .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Touch device specific */
+.touch-device a,
+.touch-device button,
+.touch-device .btn {
+    -webkit-tap-highlight-color: rgba(196, 30, 58, 0.2);
+}
+
+.touch-device .touching {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+/* Prevent body scroll when menu open */
+body.menu-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+}
+
+/* ==========================================================================
+   9. MOBILE-SPECIFIC ENHANCEMENTS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Stack detail grids */
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    /* Full width form rows */
+    .form-row > *,
+    .row.g-3 > * {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    /* Larger checkboxes */
+    .form-check-input {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+    
+    /* Better button groups */
+    .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    /* Compact alerts */
+    .alert {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+/* ==========================================================================
+   10. PRINT STYLES
+   ========================================================================== */
+
+@media print {
+    .admin-sidebar,
+    .admin-header,
+    .mobile-menu-toggle,
+    .sidebar-overlay,
+    .btn,
+    .filter-section {
+        display: none !important;
+    }
+    
+    .admin-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   NOTES:
+   
+   - All measurements use relative units where possible (rem, em, %)
+   - Touch targets are minimum 44px for accessibility
+   - Animations use GPU acceleration (transform, opacity)
+   - Sidebar uses transform for smooth hardware-accelerated sliding
+   - Tables maintain minimum width and scroll horizontally
+   - Forms stack vertically on mobile for better UX
+   - JavaScript in _Layout.cshtml handles menu toggle and interactions
+   
+   JAVASCRIPT DEPENDENCIES:
+   - jQuery (already included in project)
+   - Mobile menu toggle script in _Layout.cshtml
+   - Touch detection and enhancement script
+   
+   ========================================================================== */

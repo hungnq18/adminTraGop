@@ -1,0 +1,249 @@
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+}
+
+<div class="products-list-container">
+    <!-- Header with Search and Add Button -->
+    <div class="products-list-header">
+        <div class="search-section">
+            <label>Từ khóa</label>
+            <div class="search-input-group">
+                <input type="text" class="form-control" id="searchKeyword" placeholder="Tên sản phẩm" />
+                <button type="button" class="btn btn-info" onclick="searchProducts()">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+            </div>
+        </div>
+        <a href="@Url.Action("Create", "Products")" class="btn btn-success btn-add-product">
+            <i class="fas fa-plus"></i> Thêm sản phẩm
+        </a>
+    </div>
+    
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+        <!-- Sample Products - Replace with dynamic data -->
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+                <span class="product-badge">NEW</span>
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Vitalonge Ultra - Nước cốt nhàu đặc</h3>
+                <p class="product-price">685,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(1)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(1)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">VitaNoni Enzyme 10PLUS</h3>
+                <p class="product-price">2,000,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(2)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(2)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">NANO CURCUMIN 3C EXTRA</h3>
+                <p class="product-price">825,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(3)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(3)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+                <span class="product-badge badge-sale">SALE</span>
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Dầu xả thảo dược Vieat Life 300ml</h3>
+                <p class="product-price">330,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(4)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(4)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Mật ong khoái Nguyên Sạch - Rừng Sơn La chai 1 lít</h3>
+                <p class="product-price">1,000,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(5)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(5)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">Mật ong khoái - Rừng Tây Bắc chai 300ml</h3>
+                <p class="product-price">550,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(6)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(6)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">COMBO Quantum Noni (bàu trình 3 hộp)</h3>
+                <p class="product-price">1,254,000 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(7)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(7)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-card-header">
+                <input type="checkbox" class="product-checkbox" />
+            </div>
+            <div class="product-image">
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">COMBO Nước cốt nhàu tiểu trình 3 hộp</h3>
+                <p class="product-price">1,852,500 đ</p>
+            </div>
+            <div class="product-actions">
+                <button class="btn-action btn-edit" onclick="editProduct(8)">
+                    <i class="fas fa-edit"></i> Sửa
+                </button>
+                <button class="btn-action btn-delete" onclick="deleteProduct(8)">
+                    <i class="fas fa-trash"></i> Xóa
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load products on page load
+        $(document).ready(function() {
+            loadProducts();
+        });
+        
+        function loadProducts() {
+            // TODO: Implement AJAX call to load products from database
+            // For now, using sample HTML data above
+            console.log('Products loaded');
+        }
+        
+        function searchProducts() {
+            var keyword = $('#searchKeyword').val();
+            // TODO: Implement search functionality
+            console.log('Searching for: ' + keyword);
+        }
+        
+        function editProduct(id) {
+            window.location.href = '@Url.Action("Edit", "Products")/' + id;
+        }
+        
+        function deleteProduct(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
+                $.ajax({
+                    url: '@Url.Action("Delete", "Products")/' + id,
+                    type: 'POST',
+                    data: { 
+                        id: id,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() 
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            alert('Xóa sản phẩm thành công!');
+                            loadProducts();
+                        } else {
+                            alert('Lỗi: ' + response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('Có lỗi xảy ra khi xóa sản phẩm');
+                    }
+                });
+            }
+        }
+        
+        // Select all checkbox functionality
+        $(document).on('change', '.product-checkbox', function() {
+            // TODO: Implement bulk actions
+        });
+    </script>
+}

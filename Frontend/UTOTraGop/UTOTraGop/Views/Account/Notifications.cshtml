@@ -1,0 +1,255 @@
+﻿@{
+    ViewBag.Title = "Thông báo";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="container">
+    @{
+        var notifications = ViewBag.Notifications as IEnumerable<dynamic>;
+        int totalCount = ViewBag.TotalCount ?? 0;
+    }
+    
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h1>Thông báo</h1>
+            <p style="color: #666;">Xem các thông báo và cập nhật mới nhất</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Tất cả thông báo (@totalCount)</h5>
+                    <button class="btn primary-button btn-sm">Đánh dấu đã đọc tất cả</button>
+                </div>
+                <div class="card-body p-0">
+                    @if (notifications != null && notifications.Any())
+                    {
+                        int index = 0;
+                        foreach (var notif in notifications)
+                        {
+                            index++;
+                            string bgClass = index % 2 == 0 ? "bg-light" : "";
+                            string borderClass = index < notifications.Count() ? "border-bottom" : "";
+                            
+                            <div class="d-flex align-items-start p-3 @bgClass @borderClass">
+                                <div class="me-3">
+                                    @if (notif.Type == "Order")
+                                    {
+                                        <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--primary-color);">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </div>
+                                    }
+                                    else if (notif.Type == "Payment")
+                                    {
+                                        <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #ff9800;">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                    }
+                                    else if (notif.Type == "Promotion")
+                                    {
+                                        <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #2196f3;">
+                                            <i class="fas fa-gift"></i>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #4caf50;">
+                                            <i class="fas fa-bell"></i>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="mb-1">@(notif.Title ?? "Thông báo")</h6>
+                                            <p class="text-muted mb-1">@(notif.Message ?? "")</p>
+                                            <small class="text-muted">@(notif.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "")</small>
+                                        </div>
+                                        @if (notif.IsRead == false)
+                                        {
+                                            <span class="badge" style="background-color: var(--primary-color); color: white;">Mới</span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(notif.Link))
+                                    {
+                                        <div class="mt-2">
+                                            <a href="@notif.Link" class="btn second-button btn-sm">Xem chi tiết</a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        for (int i = 1; i <= 8; i++)
+                    {
+                        <div class="d-flex align-items-start p-3 @(i % 2 == 0 ? "bg-light" : "") @(i < 8 ? "border-bottom" : "")">
+                            <div class="me-3">
+                                @if (i % 4 == 1)
+                                {
+                                    <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--primary-color);">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                }
+                                else if (i % 4 == 2)
+                                {
+                                    <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #4caf50;">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                }
+                                else if (i % 4 == 3)
+                                {
+                                    <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #ff9800;">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: #2196f3;">
+                                        <i class="fas fa-gift"></i>
+                                    </div>
+                                }
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            @if (i % 4 == 1)
+                                            {
+                                                <text>Đơn hàng mới được tạo</text>
+                                            }
+                                            else if (i % 4 == 2)
+                                            {
+                                                <text>Đơn hàng được xác nhận</text>
+                                            }
+                                            else if (i % 4 == 3)
+                                            {
+                                                <text>Nhắc nhở thanh toán</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Ưu đãi đặc biệt</text>
+                                            }
+                                        </h6>
+                                        <p class="text-muted mb-1">
+                                            @if (i % 4 == 1)
+                                            {
+                                                <text>Đơn hàng #UTG00@(i.ToString("D3")) đã được tạo thành công với tổng giá trị @((20000000 + i * 2000000).ToString("N0")) VND.</text>
+                                            }
+                                            else if (i % 4 == 2)
+                                            {
+                                                <text>Đơn hàng #UTG00@(i.ToString("D3")) đã được xác nhận và đang chuẩn bị giao hàng.</text>
+                                            }
+                                            else if (i % 4 == 3)
+                                            {
+                                                <text>Kỳ thanh toán cho đơn hàng #UTG00@(i.ToString("D3")) sẽ đến hạn vào @(DateTime.Now.AddDays(7).ToString("dd/MM/yyyy")).</text>
+                                            }
+                                            else
+                                            {
+                                                <text>Giảm giá @(10 + i * 5)% cho tất cả sản phẩm iPhone. Áp dụng đến hết @(DateTime.Now.AddDays(30).ToString("dd/MM/yyyy")).</text>
+                                            }
+                                        </p>
+                                        <small class="text-muted">@(DateTime.Now.AddHours(-i * 2).ToString("dd/MM/yyyy HH:mm"))</small>
+                                    </div>
+                                    @if (i <= 3)
+                                    {
+                                        <span class="badge" style="background-color: var(--primary-color); color: white;">Mới</span>
+                                    }
+                                </div>
+                                @if (i % 4 == 1 || i % 4 == 2)
+                                {
+                                    <div class="mt-2">
+                                        <a href="@Url.Action("Details", "Order", new { id = i })" class="btn second-button btn-sm">Xem chi tiết</a>
+                                    </div>
+                                }
+                                else if (i % 4 == 3)
+                                {
+                                    <div class="mt-2">
+                                        <button class="btn btn-sm" style="background-color: #ff9800; color: white; border: none;">Thanh toán ngay</button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="mt-2">
+                                        <a href="@Url.Action("Index", "Product")" class="btn btn-sm" style="background-color: #4caf50; color: white; border: none;">Mua ngay</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-container mt-4">
+                <ul class="pagination">
+                    <li class="PagedList-skipToPrevious disabled"><a rel="prev">&lt;</a></li>
+                    <li class="active"><a>1</a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#">3</a></li>
+                    <li class="PagedList-skipToNext"><a rel="next" href="#">&gt;</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Notification Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Cài đặt thông báo</h6>
+                </div>
+                <div class="card-body">
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="orderNotif" checked>
+                        <label class="form-check-label" for="orderNotif">
+                            Thông báo đơn hàng
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="paymentNotif" checked>
+                        <label class="form-check-label" for="paymentNotif">
+                            Nhắc nhở thanh toán
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="promotionNotif" checked>
+                        <label class="form-check-label" for="promotionNotif">
+                            Thông báo khuyến mãi
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="emailNotif">
+                        <label class="form-check-label" for="emailNotif">
+                            Gửi email thông báo
+                        </label>
+                    </div>
+                    <button class="btn primary-button w-100">Lưu cài đặt</button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">Thống kê</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h5 style="color: var(--primary-color);">3</h5>
+                            <small class="text-muted">Chưa đọc</small>
+                        </div>
+                        <div class="col-6">
+                            <h5 style="color: #000;">15</h5>
+                            <small class="text-muted">Đã đọc</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>

@@ -1,0 +1,373 @@
+﻿@{
+    ViewBag.Title = "Hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="installment-container">
+    <div class="installment-filter">
+        <div class="filter-row-main">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+            </div>
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-12-31" />
+            </div>
+            <div class="filter-item">
+                <label>VP phụ trách</label>
+                <select class="form-control" id="filterVPManager">
+                    <option value="">Tất cả</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Trạng thái hồ sơ</label>
+                <select class="form-control" id="filterStatus">
+                    <option value="">Tất cả</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Tình trạng thanh toán</label>
+                <select class="form-control" id="filterPaymentStatus">
+                    <option value="">Tất cả</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-actions">
+            <button class="btn-filter"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-clear"><i class="fas fa-times"></i> Xóa lọc</button>
+            <button class="btn-export"><i class="fas fa-file-excel"></i> Xuất file</button>
+            <button class="btn-print"><i class="fas fa-print"></i> In đơn đã chọn</button>
+            <button class="btn-print-page"><i class="fas fa-print"></i> In trang hiện tại</button>
+        </div>
+    </div>
+    <div class="installment-table-wrapper">
+        <table class="installment-table">
+            <thead>
+                <tr>
+                    <th width="50"><input type="checkbox" id="selectAll" /></th>
+                    <th>Ngày lập</th>
+                    <th>Tên khách hàng</th>
+                    <th>Trạng thái</th>
+                    <th>VP phụ trách</th>
+                    <th>Giá trị<br />hợp đồng</th>
+                    <th>Trả trước</th>
+                    <th>Tiền hợp đồng</th>
+                    <th>Tình trạng thanh toán</th>
+                    <th>Số tiền<br />đã trả</th>
+                    <th>Còn lại</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="status-label status-active">Đang hoạt động</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td class="text-right">
+                        <div class="progress-wrapper">
+                            <span class="progress-text">50.0% (6/12)</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+                        </div>
+                    </td>
+                    <td><span class="payment-status payment-ontime">Đúng hạn</span></td>
+                    <td class="text-right">14.000.000</td>
+                    <td class="text-right">11.000.000</td>
+                    <td><select class="action-dropdown" onchange="handleInstallmentAction(this, 'HD001')">
+                        <option value="">Hành động</option>
+                        <option value="view">Xem chi tiết</option>
+                        <option value="duyet">Duyệt hợp đồng</option>
+                        <option value="gui-nhac-nho">Gửi nhắc nhở</option>
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="status-label status-active">Đang hoạt động</span></td>
+                    <td></td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right"></td>
+                    <td class="text-right">
+                        <div class="progress-wrapper">
+                            <span class="progress-text">0.0% (0/12)</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        </div>
+                    </td>
+                    <td><span class="payment-status payment-ontime">Đúng hạn</span></td>
+                    <td class="text-right">0</td>
+                    <td class="text-right">0</td>
+                    <td><select class="action-dropdown" onchange="handleInstallmentAction(this, 'HD002')">
+                        <option value="">Hành động</option>
+                        <option value="view">Xem chi tiết</option>
+                        <option value="duyet">Duyệt hợp đồng</option>
+                        <option value="gui-nhac-nho">Gửi nhắc nhở</option>
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="status-label status-completed">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">23.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td class="text-right">
+                        <div class="progress-wrapper">
+                            <span class="progress-text">50.0% (6/12)</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+                        </div>
+                    </td>
+                    <td><span class="payment-status payment-late">Trễ hạn (3%)</span></td>
+                    <td class="text-right">14.000.000</td>
+                    <td class="text-right">11.000.000</td>
+                    <td><select class="action-dropdown" onchange="handleInstallmentAction(this, 'HD003')">
+                        <option value="">Hành động</option>
+                        <option value="view">Xem chi tiết</option>
+                        <option value="duyet">Duyệt hợp đồng</option>
+                        <option value="gui-nhac-nho">Gửi nhắc nhở</option>
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" /></td>
+                    <td>12/07/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="status-label status-completed">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td class="text-right">
+                        <div class="progress-wrapper">
+                            <span class="progress-text">50.0% (6/12)</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+                        </div>
+                    </td>
+                    <td><span class="payment-status payment-late">Trễ hạn (3%)</span></td>
+                    <td class="text-right">18.000.000</td>
+                    <td class="text-right">0</td>
+                    <td><select class="action-dropdown" onchange="handleInstallmentAction(this, 'HD004')">
+                        <option value="">Hành động</option>
+                        <option value="view">Xem chi tiết</option>
+                        <option value="duyet">Duyệt hợp đồng</option>
+                        <option value="gui-nhac-nho">Gửi nhắc nhở</option>
+                    </select></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-wrapper">
+        <div class="pagination">
+            <button class="page-btn" disabled>&lt;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">&gt;</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirmModal" class="confirm-modal-overlay">
+    <div class="confirm-modal-box">
+        <div class="confirm-modal-content">
+            <p id="confirmMessage">Hiển thị confirm message ở top-center của màn hình đang thao tác</p>
+            <div class="confirm-modal-actions">
+                <button class="btn-confirm-ok" id="btnConfirmOk">OK</button>
+                <button class="btn-confirm-cancel" id="btnConfirmCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Confirmation Modal Styles */
+.confirm-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 100px;
+}
+
+.confirm-modal-overlay.show {
+    display: flex;
+}
+
+.confirm-modal-box {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 400px;
+    max-width: 500px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.confirm-modal-content {
+    padding: 25px;
+}
+
+.confirm-modal-content p {
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-confirm-ok {
+    padding: 8px 24px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-confirm-ok:hover {
+    background: #1557b0;
+}
+
+.btn-confirm-cancel {
+    padding: 8px 24px;
+    background: #f1f3f4;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn-confirm-cancel:hover {
+    background: #e0e0e0;
+}
+</style>
+
+<script>
+    let confirmCallback = null;
+
+    // Show confirmation modal
+    function showConfirmDialog(message, onConfirm) {
+        document.getElementById('confirmMessage').textContent = message;
+        document.getElementById('confirmModal').classList.add('show');
+        confirmCallback = onConfirm;
+    }
+
+    // Hide confirmation modal
+    function hideConfirmDialog() {
+        document.getElementById('confirmModal').classList.remove('show');
+        confirmCallback = null;
+    }
+
+    // OK button handler
+    document.getElementById('btnConfirmOk').addEventListener('click', function() {
+        if (confirmCallback) {
+            confirmCallback();
+        }
+        hideConfirmDialog();
+    });
+
+    // Cancel button handler
+    document.getElementById('btnConfirmCancel').addEventListener('click', function() {
+        hideConfirmDialog();
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('confirmModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            hideConfirmDialog();
+        }
+    });
+
+    function handleInstallmentAction(select, recordId) {
+        const action = $(select).val();
+        if (!action) return;
+
+        switch(action) {
+            case 'view':
+                window.location.href = '@Url.Action("InstallmentDetail", "Orders")?id=' + recordId;
+                break;
+            case 'duyet':
+                showConfirmDialog('Bạn có chắc chắn muốn duyệt hồ sơ trả góp ' + recordId + ' không?', function() {
+                    // Perform approve action
+                    $.ajax({
+                        url: '@Url.Action("ApproveInstallment", "Orders")',
+                        type: 'POST',
+                        data: {
+                            installmentId: recordId,
+                            note: ''
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                alert('Duyệt hồ sơ thành công!');
+                                location.reload();
+                            } else {
+                                alert('Có lỗi xảy ra: ' + response.message);
+                            }
+                        },
+                        error: function() {
+                            alert('Có lỗi xảy ra khi duyệt hồ sơ.');
+                        }
+                    });
+                });
+                break;
+            case 'gui-nhac-nho':
+                showConfirmDialog('Bạn có chắc chắn muốn gửi nhắc nhở thanh toán cho khách hàng của hồ sơ ' + recordId + ' không?', function() {
+                    // Perform send reminder action
+                    $.ajax({
+                        url: '@Url.Action("SendReminder", "Orders")',
+                        type: 'POST',
+                        data: {
+                            installmentId: recordId
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                alert('Đã gửi nhắc nhở thành công!');
+                            } else {
+                                alert('Có lỗi xảy ra: ' + response.message);
+                            }
+                        },
+                        error: function() {
+                            alert('Có lỗi xảy ra khi gửi nhắc nhở.');
+                        }
+                    });
+                });
+                break;
+        }
+
+        $(select).val('');
+    }
+</script>

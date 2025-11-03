@@ -1,0 +1,72 @@
+﻿@using Admin.Models
+@model VerifyPhoneNumberViewModel
+@{
+    ViewBag.Title = "Xác minh số điện thoại";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-start align-items-center h-100">
+                    <div class="main-login-wrapper col-12 col-md-9 col-lg-6 col-xl-5" style="margin-bottom: 100px;">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center">
+                                <img src="~/Content/img/unilucky.png" class="img-fluid w-50 my-3" alt="">
+
+                                <div class="text-white mb-3">
+                                    <p class="small">Nhập mã xác minh được gửi đến: <strong>@Model.PhoneNumber</strong></p>
+                                    @if (!string.IsNullOrEmpty(ViewBag.Status))
+                                    {
+                                        <p class="text-info">@ViewBag.Status</p>
+                                    }
+                                </div>
+
+                                @using (Html.BeginForm("VerifyPhoneNumber", "Manage", FormMethod.Post, new { @class = "mx-1 mx-md-4", @id = "formVerifyPhoneNumber" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("phoneNumber", @Model.PhoneNumber)
+                                    @Html.ValidationSummary("", new { @class = "text-danger" })
+
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-key fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            @Html.TextBoxFor(m => m.Code, new { @class = "form-control", @placeholder = "Mã xác minh" })
+                                            @Html.ValidationMessageFor(m => m.Code, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mx-4 mb-3 mb-lg-4">
+                                        @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-gradient-modal-signin", @style = "width: 120px;" })
+                                        <input type="submit" value="Xác minh" class="btn btn-gradient-modal-login" style="width: 120px;" />
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}

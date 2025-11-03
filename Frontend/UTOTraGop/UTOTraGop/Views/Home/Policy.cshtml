@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "Điều khoản chung";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="container" style="min-height: 60vh;">
+        <div class="term primary-block">
+            <div class="bg-white px-3 pb-4 mt-3 rounded overflow-auto">
+                <div class="breadcrumb-custom primary-block">
+                    <div class="container">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
+                                <li class="breadcrumb-item"><a href="">Điều khoản chung</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="text-center display-6 text-uppercase fw-bold mb-3 price" style="color: #000;">Điều khoản chung</div>
+                <p class="term-desc">
+                    <b>Chất lượng sản phẩm:</b> <b>CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ ĐÀO TẠO UNIONTEK</b> cam kết cung cấp sản phẩm
+                    đạt tiêu chuẩn cao, được sản xuất và đóng gói theo quy trình kiểm soát nghiêm ngặt.
+
+                    <div class="mt-1"></div>
+
+                    <b>Thanh toán:</b> Quý khách có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản theo thông tin cung
+                    cấp trong quá trình đặt hàng <a class="primary-text" href="#" style="font-weight: 600;">(xem thêm)</a>.
+                    <div class="mt-1"></div>
+
+                    <b>Vận chuyển:</b> Chúng tôi hỗ trợ giao hàng trên toàn quốc với thời gian nhanh nhất có thể với mức phí
+                    hợp lý <a class="primary-text" href="#" style="font-weight: 600;">(xem thêm)</a>.
+                    <div class="mt-1"></div>
+
+                    <b>Chính sách đổi trả:</b> Sản phẩm có thể được đổi/trả nếu có lỗi từ phía chúng tôi hoặc theo các điều
+                    kiện cụ thể được quy định trong chính sách đổi trả và bảo hành <a class="primary-text" href="#" style="font-weight: 600;">(xem thêm)</a>.
+                    <div class="mt-1"></div>
+
+                    <b>Bảo mật thông tin:</b> Chúng tôi cam kết bảo vệ thông tin cá nhân của khách hàng và không chia sẻ với
+                    bên thứ ba không liên quan <a class="primary-text" href="#" style="font-weight: 600;">(xem thêm)</a>.
+                    <div class="mt-1"></div>
+
+                    <b>Quy định pháp lý:</b> Khi sử dụng <b>website</b> hoặc dịch vụ của <b>chúng tôi</b>, quý khách đồng ý
+                    với Chính sách Bảo mật và Điều khoản Sử dụng.
+                    <div class="mt-1"></div>
+
+                    <b>Sở hữu trí tuệ:</b> Tất cả nội dung trên <b>website</b> thuộc quyền sở hữu của <b>chúng tôi</b> và được
+                    bảo vệ theo luật sở hữu trí tuệ. Nghiêm cấm sao chép, sử dụng mà không có sự đồng ý bằng văn bản.
+                    <div class="mt-1"></div>
+
+                    <b>Giới hạn trách nhiệm:</b> <b>Chúng tôi</b> không chịu trách nhiệm đối với các thiệt hại phát sinh từ
+                    việc sử dụng sản phẩm không đúng hướng dẫn hoặc do lỗi từ bên thứ ba.
+                    <div class="mt-1"></div>
+
+                    <b>Thay đổi điều khoản:</b> <b>Chúng tôi</b> có quyền thay đổi nội dung chính sách mà không cần thông báo
+                    trước. Quý khách vui lòng kiểm tra thường xuyên để cập nhật thông tin.
+                    <div class="mt-1"></div>
+
+                    <b>Liên hệ hỗ trợ:</b> Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ qua thông tin trên <b>website</b> hoặc
+                    <b>Hotline/Zalo: 0396886633</b> để được hỗ trợ.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}
+

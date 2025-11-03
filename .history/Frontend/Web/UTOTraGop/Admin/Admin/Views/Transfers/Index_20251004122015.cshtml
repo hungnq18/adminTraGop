@@ -1,0 +1,873 @@
+@{
+    ViewBag.Title = "Quản lý trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Filter Section -->
+<div class="filter-section">
+    <div class="filter-row">
+        <div class="filter-group">
+            <label>Từ khóa</label>
+            <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+        </div>
+        <div class="filter-group">
+            <label>Từ ngày</label>
+            <input type="date" class="form-control" id="filterFromDate" value="01/01/2020" />
+        </div>
+        <div class="filter-group">
+            <label>Đến ngày</label>
+            <input type="date" class="form-control" id="filterToDate" value="31/12/2025" />
+        </div>
+        <div class="filter-group">
+            <label>VP phụ trách</label>
+            <select class="form-control" id="filterVP">
+                <option value="">Tất cả</option>
+                <option value="VP A">VP A</option>
+                <option value="VP B">VP B</option>
+                <option value="VP C">VP C</option>
+                <option value="VP D">VP D</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Loại đơn</label>
+            <select class="form-control" id="filterOrderType">
+                <option value="">Tất cả</option>
+                <option value="Trả góp">Trả góp</option>
+                <option value="Đổi điểm">Đổi điểm</option>
+                <option value="Giá sỉ">Giá sỉ</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Giao hàng</label>
+            <select class="form-control" id="filterDelivery">
+                <option value="">Tất cả</option>
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang giao hàng">Đang giao hàng</option>
+                <option value="Đã giao hàng">Đã giao hàng</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button type="button" class="btn btn-primary" onclick="searchOrders()">
+            <i class="fas fa-search"></i> Tìm kiếm
+        </button>
+        <button type="button" class="btn btn-warning" onclick="clearFilters()">
+            <i class="fas fa-times"></i> Xóa lọc
+        </button>
+        <button type="button" class="btn btn-success" onclick="exportData()">
+            <i class="fas fa-file-export"></i> Xuất file
+        </button>
+        <button type="button" class="btn btn-primary" onclick="printOrders()">
+            <i class="fas fa-print"></i> In đơn đã chọn
+        </button>
+        <button type="button" class="btn btn-info" onclick="printCurrent()">
+            <i class="fas fa-print"></i> In trang hiện tại
+        </button>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="orders-table-container">
+    <table class="table table-bordered table-hover" id="ordersTable">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>Mã đơn hàng</th>
+                <th>Thời gian đặt hàng</th>
+                <th>Tên khách hàng</th>
+                <th>Loại đơn</th>
+                <th>Giá trị đơn</th>
+                <th>VP phụ trách</th>
+                <th>Thanh toán</th>
+                <th>Giao hàng</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD001</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>25,500,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD001')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD001')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD001')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD002</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>2,596,321</td>
+                <td></td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD002')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD002')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD002')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD003</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>23,000,000</td>
+                <td></td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD003')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD003')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD003')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD004</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Giá sỉ</td>
+                <td>3,000,000</td>
+                <td>VP C</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đang giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD004')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD004')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD004')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD005</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>26,000,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đang giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD005')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD005')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD005')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD006</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>30,000,000</td>
+                <td>VP B</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD006')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD006')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD006')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD007</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>300,000</td>
+                <td>VP D</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD007')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD007')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD007')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD008</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Giá sỉ</td>
+                <td>250,000</td>
+                <td>VP D</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD008')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD008')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD008')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD009</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>12,000,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD009')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD009')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD009')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">›</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Order Details Modal -->
+<div id="orderDetailsModal" class="modal" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Chi tiết đơn hàng <span id="detailOrderCode"></span></h5>
+                <button type="button" class="close" onclick="closeOrderDetails()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-info-section">
+                    <h6>Thông tin đơn hàng</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Mã đơn hàng</label>
+                                <span id="detailOrderId"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Tên khách hàng</label>
+                                <span id="detailCustomerName"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Số điện thoại</label>
+                                <span id="detailPhone"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Ngày đặt hàng</label>
+                                <span id="detailOrderDate"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Văn phòng phụ trách (Giữa phân bổ)</label>
+                                <span id="detailVP"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Loại đơn</label>
+                                <span id="detailOrderType"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Trạng thái thanh toán</label>
+                                <span id="detailPaymentStatus"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Trạng thái giao hàng</label>
+                                <span id="detailDeliveryStatus"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-products-section">
+                    <h6>Danh sách sản phẩm</h6>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th width="60"></th>
+                                <th>Tên sản phẩm</th>
+                                <th width="100">Số lượng</th>
+                                <th width="150">Đơn giá</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailProductsList">
+                        </tbody>
+                    </table>
+                    <div class="total-section">
+                        <div class="total-row">
+                            <span class="total-label">Tổng cộng</span>
+                            <span class="total-value" id="detailTotalAmount"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-info-section">
+                    <h6>Thanh toán</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Phương thức thanh toán</label>
+                                <span id="detailPaymentMethod"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Ví tiền mặt</label>
+                                <span id="detailCashWallet"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Đã thanh toán</label>
+                                <span id="detailPaidAmount"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label>Còn lại</label>
+                                <span id="detailRemainingAmount"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="installment-link">
+                        <a href="javascript:void(0);" id="viewInstallmentSchedule">← Xem hồ sơ trả góp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #orderDetailsModal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    #orderDetailsModal .modal-dialog {
+        max-width: 900px;
+        margin: 30px auto;
+    }
+
+    #orderDetailsModal .modal-content {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    #orderDetailsModal .modal-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8f9fa;
+    }
+
+    #orderDetailsModal .modal-header h5 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    #orderDetailsModal .modal-header .close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #999;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        text-align: center;
+    }
+
+    #orderDetailsModal .modal-header .close:hover {
+        color: #333;
+    }
+
+    #orderDetailsModal .modal-body {
+        padding: 20px;
+    }
+
+    .order-info-section,
+    .order-products-section,
+    .payment-info-section {
+        margin-bottom: 25px;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+    }
+
+    .order-info-section h6,
+    .order-products-section h6,
+    .payment-info-section h6 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #007bff;
+    }
+
+    .info-item {
+        margin-bottom: 12px;
+    }
+
+    .info-item label {
+        display: block;
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    .info-item span {
+        display: block;
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .order-products-section table {
+        margin-top: 10px;
+    }
+
+    .order-products-section table thead {
+        background: #f8f9fa;
+    }
+
+    .order-products-section table th {
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+        padding: 10px;
+    }
+
+    .order-products-section table td {
+        font-size: 14px;
+        padding: 10px;
+        vertical-align: middle;
+    }
+
+    .product-image {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    .total-section {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 2px solid #dee2e6;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .total-label {
+        color: #333;
+    }
+
+    .total-value {
+        color: #dc3545;
+        font-size: 18px;
+    }
+
+    .installment-link {
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .installment-link a {
+        color: #007bff;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .installment-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+@section scripts {
+<script>
+    $(document).ready(function() {
+        // Select all checkbox functionality
+        $('#selectAll').change(function() {
+            $('.order-checkbox').prop('checked', $(this).prop('checked'));
+        });
+        
+        // Individual checkbox handling
+        $('.order-checkbox').change(function() {
+            if (!$(this).prop('checked')) {
+                $('#selectAll').prop('checked', false);
+            }
+            
+            if ($('.order-checkbox:checked').length === $('.order-checkbox').length) {
+                $('#selectAll').prop('checked', true);
+            }
+        });
+    });
+
+    // Search orders
+    function searchOrders() {
+        var keyword = $('#filterKeyword').val();
+        var fromDate = $('#filterFromDate').val();
+        var toDate = $('#filterToDate').val();
+        var vp = $('#filterVP').val();
+        var orderType = $('#filterOrderType').val();
+        var delivery = $('#filterDelivery').val();
+        
+        $.ajax({
+            url: '@Url.Action("GetOrders", "Transfers")',
+            type: 'GET',
+            data: {
+                keyword: keyword,
+                fromDate: fromDate,
+                toDate: toDate,
+                vp: vp,
+                orderType: orderType,
+                delivery: delivery
+            },
+            success: function(response) {
+                if (response.success) {
+                    updateOrdersTable(response.data);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi tìm kiếm');
+            }
+        });
+    }
+
+    // Clear filters
+    function clearFilters() {
+        $('#filterKeyword').val('');
+        $('#filterFromDate').val('01/01/2020');
+        $('#filterToDate').val('31/12/2025');
+        $('#filterVP').val('');
+        $('#filterOrderType').val('');
+        $('#filterDelivery').val('');
+        searchOrders();
+    }
+
+    // Export data
+    function exportData() {
+        alert('Xuất file Excel');
+        // TODO: Implement export functionality
+    }
+
+    // Print selected orders
+    function printOrders() {
+        var selectedOrders = [];
+        $('.order-checkbox:checked').each(function() {
+            selectedOrders.push($(this).closest('tr').find('td:eq(1)').text());
+        });
+        
+        if (selectedOrders.length === 0) {
+            alert('Vui lòng chọn đơn hàng cần in');
+            return;
+        }
+        
+        alert('In các đơn hàng: ' + selectedOrders.join(', '));
+        // TODO: Implement print functionality
+    }
+
+    // Print current page
+    function printCurrent() {
+        window.print();
+    }
+
+    // View order details
+    function viewDetails(orderId) {
+        // Fetch order details from server
+        $.ajax({
+            url: '@Url.Action("GetOrderDetails", "Orders")',
+            type: 'GET',
+            data: { orderId: orderId },
+            success: function(response) {
+                if (response && response.success) {
+                    var order = response.data;
+                    
+                    // Populate order information
+                    $('#detailOrderCode').text(order.OrderCode);
+                    $('#detailOrderId').text(order.OrderCode);
+                    $('#detailCustomerName').text(order.CustomerName);
+                    $('#detailPhone').text(order.Phone);
+                    $('#detailOrderDate').text(order.OrderTime);
+                    $('#detailVP').text(order.VP || '');
+                    $('#detailOrderType').text(order.OrderType);
+                    $('#detailPaymentStatus').text(order.PaymentStatus);
+                    $('#detailDeliveryStatus').text(order.DeliveryStatus);
+                    
+                    // Populate products list
+                    var productsList = $('#detailProductsList');
+                    productsList.empty();
+                    
+                    if (order.Products && order.Products.length > 0) {
+                        $.each(order.Products, function(index, product) {
+                            var row = '<tr>' +
+                                '<td><img src="' + (product.Image || '/Content/images/no-image.png') + '" class="product-image" /></td>' +
+                                '<td>' + product.ProductName + '</td>' +
+                                '<td>' + product.Quantity + '</td>' +
+                                '<td>' + product.Price + '</td>' +
+                                '</tr>';
+                            productsList.append(row);
+                        });
+                    }
+                    
+                    // Populate payment information
+                    $('#detailTotalAmount').text(order.TotalAmount);
+                    $('#detailPaymentMethod').text(order.PaymentMethod);
+                    $('#detailCashWallet').text(order.CashWallet);
+                    $('#detailPaidAmount').text(order.PaidAmount);
+                    $('#detailRemainingAmount').text(order.RemainingAmount);
+                    
+                    // Show modal
+                    $('#orderDetailsModal').fadeIn(300);
+                } else {
+                    alert(response.message || 'Không thể tải thông tin đơn hàng');
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi tải thông tin đơn hàng');
+            }
+        });
+    }
+    
+    // Close order details modal
+    function closeOrderDetails() {
+        $('#orderDetailsModal').fadeOut(300);
+    }
+
+    // View VP assignment
+    function viewVP(orderId) {
+        console.log('Opening VP assignment for order:', orderId);
+        
+        // Load VP list
+        $.ajax({
+            url: '@Url.Action("GetVPList", "Orders")',
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                console.log('Response type:', typeof response);
+                console.log('Response.success:', response.success);
+                console.log('Response.data:', response.data);
+                
+                if (response && response.success === true) {
+                    // Clear existing options
+                    $('#assignVPId').empty();
+                    $('#assignVPId').append('<option value="">Chọn VP</option>');
+                    
+                    // Add VP options
+                    if (response.data && response.data.length > 0) {
+                        $.each(response.data, function(index, vp) {
+                            console.log('Adding VP:', vp);
+                            $('#assignVPId').append('<option value="' + vp.Id + '">' + vp.Name + '</option>');
+                        });
+                    }
+                    
+                    // Set order info
+                    $('#assignOrderId').val(orderId);
+                    $('#assignOrderCode').val(orderId);
+                    
+                    // Show modal
+                    $('#vpAssignModal').fadeIn(300);
+                } else {
+                    alert(response.message || 'Không thể tải danh sách VP');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.log('Error:', error);
+                console.log('Response:', xhr.responseText);
+                alert('Có lỗi xảy ra: ' + error);
+            }
+        });
+    }
+
+    // Cancel order
+    function cancelOrder(orderId) {
+        if (confirm('Bạn có chắc chắn muốn hủy đơn hàng ' + orderId + '?')) {
+            $.ajax({
+                url: '@Url.Action("CancelOrder", "Orders")',
+                type: 'POST',
+                data: { orderId: orderId },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Đã hủy đơn hàng thành công');
+                        searchOrders();
+                    } else {
+                        alert(response.message || 'Không thể hủy đơn hàng');
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi hủy đơn hàng');
+                }
+            });
+        }
+    }
+
+    // Update orders table
+    function updateOrdersTable(data) {
+        var tbody = $('#ordersTable tbody');
+        tbody.empty();
+        
+        $.each(data, function(index, item) {
+            var paymentBadge = item.PaymentStatus === 'Đã thanh toán' 
+                ? '<span class="badge badge-paid">Đã thanh toán</span>'
+                : '<span class="badge badge-unpaid">Trả góp</span>';
+                
+            var row = '<tr>' +
+                '<td><input type="checkbox" class="order-checkbox" /></td>' +
+                '<td>' + item.OrderCode + '</td>' +
+                '<td>' + item.OrderTime + '</td>' +
+                '<td>' + item.CustomerName + '</td>' +
+                '<td>' + item.OrderType + '</td>' +
+                '<td>' + item.OrderValue + '</td>' +
+                '<td>' + (item.VP || '') + '</td>' +
+                '<td>' + paymentBadge + '</td>' +
+                '<td>' + item.DeliveryStatus + '</td>' +
+                '<td>' +
+                    '<div class="dropdown">' +
+                        '<button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">' +
+                            'Hành động <i class="fas fa-caret-down"></i>' +
+                        '</button>' +
+                        '<ul class="dropdown-menu">' +
+                            '<li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(\'' + item.OrderCode + '\')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>' +
+                            '<li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP(\'' + item.OrderCode + '\')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>' +
+                            '<li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder(\'' + item.OrderCode + '\')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>' +
+                        '</ul>' +
+                    '</div>' +
+                '</td>' +
+                '</tr>';
+            tbody.append(row);
+        });
+        
+        // Re-bind checkbox events
+        $('.order-checkbox').change(function() {
+            if (!$(this).prop('checked')) {
+                $('#selectAll').prop('checked', false);
+            }
+            
+            if ($('.order-checkbox:checked').length === $('.order-checkbox').length) {
+                $('#selectAll').prop('checked', true);
+            }
+        });
+    }
+</script>
+}

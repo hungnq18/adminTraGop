@@ -1,0 +1,690 @@
+@{@{
+
+    ViewBag.Title = "Quản lý sản phẩm";    ViewBag.Title = "Quản lý sản phẩm";
+
+}}
+
+
+
+<div class="products-list-container"><div class="products-list-container">
+
+    <!-- Header with Search and Actions -->    <!-- Header with Search a        <div class="product-card">
+
+    <div class="products-list-header">            <div class="product-card-header">
+
+        <div class="search-section">                <input type="checkbox" class="product-checkbox" />
+
+            <div class="filter-row">            </div>
+
+                <div class="filter-item">            <div class="product-image">
+
+                    <label>Từ khóa</label>                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                    <input type="text" class="form-control" id="searchKeyword" placeholder="Tên sản phẩm" />            </div>
+
+                </div>            <div class="product-info">
+
+                <div class="filter-item">                <h3 class="product-name">NANO CURCUMIN 3C EXTRA</h3>
+
+                    <label>Danh mục</label>                <p class="product-price" data-price="825000">825,000 đ</p>
+
+                    <select class="form-control" id="filterCategory">                <p class="product-category">Thực phẩm chức năng</p>
+
+                        <option value="">Tất cả</option>            </div>
+
+                        <option value="Thực phẩm chức năng">Thực phẩm chức năng</option>            <div class="product-actions">
+
+                        <option value="Mật ong">Mật ong</option>                <button class="btn-action btn-edit" onclick="editProduct(3)">
+
+                        <option value="Combo">Combo</option>                    <i class="fas fa-edit"></i> Sửa
+
+                        <option value="Chăm sóc cá nhân">Chăm sóc cá nhân</option>                </button>
+
+                    </select>                <button class="btn-action btn-delete" onclick="deleteProduct(3)">
+
+                </div>                    <i class="fas fa-trash"></i> Xóa
+
+                <div class="filter-item">                </button>
+
+                    <label>Khoảng giá</label>            </div>
+
+                    <select class="form-control" id="filterPriceRange">        </div>   <div class="products-list-header">
+
+                        <option value="">Tất cả</option>        <div class="search-section">
+
+                        <option value="0-500000">Dưới 500,000đ</option>            <div class="filter-row">
+
+                        <option value="500000-1000000">500,000đ - 1,000,000đ</option>                <div class="filter-item">
+
+                        <option value="1000000-2000000">1,000,000đ - 2,000,000đ</option>                    <label>Từ khóa</label>
+
+                        <option value="2000000-999999999">Trên 2,000,000đ</option>                    <input type="text" class="form-control" id="searchKeyword" placeholder="Tên sản phẩm" />
+
+                    </select>                </div>
+
+                </div>                <div class="filter-item">
+
+            </div>                    <label>Danh mục</label>
+
+            <div class="filter-actions">                    <select class="form-control" id="filterCategory">
+
+                <button type="button" class="btn btn-search" onclick="searchProducts()">                        <option value="">Tất cả</option>
+
+                    <i class="fas fa-search"></i> Tìm kiếm                        <option value="Thực phẩm chức năng">Thực phẩm chức năng</option>
+
+                </button>                        <option value="Mật ong">Mật ong</option>
+
+                <button type="button" class="btn btn-clear" onclick="clearFilters()">                        <option value="Combo">Combo</option>
+
+                    <i class="fas fa-times"></i> Xóa lọc                        <option value="Chăm sóc cá nhân">Chăm sóc cá nhân</option>
+
+                </button>                    </select>
+
+                <button type="button" class="btn btn-export" onclick="exportProducts()">                </div>
+
+                    <i class="fas fa-file-download"></i> Xuất file                <div class="filter-item">
+
+                </button>                    <label>Khoảng giá</label>
+
+            </div>                    <select class="form-control" id="filterPriceRange">
+
+        </div>                        <option value="">Tất cả</option>
+
+        <a href="@Url.Action("Create", "Products")" class="btn btn-success btn-add-product">                        <option value="0-500000">Dưới 500,000đ</option>
+
+            <i class="fas fa-plus"></i> Thêm sản phẩm                        <option value="500000-1000000">500,000đ - 1,000,000đ</option>
+
+        </a>                        <option value="1000000-2000000">1,000,000đ - 2,000,000đ</option>
+
+    </div>                        <option value="2000000-999999999">Trên 2,000,000đ</option>
+
+                    </select>
+
+    <!-- Bulk Actions Bar -->                </div>
+
+    <div id="bulkActionsBar" class="bulk-actions-bar" style="display: none;">            </div>
+
+        <span class="bulk-count">Đã chọn: <strong id="selectedCount">0</strong> sản phẩm</span>            <div class="filter-actions">
+
+        <div class="bulk-buttons">                <button type="button" class="btn btn-search" onclick="searchProducts()">
+
+            <button type="button" class="btn btn-danger" onclick="bulkDeleteProducts()">                    <i class="fas fa-search"></i> Tìm kiếm
+
+                <i class="fas fa-trash"></i> Xóa đã chọn                </button>
+
+            </button>                <button type="button" class="btn btn-clear" onclick="clearFilters()">
+
+            <button type="button" class="btn btn-info" onclick="bulkExportSelected()">                    <i class="fas fa-times"></i> Xóa lọc
+
+                <i class="fas fa-file-export"></i> Xuất đã chọn                </button>
+
+            </button>                <button type="button" class="btn btn-export" onclick="exportProducts()">
+
+        </div>                    <i class="fas fa-file-download"></i> Xuất file
+
+    </div>                </button>
+
+                </div>
+
+    <!-- Select All Checkbox -->        </div>
+
+    <div class="select-all-container">        <a href="@Url.Action("Create", "Products")" class="btn btn-success btn-add-product">
+
+        <input type="checkbox" id="selectAllCheckbox" />            <i class="fas fa-plus"></i> Thêm sản phẩm
+
+        <label for="selectAllCheckbox">Chọn tất cả</label>        </a>
+
+    </div>    </div>
+
+    
+
+    <!-- Products Grid -->    <!-- Bulk Actions Bar -->
+
+    <div class="products-grid" id="productsGrid">    <div id="bulkActionsBar" class="bulk-actions-bar" style="display: none;">
+
+        <!-- Sample Products - Replace with dynamic data -->        <span class="bulk-count">Đã chọn: <strong id="selectedCount">0</strong> sản phẩm</span>
+
+        <div class="product-card" data-id="1">        <div class="bulk-buttons">
+
+            <div class="product-card-header">            <button type="button" class="btn btn-danger" onclick="bulkDeleteProducts()">
+
+                <input type="checkbox" class="product-checkbox" />                <i class="fas fa-trash"></i> Xóa đã chọn
+
+                <span class="product-badge" data-category="Thực phẩm chức năng">NEW</span>            </button>
+
+            </div>            <button type="button" class="btn btn-info" onclick="bulkExportSelected()">
+
+            <div class="product-image">                <i class="fas fa-file-export"></i> Xuất đã chọn
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />            </button>
+
+            </div>        </div>
+
+            <div class="product-info">    </div>
+
+                <h3 class="product-name">Vitalonge Ultra - Nước cốt nhàu đặc</h3>    
+
+                <p class="product-price" data-price="685000">685,000 đ</p>    <!-- Select All Checkbox -->
+
+                <p class="product-category">Thực phẩm chức năng</p>    <div class="select-all-container">
+
+            </div>        <input type="checkbox" id="selectAllCheckbox" />
+
+            <div class="product-actions">        <label for="selectAllCheckbox">Chọn tất cả</label>
+
+                <button class="btn-action btn-edit" onclick="editProduct(1)">    </div>
+
+                    <i class="fas fa-edit"></i> Sửa    
+
+                </button>    <!-- Products Grid -->
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(1)">    <div class="products-grid" id="productsGrid">
+
+                    <i class="fas fa-trash"></i> Xóa        <!-- Sample Products - Replace with dynamic data -->
+
+                </button>        <div class="product-card" data-id="1">
+
+            </div>            <div class="product-card-header">
+
+        </div>                <input type="checkbox" class="product-checkbox" />
+
+                <span class="product-badge" data-category="Thực phẩm chức năng">NEW</span>
+
+        <div class="product-card" data-id="2">            </div>
+
+            <div class="product-card-header">            <div class="product-image">
+
+                <input type="checkbox" class="product-checkbox" />                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+            </div>            </div>
+
+            <div class="product-image">            <div class="product-info">
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <h3 class="product-name">Vitalonge Ultra - Nước cốt nhàu đặc</h3>
+
+            </div>                <p class="product-price" data-price="685000">685,000 đ</p>
+
+            <div class="product-info">                <p class="product-category">Thực phẩm chức năng</p>
+
+                <h3 class="product-name">VitaNoni Enzyme 10PLUS</h3>            </div>
+
+                <p class="product-price" data-price="2000000">2,000,000 đ</p>            <div class="product-actions">
+
+                <p class="product-category">Thực phẩm chức năng</p>                <button class="btn-action btn-edit" onclick="editProduct(1)">
+
+            </div>                    <i class="fas fa-edit"></i> Sửa
+
+            <div class="product-actions">                </button>
+
+                <button class="btn-action btn-edit" onclick="editProduct(2)">                <button class="btn-action btn-delete" onclick="deleteProduct(1)">
+
+                    <i class="fas fa-edit"></i> Sửa                    <i class="fas fa-trash"></i> Xóa
+
+                </button>                </button>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(2)">            </div>
+
+                    <i class="fas fa-trash"></i> Xóa        </div>
+
+                </button>
+
+            </div>        <div class="product-card" data-id="2">
+
+        </div>            <div class="product-card-header">
+
+                <input type="checkbox" class="product-checkbox" />
+
+        <div class="product-card" data-id="3">            </div>
+
+            <div class="product-card-header">            <div class="product-image">
+
+                <input type="checkbox" class="product-checkbox" />                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+            </div>            </div>
+
+            <div class="product-image">            <div class="product-info">
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <h3 class="product-name">VitaNoni Enzyme 10PLUS</h3>
+
+            </div>                <p class="product-price" data-price="2000000">2,000,000 đ</p>
+
+            <div class="product-info">                <p class="product-category">Thực phẩm chức năng</p>
+
+                <h3 class="product-name">NANO CURCUMIN 3C EXTRA</h3>            </div>
+
+                <p class="product-price" data-price="825000">825,000 đ</p>            <div class="product-actions">
+
+                <p class="product-category">Thực phẩm chức năng</p>                <button class="btn-action btn-edit" onclick="editProduct(2)">
+
+            </div>                    <i class="fas fa-edit"></i> Sửa
+
+            <div class="product-actions">                </button>
+
+                <button class="btn-action btn-edit" onclick="editProduct(3)">                <button class="btn-action btn-delete" onclick="deleteProduct(2)">
+
+                    <i class="fas fa-edit"></i> Sửa                    <i class="fas fa-trash"></i> Xóa
+
+                </button>                </button>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(3)">            </div>
+
+                    <i class="fas fa-trash"></i> Xóa        </div>
+
+                </button>
+
+            </div>        <div class="product-card" data-id="3">
+
+        </div>            <div class="product-card-header">
+
+                <input type="checkbox" class="product-checkbox" />
+
+        <div class="product-card" data-id="4">            </div>
+
+            <div class="product-card-header">            <div class="product-image">
+
+                <input type="checkbox" class="product-checkbox" />                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                <span class="product-badge badge-sale">SALE</span>            </div>
+
+            </div>            <div class="product-info">
+
+            <div class="product-image">                <h3 class="product-name">NANO CURCUMIN 3C EXTRA</h3>
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <p class="product-price">825,000 đ</p>
+
+            </div>            </div>
+
+            <div class="product-info">            <div class="product-actions">
+
+                <h3 class="product-name">Dầu xả thảo dược Vieat Life 300ml</h3>                <button class="btn-action btn-edit" onclick="editProduct(3)">
+
+                <p class="product-price" data-price="330000">330,000 đ</p>                    <i class="fas fa-edit"></i> Sửa
+
+                <p class="product-category">Chăm sóc cá nhân</p>                </button>
+
+            </div>                <button class="btn-action btn-delete" onclick="deleteProduct(3)">
+
+            <div class="product-actions">                    <i class="fas fa-trash"></i> Xóa
+
+                <button class="btn-action btn-edit" onclick="editProduct(4)">                </button>
+
+                    <i class="fas fa-edit"></i> Sửa            </div>
+
+                </button>        </div>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(4)">
+
+                    <i class="fas fa-trash"></i> Xóa        <div class="product-card" data-id="4">
+
+                </button>            <div class="product-card-header">
+
+            </div>                <input type="checkbox" class="product-checkbox" />
+
+        </div>                <span class="product-badge badge-sale">SALE</span>
+
+            </div>
+
+        <div class="product-card" data-id="5">            <div class="product-image">
+
+            <div class="product-card-header">                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                <input type="checkbox" class="product-checkbox" />            </div>
+
+            </div>            <div class="product-info">
+
+            <div class="product-image">                <h3 class="product-name">Dầu xả thảo dược Vieat Life 300ml</h3>
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <p class="product-price" data-price="330000">330,000 đ</p>
+
+            </div>                <p class="product-category">Chăm sóc cá nhân</p>
+
+            <div class="product-info">            </div>
+
+                <h3 class="product-name">Mật ong khoái Nguyên Sạch - Rừng Sơn La chai 1 lít</h3>            <div class="product-actions">
+
+                <p class="product-price" data-price="1000000">1,000,000 đ</p>                <button class="btn-action btn-edit" onclick="editProduct(4)">
+
+                <p class="product-category">Mật ong</p>                    <i class="fas fa-edit"></i> Sửa
+
+            </div>                </button>
+
+            <div class="product-actions">                <button class="btn-action btn-delete" onclick="deleteProduct(4)">
+
+                <button class="btn-action btn-edit" onclick="editProduct(5)">                    <i class="fas fa-trash"></i> Xóa
+
+                    <i class="fas fa-edit"></i> Sửa                </button>
+
+                </button>            </div>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(5)">        </div>
+
+                    <i class="fas fa-trash"></i> Xóa
+
+                </button>        <div class="product-card" data-id="5">
+
+            </div>            <div class="product-card-header">
+
+        </div>                <input type="checkbox" class="product-checkbox" />
+
+            </div>
+
+        <div class="product-card" data-id="6">            <div class="product-image">
+
+            <div class="product-card-header">                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                <input type="checkbox" class="product-checkbox" />            </div>
+
+            </div>            <div class="product-info">
+
+            <div class="product-image">                <h3 class="product-name">Mật ong khoái Nguyên Sạch - Rừng Sơn La chai 1 lít</h3>
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <p class="product-price" data-price="1000000">1,000,000 đ</p>
+
+            </div>                <p class="product-category">Mật ong</p>
+
+            <div class="product-info">            </div>
+
+                <h3 class="product-name">Mật ong khoái - Rừng Tây Bắc chai 300ml</h3>            <div class="product-actions">
+
+                <p class="product-price" data-price="550000">550,000 đ</p>                <button class="btn-action btn-edit" onclick="editProduct(5)">
+
+                <p class="product-category">Mật ong</p>                    <i class="fas fa-edit"></i> Sửa
+
+            </div>                </button>
+
+            <div class="product-actions">                <button class="btn-action btn-delete" onclick="deleteProduct(5)">
+
+                <button class="btn-action btn-edit" onclick="editProduct(6)">                    <i class="fas fa-trash"></i> Xóa
+
+                    <i class="fas fa-edit"></i> Sửa                </button>
+
+                </button>            </div>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(6)">        </div>
+
+                    <i class="fas fa-trash"></i> Xóa
+
+                </button>        <div class="product-card" data-id="6">
+
+            </div>            <div class="product-card-header">
+
+        </div>                <input type="checkbox" class="product-checkbox" />
+
+            </div>
+
+        <div class="product-card" data-id="7">            <div class="product-image">
+
+            <div class="product-card-header">                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                <input type="checkbox" class="product-checkbox" />            </div>
+
+            </div>            <div class="product-info">
+
+            <div class="product-image">                <h3 class="product-name">Mật ong khoái - Rừng Tây Bắc chai 300ml</h3>
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <p class="product-price" data-price="550000">550,000 đ</p>
+
+            </div>                <p class="product-category">Mật ong</p>
+
+            <div class="product-info">            </div>
+
+                <h3 class="product-name">COMBO Quantum Noni (bàu trình 3 hộp)</h3>            <div class="product-actions">
+
+                <p class="product-price" data-price="1254000">1,254,000 đ</p>                <button class="btn-action btn-edit" onclick="editProduct(6)">
+
+                <p class="product-category">Combo</p>                    <i class="fas fa-edit"></i> Sửa
+
+            </div>                </button>
+
+            <div class="product-actions">                <button class="btn-action btn-delete" onclick="deleteProduct(6)">
+
+                <button class="btn-action btn-edit" onclick="editProduct(7)">                    <i class="fas fa-trash"></i> Xóa
+
+                    <i class="fas fa-edit"></i> Sửa                </button>
+
+                </button>            </div>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(7)">        </div>
+
+                    <i class="fas fa-trash"></i> Xóa
+
+                </button>        <div class="product-card" data-id="7">
+
+            </div>            <div class="product-card-header">
+
+        </div>                <input type="checkbox" class="product-checkbox" />
+
+            </div>
+
+        <div class="product-card" data-id="8">            <div class="product-image">
+
+            <div class="product-card-header">                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+                <input type="checkbox" class="product-checkbox" />            </div>
+
+            </div>            <div class="product-info">
+
+            <div class="product-image">                <h3 class="product-name">COMBO Quantum Noni (bàu trình 3 hộp)</h3>
+
+                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />                <p class="product-price" data-price="1254000">1,254,000 đ</p>
+
+            </div>                <p class="product-category">Combo</p>
+
+            <div class="product-info">            </div>
+
+                <h3 class="product-name">COMBO Nước cốt nhàu tiểu trình 3 hộp</h3>            <div class="product-actions">
+
+                <p class="product-price" data-price="1852500">1,852,500 đ</p>                <button class="btn-action btn-edit" onclick="editProduct(7)">
+
+                <p class="product-category">Combo</p>                    <i class="fas fa-edit"></i> Sửa
+
+            </div>                </button>
+
+            <div class="product-actions">                <button class="btn-action btn-delete" onclick="deleteProduct(7)">
+
+                <button class="btn-action btn-edit" onclick="editProduct(8)">                    <i class="fas fa-trash"></i> Xóa
+
+                    <i class="fas fa-edit"></i> Sửa                </button>
+
+                </button>            </div>
+
+                <button class="btn-action btn-delete" onclick="deleteProduct(8)">        </div>
+
+                    <i class="fas fa-trash"></i> Xóa
+
+                </button>        <div class="product-card" data-id="8">
+
+            </div>            <div class="product-card-header">
+
+        </div>                <input type="checkbox" class="product-checkbox" />
+
+    </div>            </div>
+
+            <div class="product-image">
+
+    <!-- Pagination -->                <img src="~/Content/img/product-placeholder.jpg" alt="Product" />
+
+    <div class="pagination-container">            </div>
+
+        <div class="pagination-info">            <div class="product-info">
+
+            <label>Hiển thị:</label>                <h3 class="product-name">COMBO Nước cốt nhàu tiểu trình 3 hộp</h3>
+
+            <select id="pageSizeSelect" class="page-size-select">                <p class="product-price" data-price="1852500">1,852,500 đ</p>
+
+                <option value="8">8</option>                <p class="product-category">Combo</p>
+
+                <option value="12" selected>12</option>            </div>
+
+                <option value="24">24</option>            <div class="product-actions">
+
+                <option value="48">48</option>                <button class="btn-action btn-edit" onclick="editProduct(8)">
+
+            </select>                    <i class="fas fa-edit"></i> Sửa
+
+            <span id="paginationInfo">Hiển thị 1 - 8 của 8 sản phẩm</span>                </button>
+
+        </div>                <button class="btn-action btn-delete" onclick="deleteProduct(8)">
+
+        <div class="pagination-controls">                    <i class="fas fa-trash"></i> Xóa
+
+            <button class="page-btn" id="prevPageBtn">&lt;</button>                </button>
+
+            <div id="pageNumbers" class="page-numbers"></div>            </div>
+
+            <button class="page-btn" id="nextPageBtn">&gt;</button>        </div>
+
+        </div>    </div>
+
+    </div>
+
+</div>    <!-- Pagination -->
+
+    <div class="pagination-container">
+
+<!-- Edit Product Modal -->        <div class="pagination-info">
+
+<div id="editProductModal" class="modal-overlay" style="display: none;">            <label>Hiển thị:</label>
+
+    <div class="modal-content" style="max-width: 600px;">            <select id="pageSizeSelect" class="page-size-select">
+
+        <div class="modal-header" style="background-color: #3498db;">                <option value="8">8</option>
+
+            <h3 style="margin: 0; color: white;">                <option value="12" selected>12</option>
+
+                <i class="fas fa-edit"></i> Chỉnh sửa sản phẩm                <option value="24">24</option>
+
+            </h3>                <option value="48">48</option>
+
+            <button class="close-modal" onclick="closeEditModal()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">&times;</button>            </select>
+
+        </div>            <span id="paginationInfo">Hiển thị 1 - 8 của 8 sản phẩm</span>
+
+        <div class="modal-body">        </div>
+
+            <form id="editProductForm">        <div class="pagination-controls">
+
+                <input type="hidden" id="editProductId" />            <button class="page-btn" id="prevPageBtn">&lt;</button>
+
+                            <div id="pageNumbers" class="page-numbers"></div>
+
+                <div class="form-group">            <button class="page-btn" id="nextPageBtn">&gt;</button>
+
+                    <label for="editProductName">Tên sản phẩm <span style="color: red;">*</span></label>        </div>
+
+                    <input type="text" id="editProductName" class="form-control" required />    </div>
+
+                </div></div>
+
+
+
+                <div class="form-group"><!-- Edit Product Modal -->
+
+                    <label for="editProductPrice">Giá (đ) <span style="color: red;">*</span></label><div id="editProductModal" class="modal-overlay" style="display: none;">
+
+                    <input type="number" id="editProductPrice" class="form-control" min="0" step="1000" required />    <div class="modal-content" style="max-width: 600px;">
+
+                </div>        <div class="modal-header" style="background-color: #3498db;">
+
+            <h3 style="margin: 0; color: white;">
+
+                <div class="form-group">                <i class="fas fa-edit"></i> Chỉnh sửa sản phẩm
+
+                    <label for="editProductCategory">Danh mục</label>            </h3>
+
+                    <select id="editProductCategory" class="form-control">            <button class="close-modal" onclick="closeEditModal()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">&times;</button>
+
+                        <option value="">-- Chọn danh mục --</option>        </div>
+
+                        <option value="Thực phẩm chức năng">Thực phẩm chức năng</option>        <div class="modal-body">
+
+                        <option value="Mật ong">Mật ong</option>            <form id="editProductForm">
+
+                        <option value="Combo">Combo</option>                <input type="hidden" id="editProductId" />
+
+                        <option value="Chăm sóc cá nhân">Chăm sóc cá nhân</option>                
+
+                        <option value="Khác">Khác</option>                <div class="form-group">
+
+                    </select>                    <label for="editProductName">Tên sản phẩm <span style="color: red;">*</span></label>
+
+                </div>                    <input type="text" id="editProductName" class="form-control" required />
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="editProductImage">Hình ảnh</label>                <div class="form-group">
+
+                    <input type="file" id="editProductImage" class="form-control" accept="image/*" />                    <label for="editProductPrice">Giá (đ) <span style="color: red;">*</span></label>
+
+                    <small style="color: #666;">Để trống nếu không muốn thay đổi hình ảnh</small>                    <input type="number" id="editProductPrice" class="form-control" min="0" step="1000" required />
+
+                </div>                </div>
+
+
+
+                <div class="form-group">                <div class="form-group">
+
+                    <label>                    <label for="editProductCategory">Danh mục</label>
+
+                        <input type="checkbox" id="editProductBadge" />                    <select id="editProductCategory" class="form-control">
+
+                        Hiển thị badge "NEW"                        <option value="">-- Chọn danh mục --</option>
+
+                    </label>                        <option value="Thực phẩm chức năng">Thực phẩm chức năng</option>
+
+                </div>                        <option value="Mật ong">Mật ong</option>
+
+                        <option value="Combo">Combo</option>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">                        <option value="Chăm sóc cá nhân">Chăm sóc cá nhân</option>
+
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()" style="flex: 1;">                        <option value="Khác">Khác</option>
+
+                        <i class="fas fa-times"></i> Hủy                    </select>
+
+                    </button>                </div>
+
+                    <button type="submit" class="btn btn-primary" style="flex: 1; background-color: #3498db;">
+
+                        <i class="fas fa-save"></i> Lưu thay đổi                <div class="form-group">
+
+                    </button>                    <label for="editProductImage">Hình ảnh</label>
+
+                </div>                    <input type="file" id="editProductImage" class="form-control" accept="image/*" />
+
+            </form>                    <small style="color: #666;">Để trống nếu không muốn thay đổi hình ảnh</small>
+
+        </div>                </div>
+
+    </div>
+
+</div>                <div class="form-group">
+
+                    <label>
+
+@section Scripts {                        <input type="checkbox" id="editProductBadge" />
+
+    <script src="~/Scripts/products.js"></script>                        Hiển thị badge "NEW"
+
+}                    </label>
+
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()" style="flex: 1;">
+                        <i class="fas fa-times"></i> Hủy
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1; background-color: #3498db;">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/products.js"></script>
+}

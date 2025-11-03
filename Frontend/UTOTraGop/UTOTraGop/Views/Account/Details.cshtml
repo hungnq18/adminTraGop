@@ -1,0 +1,495 @@
+﻿@{
+    ViewBag.Title = "Chi tiết hồ sơ";
+    dynamic invoice = ViewBag.Invoice;
+    dynamic installments = ViewBag.Installments;
+    dynamic kyc = ViewBag.KYC;
+    
+    // Calculate installment progress
+    int totalInstallments = 0;
+    try
+    {
+        if (invoice?.installmentMonths != null)
+        {
+            totalInstallments = Convert.ToInt32(invoice.installmentMonths);
+        }
+    }
+    catch { totalInstallments = 0; }
+    
+    int paidInstallments = 0;
+    decimal totalPaid = 0;
+    decimal totalRemaining = 0;
+    
+    if (installments != null)
+    {
+        try
+        {
+            var installmentList = installments is System.Collections.IEnumerable ? installments : new List<dynamic>();
+            foreach (var inst in installmentList)
+            {
+                if (inst.status == "Paid")
+                {
+                    paidInstallments++;
+                    totalPaid += (decimal)(inst.amount ?? 0);
+                }
+                else
+                {
+                    totalRemaining += (decimal)(inst.amount ?? 0);
+                }
+            }
+        }
+        catch { }
+    }
+    
+    decimal progressPercent = totalInstallments > 0 ? (paidInstallments * 100.0m / totalInstallments) : 0;
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/css/installment-details.css")" rel="stylesheet" type="text/css" />
+}
+
+<div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);">
+    <div class="installment-details-container">
+        
+        <!-- HEADER -->
+        <div class="installment-details-header">
+            <a href="@Url.Action("Orders", "Account")" class="installment-details-header__back-btn">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại
+            </a>
+            <h1 class="installment-details-header__title">
+                Chi tiết hồ sơ @(invoice?.invoiceCode ?? "")
+            </h1>
+            @{
+                // OrderStatus: 0=Pending/Chờ duyệt, 1=Approved/Đã duyệt, 2=Rejected/Từ chối
+                int orderStatus = 0;
+                try
+                {
+                    if (invoice?.orderStatus != null)
+                    {
+                        orderStatus = Convert.ToInt32(invoice.orderStatus);
+                    }
+                }
+                catch { orderStatus = 0; }
+                
+                string statusClass = orderStatus == 1 ? "approved" : orderStatus == 2 ? "rejected" : "pending";
+                string statusText = orderStatus == 1 ? "Đã duyệt" : orderStatus == 2 ? "Từ chối" : "Chờ duyệt";
+            }
+            <span class="installment-details-header__status-badge installment-details-header__status-badge--@statusClass">
+                @statusText
+            </span>
+        </div>
+
+        <!-- MAIN LAYOUT: 2 COLUMNS -->
+        <div class="installment-details-main-grid">
+            
+            <!-- LEFT COLUMN: INFO CARDS -->
+            <div class="installment-details-left-column">
+                
+                <!-- THÔNG TIN CHUNG -->
+                <div class="installment-details-card">
+                    <h2 class="installment-details-card__title">Thông tin chung</h2>
+                    <ul class="installment-details-card__info-list">
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Mã hồ sơ</span>
+                            <span class="installment-details-card__value">
+                                @(invoice?.invoiceCode ?? "N/A")
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Mã đơn hàng</span>
+                            <span class="installment-details-card__value">
+                                @(invoice?.invoiceCode ?? "N/A")
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Khách hàng</span>
+                            <span class="installment-details-card__value">
+                                @(invoice?.customerName ?? "N/A")
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Ngày tạo</span>
+                            <span class="installment-details-card__value">
+                                @{
+                                    try
+                                    {
+                                        var createdDate = invoice?.createdDate;
+                                        if (createdDate != null)
+                                        {
+                                            DateTime dt = Convert.ToDateTime(createdDate);
+                                            @dt.ToString("dd/MM/yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <text>N/A</text>
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        <text>N/A</text>
+                                    }
+                                }
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Ngày lập</span>
+                            <span class="installment-details-card__value">
+                                @{
+                                    try
+                                    {
+                                        var createdDate = invoice?.createdDate;
+                                        if (createdDate != null)
+                                        {
+                                            DateTime dt = Convert.ToDateTime(createdDate);
+                                            @dt.ToString("dd/MM/yyyy HH:mm")
+                                        }
+                                        else
+                                        {
+                                            <text>N/A</text>
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        <text>N/A</text>
+                                    }
+                                }
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Lý do từ chối</span>
+                            <span class="installment-details-card__value">
+                                [Lý do từ chối]
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- THÔNG TIN KHÁCH HÀNG -->
+                <div class="installment-details-card">
+                    <h2 class="installment-details-card__title">Thông tin khách hàng</h2>
+                    <ul class="installment-details-card__info-list">
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">CCCD</span>
+                            <span class="installment-details-card__value">
+                                @(kyc?.identityNumber ?? "Chưa cập nhật")
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Số điện thoại</span>
+                            <span class="installment-details-card__value">
+                                @(invoice?.customerPhone ?? "N/A")
+                            </span>
+                        </li>
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">Địa chỉ</span>
+                            <span class="installment-details-card__value">
+                                @(invoice?.fullAddress ?? invoice?.shippingAddress ?? "N/A")
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- HỢP ĐỒNG & THANH TOÁN -->
+                <div class="installment-details-card">
+                    <h2 class="installment-details-card__title">Hợp đồng & Thanh toán</h2>
+                <ul class="installment-details-card__info-list">
+                    <li class="installment-details-card__info-item">
+                        <span class="installment-details-card__label">Tổng giá trị hợp đồng</span>
+                        <span class="installment-details-card__value installment-details-card__value--primary">
+                            @{
+                                try
+                                {
+                                    decimal totalAmount = 0;
+                                    if (invoice?.totalAmount != null)
+                                    {
+                                        totalAmount = Convert.ToDecimal(invoice.totalAmount);
+                                    }
+                                    @(totalAmount.ToString("N0"))
+                                    <text>đ</text>
+                                }
+                                catch
+                                {
+                                    <text>N/A</text>
+                                }
+                            }
+                        </span>
+                    </li>
+                    <li class="installment-details-card__info-item">
+                        <span class="installment-details-card__label">Trả trước</span>
+                        <span class="installment-details-card__value">
+                            @{
+                                try
+                                {
+                                    decimal downPayment = 0;
+                                    if (invoice?.downPayment != null)
+                                    {
+                                        downPayment = Convert.ToDecimal(invoice.downPayment);
+                                    }
+                                    if (downPayment > 0)
+                                    {
+                                        @(downPayment.ToString("N0"))
+                                        <text>đ</text>
+                                    }
+                                    else
+                                    {
+                                        <text>-</text>
+                                    }
+                                }
+                                catch
+                                {
+                                    <text>-</text>
+                                }
+                            }
+                        </span>
+                    </li>
+                    <li class="installment-details-card__info-item">
+                        <span class="installment-details-card__label">Số kỳ đã trả</span>
+                        <span class="installment-details-card__value installment-details-card__value--success">
+                            @paidInstallments/@totalInstallments kỳ
+                        </span>
+                    </li>
+                    <li class="installment-details-card__info-item">
+                        <span class="installment-details-card__label">Số tiền đã trả</span>
+                        <span class="installment-details-card__value">
+                            @{
+                                if (totalPaid > 0)
+                                {
+                                    @(totalPaid.ToString("N0"))
+                                    <text>đ</text>
+                                }
+                                else
+                                {
+                                    <text>-</text>
+                                }
+                            }
+                        </span>
+                    </li>
+                    <li class="installment-details-card__info-item">
+                        <span class="installment-details-card__label">Còn lại</span>
+                        <span class="installment-details-card__value installment-details-card__value--warning">
+                            @{
+                                if (totalRemaining > 0)
+                                {
+                                    @(totalRemaining.ToString("N0"))
+                                    <text>đ</text>
+                                }
+                                else
+                                {
+                                    <text>-</text>
+                                }
+                            }
+                        </span>
+                    </li>
+                </ul>
+                
+                    <!-- PAYMENT PROGRESS -->
+                    <div class="payment-progress">
+                        <div class="payment-progress__label">
+                            <span>Tiến độ thanh toán</span>
+                            <span>@progressPercent.ToString("F1")%</span>
+                        </div>
+                        <div class="payment-progress__bar-container">
+                            <div class="payment-progress__bar" style="width: @progressPercent%">
+                                @if (progressPercent > 5)
+                                {
+                                    @progressPercent.ToString("F0")<text>%</text>
+                                }
+                            </div>
+                        </div>
+                        @if (progressPercent == 0)
+                        {
+                            <div class="payment-progress__note">
+                                <small>Lên thanh toán hoàn chất...</small>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- TÀI LIỆU ĐÍNH KÈM -->
+                <div class="installment-details-card">
+                    <h2 class="installment-details-card__title">Tài liệu đính kèm</h2>
+                    <ul class="installment-details-card__info-list">
+                        
+                        <!-- HỢP ĐỒNG GỐC -->
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">
+                                <i class="fa-solid fa-file-pdf"></i> Hợp đồng gốc (PDF)
+                            </span>
+                            <a href="#" class="installment-details-card__doc-btn">
+                                Xem
+                            </a>
+                        </li>
+
+                        <!-- ẢNH CCCD -->
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">
+                                <i class="fa-solid fa-id-card"></i> Ảnh CCCD
+                            </span>
+                            @if (kyc?.frontIdCard != null)
+                            {
+                                <a href="@kyc.frontIdCard" target="_blank" class="installment-details-card__doc-btn">
+                                    Xem
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="installment-details-card__doc-btn installment-details-card__doc-btn--disabled">
+                                    Chưa có
+                                </span>
+                            }
+                        </li>
+
+                        <!-- ẢNH CHÂN DUNG -->
+                        <li class="installment-details-card__info-item">
+                            <span class="installment-details-card__label">
+                                <i class="fa-solid fa-user"></i> Ảnh chân dung
+                            </span>
+                            @if (kyc?.selfieWithId != null)
+                            {
+                                <a href="@kyc.selfieWithId" target="_blank" class="installment-details-card__doc-btn">
+                                    Xem
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="installment-details-card__doc-btn installment-details-card__doc-btn--disabled">
+                                    Chưa có
+                                </span>
+                            }
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+            
+            <!-- RIGHT COLUMN: PAYMENT HISTORY TABLE -->
+            <div class="installment-details-right-column">
+                <div class="installment-details-card">
+                    <h2 class="installment-details-card__title">Lịch sử thanh toán</h2>
+                    <div class="installment-details-table-wrapper">
+                        <table class="installment-details-table">
+                            <thead>
+                                <tr>
+                                    <th>Kỳ</th>
+                                    <th>Ngày đến hạn</th>
+                                    <th>Số tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày thanh toán</th>
+                                    <th>Ghi chú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    if (installments != null)
+                                    {
+                                        try
+                                        {
+                                            var installmentList = installments is System.Collections.IEnumerable ? installments : new List<dynamic>();
+                                            int index = 1;
+                                            foreach (var inst in installmentList)
+                                            {
+                                                string instStatus = inst.status?.ToString() ?? "";
+                                                string instStatusClass = instStatus == "Paid" ? "status-paid" : instStatus == "Overdue" ? "status-overdue" : "status-pending";
+                                                string instStatusText = instStatus == "Paid" ? "Đã thanh toán" : instStatus == "Overdue" ? "Quá hạn" : "Chưa thanh toán";
+                                                
+                                                <tr>
+                                                    <td data-label="Kỳ">@index</td>
+                                                    <td data-label="Ngày đến hạn">
+                                                        @{
+                                                            try
+                                                            {
+                                                                var dueDate = inst.dueDate;
+                                                                if (dueDate != null)
+                                                                {
+                                                                    DateTime dt = Convert.ToDateTime(dueDate);
+                                                                    @dt.ToString("dd/MM/yyyy")
+                                                                }
+                                                                else
+                                                                {
+                                                                    <text>-</text>
+                                                                }
+                                                            }
+                                                            catch
+                                                            {
+                                                                <text>-</text>
+                                                            }
+                                                        }
+                                                    </td>
+                                                    <td data-label="Số tiền">
+                                                        @{
+                                                            try
+                                                            {
+                                                                decimal amount = 0;
+                                                                if (inst.amount != null)
+                                                                {
+                                                                    amount = Convert.ToDecimal(inst.amount);
+                                                                }
+                                                                @(amount.ToString("N0"))
+                                                                <text>đ</text>
+                                                            }
+                                                            catch
+                                                            {
+                                                                <text>-</text>
+                                                            }
+                                                        }
+                                                    </td>
+                                                    <td data-label="Trạng thái">
+                                                        <span class="installment-status @instStatusClass">@instStatusText</span>
+                                                    </td>
+                                                    <td data-label="Ngày thanh toán">
+                                                        @{
+                                                            try
+                                                            {
+                                                                var paidDate = inst.paidDate;
+                                                                if (paidDate != null)
+                                                                {
+                                                                    DateTime dt = Convert.ToDateTime(paidDate);
+                                                                    @dt.ToString("dd/MM/yyyy")
+                                                                }
+                                                                else
+                                                                {
+                                                                    <text>-</text>
+                                                                }
+                                                            }
+                                                            catch
+                                                            {
+                                                                <text>-</text>
+                                                            }
+                                                        }
+                                                    </td>
+                                                    <td data-label="Ghi chú">@(inst.note ?? "-")</td>
+                                                </tr>
+                                                index++;
+                                            }
+                                        }
+                                        catch { }
+                                    }
+                                }
+                                @if (installments == null || !((installments is System.Collections.IEnumerable) && ((System.Collections.IEnumerable)installments).Cast<object>().Any()))
+                                {
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: #6c757d;">Chưa có lịch sử thanh toán</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Animate progress bar on page load
+            setTimeout(function() {
+                $('.payment-progress__bar').css('opacity', '1');
+            }, 300);
+        });
+    </script>
+}
+

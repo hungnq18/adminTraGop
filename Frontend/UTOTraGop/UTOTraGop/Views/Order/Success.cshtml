@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title ?? "Thành công";
+    string successType = ViewBag.CheckoutType ?? "tragop";
+    
+    // Get order data from TempData
+    string productName = TempData["ProductName"]?.ToString() ?? "Sản phẩm";
+    decimal productPrice = TempData["ProductPrice"] != null ? (decimal)TempData["ProductPrice"] : 0;
+    decimal downPayment = TempData["DownPayment"] != null ? (decimal)TempData["DownPayment"] : 0;
+    decimal monthlyPayment = TempData["MonthlyPayment"] != null ? (decimal)TempData["MonthlyPayment"] : 0;
+    int installmentMonths = TempData["InstallmentMonths"] != null ? (int)TempData["InstallmentMonths"] : 12;
+    string customerName = TempData["CustomerName"]?.ToString() ?? "";
+    string customerPhone = TempData["CustomerPhone"]?.ToString() ?? "";
+    int downPaymentPercent = TempData["DownPaymentPercent"] != null ? (int)TempData["DownPaymentPercent"] : 0;
+    bool orderSuccess = TempData["OrderSuccess"] != null ? (bool)TempData["OrderSuccess"] : false;
+}
+
+@if (successType == "doidiem")
+{
+    <!-- =============== SUCCESS ĐỔI ĐIỂM =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="success-icon primary">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="success-title primary-title">
+                Thanh toán thành công
+            </div>
+            <div class="success-name">
+                Cảm ơn Quý khách đã mua sản phẩm MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN
+            </div>
+            <div class="success-desc">
+                Quý khách có thể tra cứu tình trạng đơn hàng tại <a class="main-login-link" style="color: var(--primary-color);" href="@Url.Action("Orders", "Account")">Quản lý đơn hàng</a>
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+else if (successType == "tragop")
+{
+    <!-- =============== SUCCESS TRẢ GÓP =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="success-icon primary">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="success-title primary-title">
+                Đăng ký trả góp thành công
+            </div>
+            <div class="success-name">
+                Cảm ơn Quý khách đã đăng ký trả góp sản phẩm @productName
+            </div>
+            <div class="success-desc">
+                Quý khách có thể tra cứu tình trạng xét duyệt hồ sơ trả góp và thanh toán tiền trả trước tại <a class="main-login-link" style="color: var(--primary-color);" href="@Url.Action("Orders", "Account")">Quản lý đơn hàng</a>
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+else if (successType == "tragop-hangthang")
+{
+    <!-- =============== SUCCESS TRẢ GÓP HÀNG THÁNG =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="success-icon primary">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="success-title primary-title">
+                Trả góp thành công
+            </div>
+            <div class="success-name">
+                Cảm ơn Quý khách đã trả góp kỳ 02, 03 cho MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN
+            </div>
+            <div class="success-desc text-center">
+                Quý khách có thể tra cứu tình trạng trả góp tại <a class="main-login-link" style="color: var(--primary-color);" href="@Url.Action("InstallmentInfo", "Order")">Thông tin trả góp</a>
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+else if (successType == "xacminh")
+{
+    <!-- =============== SUCCESS XÁC MINH THÔNG TIN =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="success-icon primary">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="success-title primary-title">
+                GỬI YÊU CẦU XÁC MINH THÔNG TIN THÀNH CÔNG
+            </div>
+            <div class="success-name">
+                Cảm ơn Quý khách đã xác minh thông tin thanh toán
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- =============== SUCCESS DEFAULT =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <div class="success-icon primary">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="success-title primary-title">
+                Thành công
+            </div>
+            <div class="success-name">
+                Cảm ơn Quý khách!
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>@ViewBag.Title - Admin UTOTraGop</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- FontAwesome 6.1 -->
+    <link href="~/Content/css/fontawesome-6.1/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Animation Libraries -->
+    <link href="~/Content/css/animate.css" rel="stylesheet" />
+    
+    <!-- Custom Styles -->
+    <link href="~/Content/css/base.css" rel="stylesheet" />
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    <link href="~/Content/css/Site.css" rel="stylesheet" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="~/Content/images/unimarkfav.png">
+    
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="admin-brand">
+                <div class="logo-wrapper">
+                    <svg class="uniontek-logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 5 L30 30 L55 45 Z" fill="white"/>
+                        <path d="M30 30 L5 15 L5 45 Z" fill="white" opacity="0.8"/>
+                        <circle cx="30" cy="30" r="5" fill="white"/>
+                    </svg>
+                </div>
+                <h5 class="brand-text">UNIONTEK</h5>
+                <small class="brand-tagline">MAKE YOUR LIFE SIMPLE</small>
+            </div>
+            
+            <nav class="admin-nav">
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Statistics")" class="active">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thống kê</span>
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý sản phẩm</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Sản phẩm</a></li>
+                            <li><a href="#" class="dropdown-item">Danh mục</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý kho chi nhánh</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Kho hàng</a></li>
+                            <li><a href="#" class="dropdown-item">Chi nhánh</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý đơn hàng</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="@Url.Action("Index", "Orders")" class="dropdown-item">Đơn hàng</a></li>
+                            <li><a href="#" class="dropdown-item">Hóa đơn</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý trả góp</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Đơn trả góp</a></li>
+                            <li><a href="#" class="dropdown-item">Thanh toán</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý giao dịch</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Giao dịch</a></li>
+                            <li><a href="#" class="dropdown-item">Lịch sử</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý tài khoản</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Tài khoản</a></li>
+                            <li><a href="#" class="dropdown-item">Phân quyền</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý thống báo</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item">Thông báo</a></li>
+                            <li><a href="#" class="dropdown-item">Tin nhắn</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thông tin quản trị</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>@ViewBag.Title</h1>
+                <div class="admin-user">
+                    <span>Xin chào, Admin</span>
+                </div>
+            </div>
+            
+            <div class="admin-main">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/Content/js/jquery.min.js"></script>
+    <script src="~/Content/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sidebar menu functionality
+        $(document).ready(function() {
+            // Handle dropdown toggle
+            $('.admin-nav .dropdown-toggle').click(function(e) {
+                e.preventDefault();
+                var $dropdown = $(this).parent('.dropdown');
+                var $menu = $(this).siblings('.dropdown-menu');
+                
+                // Close all other dropdowns
+                $('.admin-nav .dropdown').not($dropdown).removeClass('show');
+                $('.admin-nav .dropdown-menu').not($menu).slideUp(200);
+                
+                // Toggle current dropdown
+                $dropdown.toggleClass('show');
+                $menu.slideToggle(200);
+            });
+            
+            // Handle dropdown item clicks
+            $('.admin-nav .dropdown-item').click(function(e) {
+                // Only prevent default if it's a placeholder link
+                if ($(this).attr('href') === '#') {
+                    e.preventDefault();
+                }
+                
+                // Remove active class from other items
+                $('.admin-nav .dropdown-item').removeClass('active');
+                $('.admin-nav a').not('.dropdown-toggle').removeClass('active');
+                
+                // Add active class to clicked item
+                $(this).addClass('active');
+            });
+            
+            // Handle main nav item clicks
+            $('.admin-nav > ul > li > a').not('.dropdown-toggle').click(function() {
+                $('.admin-nav a').removeClass('active');
+                $(this).addClass('active');
+            });
+        });
+    </script>
+    
+    @RenderSection("scripts", required: false)
+</body>
+</html>

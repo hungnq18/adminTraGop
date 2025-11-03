@@ -1,0 +1,575 @@
+@{@{@{
+
+    ViewBag.Title = "Thống kê";
+
+}    ViewBag.Title = "Thống kê";    ViewBag.Title = "Thống kê tài chính";
+
+
+
+<div class="statistics-page-new">}}
+
+    <!-- Date Filter Bar -->
+
+    <div class="filter-bar">
+
+        <div class="filter-inputs">
+
+            <div class="input-group-custom"><div class="statistics-page"><div class="statistics-container">
+
+                <label>Từ ngày</label>
+
+                <input type="date" class="date-input" id="fromDate" value="09/01/2025" />    <!-- Date Filter Section -->    <!-- Breadcrumb -->
+
+            </div>
+
+            <div class="input-group-custom">    <div class="date-filter-section">    <nav aria-label="breadcrumb" class="mb-4">
+
+                <label>Đến ngày</label>
+
+                <input type="date" class="date-input" id="toDate" value="09/30/2025" />        <div class="filter-row">        <ol class="breadcrumb">
+
+            </div>
+
+        </div>            <div class="filter-group">            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
+
+        <div class="filter-buttons">
+
+            <button class="btn-stats">Thống kê</button>                <label>Từ ngày</label>            <li class="breadcrumb-item active" aria-current="page">Thống kê</li>
+
+            <button class="btn-export">Xuất File</button>
+
+        </div>                <input type="date" class="form-control date-input" id="fromDate" value="2025-09-01" />        </ol>
+
+    </div>
+
+            </div>    </nav>
+
+    <!-- Financial Statistics -->
+
+    <div class="stats-section">            <div class="filter-group">
+
+        <div class="section-title-green">Thống kê tài chính</div>
+
+        <div class="cards-container">                <label>Đến ngày</label>    <!-- Date Filter Section -->
+
+            <div class="stat-card-new">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>                <input type="date" class="form-control date-input" id="toDate" value="2025-09-30" />    <div class="filter-section mb-4">
+
+                <div class="card-number">54,224,382</div>
+
+                <div class="card-text">Tổng nạp điểm</div>            </div>        <h5 class="mb-3"><i class="fas fa-filter"></i> Bộ lọc thời gian</h5>
+
+            </div>
+
+            <div class="stat-card-new">            <div class="filter-actions">        <div class="row">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>
+
+                <div class="card-number">2,645,000</div>                <button type="button" class="btn btn-info">Thống kê</button>            <div class="col-md-3">
+
+                <div class="card-text">Tổng rút</div>
+
+            </div>                <button type="button" class="btn btn-success">Xuất File</button>                <label for="fromDate" class="form-label">Từ ngày</label>
+
+            <div class="stat-card-new">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>            </div>                <input type="date" class="form-control" id="fromDate" value="2025-09-01">
+
+                <div class="card-number">2,645,000</div>
+
+                <div class="card-text">Chờ rút</div>        </div>            </div>
+
+            </div>
+
+            <div class="stat-card-new">    </div>            <div class="col-md-3">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>
+
+                <div class="card-number">16,652,200</div>                <label for="toDate" class="form-label">Đến ngày</label>
+
+                <div class="card-text">Tổng VỊ tiêu dùng</div>
+
+            </div>    <!-- Financial Statistics Section -->                <input type="date" class="form-control" id="toDate" value="2025-09-30">
+
+            <div class="stat-card-new">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>    <div class="section-header">Thống kê tài chính</div>            </div>
+
+                <div class="card-number">27,363,242</div>
+
+                <div class="card-text">Tổng vị VỊ thưởng</div>    <div class="stats-grid">            <div class="col-md-6 d-flex align-items-end">
+
+            </div>
+
+            <div class="stat-card-new">        <div class="stat-card financial">                <button type="button" class="btn btn-search me-2" onclick="updateStatistics()">
+
+                <div class="card-icon-tr"><i class="fas fa-dollar-sign"></i></div>
+
+                <div class="card-number">620,900</div>            <div class="stat-icon money-icon">                    <i class="fas fa-chart-bar"></i> Thống kê
+
+                <div class="card-text">Tổng thuế TNCN</div>
+
+            </div>                <i class="fas fa-dollar-sign"></i>                </button>
+
+        </div>
+
+    </div>            </div>                <button type="button" class="btn btn-outline-primary" onclick="exportReport()">
+
+
+
+    <!-- Order Statistics -->            <div class="stat-content">                    <i class="fas fa-file-export"></i> Xuất File
+
+    <div class="stats-section">
+
+        <div class="section-title-green">Thống kê tổng đơn hàng</div>                <div class="stat-value">54,224,382</div>                </button>
+
+        <div class="cards-container orders-grid">
+
+            <div class="stat-card-new">                <div class="stat-label">Tổng nạp điểm</div>            </div>
+
+                <div class="card-icon-tr"><i class="fas fa-gift"></i></div>
+
+                <div class="card-number">189,064,500</div>            </div>        </div>
+
+                <div class="card-text">Tổng bán sản phẩm</div>
+
+            </div>        </div>    </div>
+
+            <div class="stat-card-new">
+
+                <div class="card-icon-tr"><i class="fas fa-gift"></i></div>        
+
+                <div class="card-number">49</div>
+
+                <div class="card-text">Tổng đơn hàng</div>        <div class="stat-card financial">    <!-- Financial Statistics Section -->
+
+            </div>
+
+            <div class="stat-card-new">            <div class="stat-icon money-icon">    <div class="row stats-row">
+
+                <div class="card-icon-tr"><i class="fas fa-gift"></i></div>
+
+                <div class="card-number">6</div>                <i class="fas fa-dollar-sign"></i>        <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card-text">Đơn hàng chưa giao</div>
+
+            </div>            </div>            <div class="stats-card deposit">
+
+            <div class="stat-card-new">
+
+                <div class="card-icon-tr"><i class="fas fa-gift"></i></div>            <div class="stat-content">                <h3 id="totalDeposit">54,224,382</h3>
+
+                <div class="card-number">43</div>
+
+                <div class="card-text">Đơn hàng đã giao</div>                <div class="stat-value">2,645,000</div>                <p>Tổng nạp điểm</p>
+
+            </div>
+
+        </div>                <div class="stat-label">Tổng rút</div>                <i class="fas fa-coins"></i>
+
+    </div>
+
+            </div>            </div>
+
+    <!-- Today Orders -->
+
+    <div class="stats-section">        </div>        </div>
+
+        <div class="section-title-green">Thống kê đơn hàng hôm nay</div>
+
+        <div class="table-wrapper-new">                <div class="col-lg-4 col-md-6 mb-4">
+
+            <!-- Table content will go here -->
+
+            <p style="text-align: center; padding: 40px; color: #999;">Không có đơn hàng nào hôm nay</p>        <div class="stat-card financial">            <div class="stats-card withdraw">
+
+        </div>
+
+    </div>            <div class="stat-icon money-icon">                <h3 id="totalWithdraw">2,645,000</h3>
+
+</div>
+
+                <i class="fas fa-dollar-sign"></i>                <p>Tổng rút</p>
+
+            </div>                <i class="fas fa-money-bill-wave"></i>
+
+            <div class="stat-content">            </div>
+
+                <div class="stat-value">2,645,000</div>        </div>
+
+                <div class="stat-label">Chờ rút</div>        <div class="col-lg-4 col-md-6 mb-4">
+
+            </div>            <div class="stats-card">
+
+        </div>                <h3 id="pendingWithdraw">2,645,000</h3>
+
+                        <p>Chờ rút</p>
+
+        <div class="stat-card financial">                <i class="fas fa-clock"></i>
+
+            <div class="stat-icon money-icon">            </div>
+
+                <i class="fas fa-dollar-sign"></i>        </div>
+
+            </div>        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="stat-content">            <div class="stats-card">
+
+                <div class="stat-value">16,652,200</div>                <h3 id="consumerWallet">16,652,200</h3>
+
+                <div class="stat-label">Tổng VỊ tiêu dùng</div>                <p>Tổng ví tiêu dùng</p>
+
+            </div>                <i class="fas fa-wallet"></i>
+
+        </div>            </div>
+
+                </div>
+
+        <div class="stat-card financial">        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="stat-icon money-icon">            <div class="stats-card profit">
+
+                <i class="fas fa-dollar-sign"></i>                <h3 id="rewardWallet">27,363,242</h3>
+
+            </div>                <p>Tổng ví thưởng</p>
+
+            <div class="stat-content">                <i class="fas fa-gift"></i>
+
+                <div class="stat-value">27,363,242</div>            </div>
+
+                <div class="stat-label">Tổng vị VỊ thưởng</div>        </div>
+
+            </div>        <div class="col-lg-4 col-md-6 mb-4">
+
+        </div>            <div class="stats-card orders">
+
+                        <h3 id="tax">620,900</h3>
+
+        <div class="stat-card financial">                <p>Tổng thuế TNCN</p>
+
+            <div class="stat-icon money-icon">                <i class="fas fa-percentage"></i>
+
+                <i class="fas fa-dollar-sign"></i>            </div>
+
+            </div>        </div>
+
+            <div class="stat-content">    </div>
+
+                <div class="stat-value">620,900</div>
+
+                <div class="stat-label">Tổng thuế TNCN</div>    <!-- Order Statistics Section -->
+
+            </div>    <div class="row stats-row">
+
+        </div>        <div class="col-lg-3 col-md-6 mb-4">
+
+    </div>            <div class="stats-card profit">
+
+                <h3 id="totalSales">189,064,500</h3>
+
+    <!-- Order Statistics Section -->                <p>Tổng bán sản phẩm</p>
+
+    <div class="section-header">Thống kê tổng đơn hàng</div>                <i class="fas fa-shopping-bag"></i>
+
+    <div class="stats-grid orders">            </div>
+
+        <div class="stat-card order">        </div>
+
+            <div class="stat-icon gift-icon">        <div class="col-lg-3 col-md-6 mb-4">
+
+                <i class="fas fa-gift"></i>            <div class="stats-card orders">
+
+            </div>                <h3 id="totalOrders">49</h3>
+
+            <div class="stat-content">                <p>Tổng đơn hàng</p>
+
+                <div class="stat-value">189,064,500</div>                <i class="fas fa-list-alt"></i>
+
+                <div class="stat-label">Tổng bán sản phẩm</div>            </div>
+
+            </div>        </div>
+
+        </div>        <div class="col-lg-3 col-md-6 mb-4">
+
+                    <div class="stats-card">
+
+        <div class="stat-card order">                <h3 id="pendingOrders">6</h3>
+
+            <div class="stat-icon gift-icon">                <p>Đơn hàng chưa giao</p>
+
+                <i class="fas fa-gift"></i>                <i class="fas fa-clock"></i>
+
+            </div>            </div>
+
+            <div class="stat-content">        </div>
+
+                <div class="stat-value">49</div>        <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="stat-label">Tổng đơn hàng</div>            <div class="stats-card deposit">
+
+            </div>                <h3 id="deliveredOrders">43</h3>
+
+        </div>                <p>Đơn hàng đã giao</p>
+
+                        <i class="fas fa-check-circle"></i>
+
+        <div class="stat-card order">            </div>
+
+            <div class="stat-icon gift-icon">        </div>
+
+                <i class="fas fa-gift"></i>    </div>
+
+            </div>
+
+            <div class="stat-content">    <!-- Daily Order Statistics Section -->
+
+                <div class="stat-value">6</div>    <div class="daily-stats-section">
+
+                <div class="stat-label">Đơn hàng chưa giao</div>        <div class="section-header">
+
+            </div>            <h5><i class="fas fa-calendar-day"></i> Thống kê đơn hàng hôm nay</h5>
+
+        </div>        </div>
+
+                <div class="table-container">
+
+        <div class="stat-card order">            <div class="table-responsive">
+
+            <div class="stat-icon gift-icon">                <table class="table table-hover mb-0">
+
+                <i class="fas fa-gift"></i>                    <thead>
+
+            </div>                        <tr>
+
+            <div class="stat-content">                            <th>Thời gian</th>
+
+                <div class="stat-value">43</div>                            <th>Loại đơn hàng</th>
+
+                <div class="stat-label">Đơn hàng đã giao</div>                            <th>Số lượng</th>
+
+            </div>                            <th>Tổng giá trị</th>
+
+        </div>                            <th>Trạng thái</th>
+
+    </div>                        </tr>
+
+                    </thead>
+
+    <!-- Today's Orders Section -->                    <tbody id="dailyOrdersTable">
+
+    <div class="section-header">Thống kê đơn hàng hôm nay</div>                        <tr>
+
+    <div class="today-orders-section">                            <td>08:00 - 12:00</td>
+
+        <div class="orders-table-wrapper">                            <td><span class="badge bg-primary">Trả góp</span></td>
+
+            <table class="table orders-table">                            <td>12</td>
+
+                <thead>                            <td>45,000,000đ</td>
+
+                    <tr>                            <td><span class="badge bg-success">Hoàn thành</span></td>
+
+                        <th>Mã đơn hàng</th>                        </tr>
+
+                        <th>Khách hàng</th>                        <tr>
+
+                        <th>Sản phẩm</th>                            <td>12:00 - 16:00</td>
+
+                        <th>Tổng tiền</th>                            <td><span class="badge bg-success">Giá sỉ</span></td>
+
+                        <th>Trạng thái</th>                            <td>8</td>
+
+                        <th>Ngày đặt</th>                            <td>32,500,000đ</td>
+
+                        <th>Thao tác</th>                            <td><span class="badge bg-warning">Đang xử lý</span></td>
+
+                    </tr>                        </tr>
+
+                </thead>                        <tr>
+
+                <tbody>                            <td>16:00 - 20:00</td>
+
+                    <tr>                            <td><span class="badge bg-warning">Đổi điểm</span></td>
+
+                        <td colspan="7" class="text-center">Không có đơn hàng nào hôm nay</td>                            <td>5</td>
+
+                    </tr>                            <td>15,200,000đ</td>
+
+                </tbody>                            <td><span class="badge bg-info">Chờ duyệt</span></td>
+
+            </table>                        </tr>
+
+        </div>                        <tr>
+
+    </div>                            <td>20:00 - 24:00</td>
+
+</div>                            <td><span class="badge bg-info">Khu vực</span></td>
+
+                            <td>3</td>
+
+@section scripts {                            <td>8,750,000đ</td>
+
+    <script>                            <td><span class="badge bg-success">Hoàn thành</span></td>
+
+        $(document).ready(function() {                        </tr>
+
+            // Set default dates                    </tbody>
+
+            var today = new Date();                </table>
+
+            var firstDay = new Date(today.getFullYear(), today.getMonth(), 1);            </div>
+
+                    </div>
+
+            $('#fromDate').val(formatDate(firstDay));    </div>
+
+            $('#toDate').val(formatDate(today));</div>
+
+            
+
+            function formatDate(date) {@section Scripts {
+
+                var month = '' + (date.getMonth() + 1);    <script>
+
+                var day = '' + date.getDate();        function updateStatistics() {
+
+                var year = date.getFullYear();            var fromDate = $('#fromDate').val();
+
+            var toDate = $('#toDate').val();
+
+                if (month.length < 2) month = '0' + month;            
+
+                if (day.length < 2) day = '0' + day;            if (!fromDate || !toDate) {
+
+                toastr.warning('Vui lòng chọn khoảng thời gian');
+
+                return [year, month, day].join('-');                return;
+
+            }            }
+
+        });            
+
+    </script>            if (new Date(fromDate) > new Date(toDate)) {
+
+}                toastr.error('Ngày bắt đầu phải nhỏ hơn ngày kết thúc');
+
+                return;
+            }
+            
+            // Show loading
+            $('.statistics-container').addClass('loading');
+            
+            // Get Financial Data
+            $.ajax({
+                url: '@Url.Action("GetFinancialData", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        updateFinancialDisplay(response.data);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi tải dữ liệu tài chính');
+                }
+            });
+            
+            // Get Order Data
+            $.ajax({
+                url: '@Url.Action("GetOrderData", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        updateOrderDisplay(response.data);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                    $('.statistics-container').removeClass('loading');
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi tải dữ liệu đơn hàng');
+                    $('.statistics-container').removeClass('loading');
+                }
+            });
+        }
+        
+        function updateFinancialDisplay(data) {
+            $('#totalDeposit').text(formatNumber(data.totalDeposit));
+            $('#totalWithdraw').text(formatNumber(data.totalWithdraw));
+            $('#pendingWithdraw').text(formatNumber(data.pendingWithdraw));
+            $('#consumerWallet').text(formatNumber(data.consumerWallet));
+            $('#rewardWallet').text(formatNumber(data.rewardWallet));
+            $('#tax').text(formatNumber(data.tax));
+        }
+        
+        function updateOrderDisplay(data) {
+            $('#totalSales').text(formatNumber(data.totalSales));
+            $('#totalOrders').text(data.totalOrders);
+            $('#pendingOrders').text(data.pendingOrders);
+            $('#deliveredOrders').text(data.deliveredOrders);
+        }
+        
+        function formatNumber(num) {
+            return new Intl.NumberFormat('vi-VN').format(num);
+        }
+        
+        function exportReport() {
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            
+            if (!fromDate || !toDate) {
+                toastr.warning('Vui lòng chọn khoảng thời gian');
+                return;
+            }
+            
+            $.ajax({
+                url: '@Url.Action("ExportReport", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    reportType: 'comprehensive',
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        if (response.downloadUrl) {
+                            window.open(response.downloadUrl, '_blank');
+                        }
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi xuất báo cáo');
+                }
+            });
+        }
+        
+        $(document).ready(function() {
+            // Set default dates (current month)
+            var today = new Date();
+            var firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            var lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            
+            $('#fromDate').val(firstDay.toISOString().split('T')[0]);
+            $('#toDate').val(lastDay.toISOString().split('T')[0]);
+            
+            // Auto-load statistics on page load
+            updateStatistics();
+        });
+    </script>
+}

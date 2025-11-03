@@ -1,0 +1,339 @@
+﻿@{
+    ViewBag.Title = "Hồ sơ trả góp";
+}
+
+<div class="tragop-page-container">
+    
+    <!-- Filter Section -->
+    <div class="tragop-filter-bar">
+        <div class="filter-inputs">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="filter-input" placeholder="Từ khóa" />
+            </div>
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="filter-input" value="2020-01-01" />
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="filter-input" value="2025-12-31" />
+            </div>
+            <div class="filter-item">
+                <label>VP phụ trách</label>
+                <select class="filter-input">
+                    <option>Tất cả</option>
+                    <option>VP A</option>
+                    <option>VP B</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Trạng thái hồ sơ</label>
+                <select class="filter-input">
+                    <option>Tất cả</option>
+                    <option>Chờ duyệt</option>
+                    <option>Đã duyệt</option>
+                    <option>Từ chối</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Tình trạng thanh toán</label>
+                <select class="filter-input">
+                    <option>Tất cả</option>
+                    <option>Đúng hạn</option>
+                    <option>Trễ hạn</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-actions">
+            <button class="btn-filter btn-search"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-filter btn-clear"><i class="fas fa-times"></i> Xóa lọc</button>
+        </div>
+    </div>
+
+    <!-- Action Buttons Row -->
+    <div class="action-buttons-row">
+        <button class="btn-action btn-approve"><i class="fas fa-check"></i> Duyệt hợp đồng</button>
+        <button class="btn-action btn-remind"><i class="fas fa-bell"></i> Gửi nhắc nhở</button>
+        <button class="btn-action btn-export"><i class="fas fa-file-excel"></i> In trang hiện tại</button>
+        <button class="btn-action btn-payment"><i class="fas fa-money-bill"></i> Đã thanh toán kỳ</button>
+    </div>
+
+    <!-- Data Table -->
+    <div class="tragop-table-wrapper">
+        <table class="tragop-data-table">
+            <thead>
+                <tr>
+                    <th width="50">
+                        <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th width="120">Ngày tạo</th>
+                    <th width="150">Tên khách hàng</th>
+                    <th width="100">Trạng thái<br/>hợp đồng</th>
+                    <th width="80">VP phụ<br/>trách</th>
+                    <th width="120">Giá trị hợp đồng</th>
+                    <th width="120">Trả trước</th>
+                    <th width="200">Tiến độ thanh toán</th>
+                    <th width="120">Tiền đã trả<br/>trong kỳ</th>
+                    <th width="100">Còn lại</th>
+                    <th width="100">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/08/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-pending">Chờ duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">0/12 kỳ (0%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right">14.000.000</td>
+                    <td class="text-right">11.000.000</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/08/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">3/12 kỳ (25%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-blue" style="width: 25%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right">18.000.000</td>
+                    <td class="text-right">7.000.000</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/07/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-rejected">Từ chối</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">5/12 kỳ (42%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-orange" style="width: 42%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right">16.000.000</td>
+                    <td class="text-right">9.000.000</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/07/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">9/12 kỳ (75%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-blue" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/05/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">12/12 kỳ (100%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-green" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right">23.000.000</td>
+                    <td class="text-right">2.000.000</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">12/12 kỳ (100%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-green" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">0</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">10/12 kỳ (83%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-blue" style="width: 83%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/07/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>
+                    <td>VP A</td>
+                    <td class="text-right">25.000.000</td>
+                    <td class="text-right">13.000.000</td>
+                    <td>
+                        <div class="payment-progress-bar">
+                            <span class="progress-text">6/12 kỳ (50%)</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bg-blue" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="pagination-info">
+            <label>Hiển thị:</label>
+            <select class="page-size-select" id="pageSize" onchange="changePageSize()">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span id="paginationInfo">Hiển thị 0 - 0 của 0 hợp đồng</span>
+        </div>
+        <div class="pagination-controls">
+            <button class="page-btn" id="prevPage" onclick="goToPrevPage()">&lt;</button>
+            <div id="pageNumbers" class="page-numbers"></div>
+            <button class="page-btn" id="nextPage" onclick="goToNextPage()">&gt;</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/tragop.js"></script>

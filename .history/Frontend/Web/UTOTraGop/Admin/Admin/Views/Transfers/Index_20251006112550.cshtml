@@ -1,0 +1,991 @@
+@{
+    ViewBag.Title = "Hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tragop-page-container">
+    
+    <!-- Filter Section -->
+    <div class="tragop-filter-bar">
+        <div class="filter-inputs">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="filter-input" id="filterKeyword" placeholder="Tìm kiếm..." />
+            </div>
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="filter-input" id="filterFromDate" value="2020-01-01" />
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="filter-input" id="filterToDate" value="2025-12-31" />
+            </div>
+            <div class="filter-item">
+                <label>VP phụ trách</label>
+                <select class="filter-input" id="filterVP">
+                    <option value="">Tất cả</option>
+                    <option value="VP A">VP A</option>
+                    <option value="VP B">VP B</option>
+                    <option value="VP C">VP C</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Trạng thái hồ sơ</label>
+                <select class="filter-input" id="filterStatus">
+                    <option value="">Tất cả</option>
+                    <option value="Chờ duyệt">Chờ duyệt</option>
+                    <option value="Đã duyệt">Đã duyệt</option>
+                    <option value="Từ chối">Từ chối</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Tình trạng thanh toán</label>
+                <select class="filter-input" id="filterPayment">
+                    <option value="">Tất cả</option>
+                    <option value="Đang trả">Đang trả</option>
+                    <option value="Hoàn thành">Hoàn thành</option>
+                    <option value="Quá hạn">Quá hạn</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-actions">
+            <button class="btn-filter btn-search" onclick="searchInstallments()"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-filter btn-clear" onclick="clearFilters()"><i class="fas fa-times"></i> Xóa lọc</button>
+        </div>
+    </div>
+
+    <!-- Action Buttons Row -->
+    <div class="action-buttons-row">
+        <button class="btn-action btn-approve" onclick="approveSelected()"><i class="fas fa-check"></i> Duyệt hợp đồng</button>
+        <button class="btn-action btn-remind" onclick="sendReminder()"><i class="fas fa-bell"></i> Gửi nhắc nhở</button>
+        <button class="btn-action btn-export" onclick="printCurrent()"><i class="fas fa-file-excel"></i> In trang hiện tại</button>
+        <button class="btn-action btn-payment" onclick="markAsPaid()"><i class="fas fa-money-bill"></i> Đã thanh toán kỳ</button>
+    </div>
+
+    <!-- Data Table -->
+    <div class="tragop-table-wrapper">
+        <table class="tragop-data-table">
+            <thead>
+                <tr>
+                    <th width="50">
+                        <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th width="120">Ngày tạo</th>
+                    <th width="150">Tên khách hàng</th>
+                    <th width="100">Trạng thái<br/>hồ sơ</th>
+                    <th width="80">VP phụ<br/>trách</th>
+                    <th width="120">Giá trị<br/>hợp đồng</th>
+                    <th width="120">Trả trước</th>
+                    <th width="200">Tiến độ thanh toán</th>
+                    <th width="120">Số tiền<br/>đã trả</th>
+                    <th width="100">Còn lại</th>
+                    <th width="100">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <td class="text-right"></td>
+                <td class="text-right"></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(1)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveInstallment(1)"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="rejectInstallment(1)"><i class="fas fa-times"></i> Từ chối</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-pending">Chờ duyệt</span></td>
+                <td></td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">0/12 kỳ (0%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right"></td>
+                <td class="text-right"></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(2)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveInstallment(2)"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="rejectInstallment(2)"><i class="fas fa-times"></i> Từ chối</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/08/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-approved">Đã duyệt</span></td>
+                <td>VP A</td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">1/12 kỳ (8%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar progress-bar-success" style="width: 8%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right">14.000.000</td>
+                <td class="text-right">11.000.000</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(3)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminder(3)"><i class="fas fa-bell"></i> Gửi nhắc nhở</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/07/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-approved">Đã duyệt</span></td>
+                <td>VP A</td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">5/12 kỳ (43%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar progress-bar-warning" style="width: 43%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right">18.000.000</td>
+                <td class="text-right">7.000.000</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(4)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminder(4)"><i class="fas fa-bell"></i> Gửi nhắc nhở</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/07/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-rejected">Từ chối</span></td>
+                <td></td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">0/12 kỳ (0%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right"></td>
+                <td class="text-right"></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(5)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/05/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-approved">Đã duyệt</span></td>
+                <td>VP A</td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">3/12 kỳ (25%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar progress-bar-warning" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right">16.000.000</td>
+                <td class="text-right">9.000.000</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(6)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminder(6)"><i class="fas fa-bell"></i> Gửi nhắc nhở</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/05/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-rejected">Từ chối</span></td>
+                <td></td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">0/12 kỳ (0%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right"></td>
+                <td class="text-right"></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(7)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/03/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-approved">Đã duyệt</span></td>
+                <td>VP A</td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">10/12 kỳ (25%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar progress-bar-info" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right">23.000.000</td>
+                <td class="text-right">2.000.000</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(8)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminder(8)"><i class="fas fa-bell"></i> Gửi nhắc nhở</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="installment-checkbox" /></td>
+                <td>12/02/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td><span class="badge badge-approved">Đã duyệt</span></td>
+                <td>VP A</td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">13.000.000</td>
+                <td>
+                    <div class="progress-info">
+                        <span class="progress-text">12/12 kỳ (25%)</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar progress-bar-complete" style="width: 25%"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="text-right">25.000.000</td>
+                <td class="text-right">0</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(9)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#">‹</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">›</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+
+<style>
+    /* Installment Filter Section */
+    .installment-filter-section {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .installment-filter-section .filter-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .installment-filter-section .filter-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .installment-filter-section .filter-group label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+    .installment-filter-section .filter-group .form-control {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .installment-filter-section .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .installment-filter-section .action-buttons .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-search {
+        background: #1976d2;
+        color: white;
+    }
+
+    .btn-search:hover {
+        background: #1565c0;
+    }
+
+    .btn-clear {
+        background: #ff9800;
+        color: white;
+    }
+
+    .btn-clear:hover {
+        background: #f57c00;
+    }
+
+    .btn-approve {
+        background: #4caf50;
+        color: white;
+    }
+
+    .btn-approve:hover {
+        background: #388e3c;
+    }
+
+    .btn-send {
+        background: #e91e63;
+        color: white;
+    }
+
+    .btn-send:hover {
+        background: #c2185b;
+    }
+
+    .btn-print {
+        background: #00bcd4;
+        color: white;
+    }
+
+    .btn-print:hover {
+        background: #0097a7;
+    }
+
+    /* Installments Table */
+    .installments-table-container {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #installmentsTable {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    #installmentsTable thead {
+        background: #f5f5f5;
+    }
+
+    #installmentsTable thead th {
+        padding: 12px 10px;
+        text-align: left;
+        font-weight: 600;
+        color: #333;
+        border: 1px solid #ddd;
+        font-size: 13px;
+    }
+
+    #installmentsTable tbody td {
+        padding: 12px 10px;
+        border: 1px solid #e0e0e0;
+        vertical-align: middle;
+    }
+
+    #installmentsTable tbody tr:hover {
+        background: #f9f9f9;
+    }
+
+    #installmentsTable .text-right {
+        text-align: right;
+    }
+
+    /* Status Badges */
+    .badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .badge-pending {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffc107;
+    }
+
+    .badge-approved {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #28a745;
+    }
+
+    .badge-rejected {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #dc3545;
+    }
+
+    /* Progress Bar */
+    .progress-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .progress-text {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .progress-bar-wrapper {
+        height: 20px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: #ccc;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+
+    .progress-bar-success {
+        background: linear-gradient(90deg, #4caf50, #66bb6a);
+    }
+
+    .progress-bar-warning {
+        background: linear-gradient(90deg, #ff9800, #ffa726);
+    }
+
+    .progress-bar-info {
+        background: linear-gradient(90deg, #2196f3, #42a5f5);
+    }
+
+    .progress-bar-complete {
+        background: linear-gradient(90deg, #00bcd4, #26c6da);
+    }
+
+    /* Action Dropdown */
+    .dropdown {
+        position: relative;
+    }
+
+    .btn-action {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #333;
+        transition: all 0.3s ease;
+    }
+
+    .btn-action:hover {
+        background: #f5f5f5;
+        border-color: #999;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        min-width: 180px;
+        z-index: 1000;
+        display: none;
+        list-style: none;
+        padding: 4px 0;
+        margin: 4px 0 0 0;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-menu li {
+        padding: 0;
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #333;
+        text-decoration: none;
+        font-size: 13px;
+        transition: background 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+        background: #f5f5f5;
+    }
+
+    .dropdown-item i {
+        width: 16px;
+        color: #666;
+    }
+
+    /* Pagination */
+    .pagination-container {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        gap: 5px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .page-item {
+        display: inline-block;
+    }
+
+    .page-link {
+        display: block;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #333;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .page-item.active .page-link {
+        background: #1976d2;
+        color: white;
+        border-color: #1976d2;
+    }
+
+    .page-link:hover {
+        background: #f5f5f5;
+        border-color: #999;
+    }
+
+    .page-item.active .page-link:hover {
+        background: #1565c0;
+        border-color: #1565c0;
+    }
+
+    /* Responsive */
+    @@media (max-width: 1200px) {
+        .installment-filter-section .filter-row {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .installment-filter-section .filter-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .installments-table-container {
+            overflow-x: auto;
+        }
+        
+        #installmentsTable {
+            min-width: 1200px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .installment-filter-section .filter-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .installment-filter-section .action-buttons {
+            flex-direction: column;
+        }
+        
+        .installment-filter-section .action-buttons .btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+
+
+@section scripts {
+<script>
+    $(document).ready(function() {
+        // Select all checkbox functionality
+        $('#selectAll').change(function() {
+            $('.installment-checkbox').prop('checked', $(this).prop('checked'));
+        });
+        
+        // Individual checkbox handling
+        $('.installment-checkbox').change(function() {
+            if (!$(this).prop('checked')) {
+                $('#selectAll').prop('checked', false);
+            }
+            
+            if ($('.installment-checkbox:checked').length === $('.installment-checkbox').length) {
+                $('#selectAll').prop('checked', true);
+            }
+        });
+    });
+
+    // Search installments
+    function searchInstallments() {
+        var keyword = $('#filterKeyword').val();
+        var fromDate = $('#filterFromDate').val();
+        var toDate = $('#filterToDate').val();
+        var vp = $('#filterVP').val();
+        var status = $('#filterStatus').val();
+        var payment = $('#filterPayment').val();
+        
+        $.ajax({
+            url: '@Url.Action("GetInstallments", "Transfers")',
+            type: 'GET',
+            data: {
+                keyword: keyword,
+                fromDate: fromDate,
+                toDate: toDate,
+                vp: vp,
+                status: status,
+                payment: payment
+            },
+            success: function(response) {
+                if (response.success) {
+                    updateInstallmentsTable(response.data);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi tìm kiếm');
+            }
+        });
+    }
+
+    // Clear filters
+    function clearFilters() {
+        $('#filterKeyword').val('');
+        $('#filterFromDate').val('2020-01-01');
+        $('#filterToDate').val('2025-12-31');
+        $('#filterVP').val('');
+        $('#filterStatus').val('');
+        $('#filterPayment').val('');
+        searchInstallments();
+    }
+
+    // Approve selected installments
+    function approveSelected() {
+        var selectedIds = [];
+        $('.installment-checkbox:checked').each(function() {
+            var row = $(this).closest('tr');
+            var id = row.index() + 1;
+            selectedIds.push(id);
+        });
+        
+        if (selectedIds.length === 0) {
+            alert('Vui lòng chọn hồ sơ cần duyệt');
+            return;
+        }
+        
+        if (confirm('Bạn có chắc chắn muốn duyệt ' + selectedIds.length + ' hồ sơ đã chọn?')) {
+            $.ajax({
+                url: '@Url.Action("ApproveInstallments", "Transfers")',
+                type: 'POST',
+                data: { ids: selectedIds },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Đã duyệt hồ sơ thành công');
+                        searchInstallments();
+                    } else {
+                        alert(response.message || 'Không thể duyệt hồ sơ');
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi duyệt hồ sơ');
+                }
+            });
+        }
+    }
+
+    // Send reminder
+    function sendReminder(id) {
+        var selectedIds = [];
+        
+        if (id) {
+            selectedIds.push(id);
+        } else {
+            $('.installment-checkbox:checked').each(function() {
+                var row = $(this).closest('tr');
+                var rowId = row.index() + 1;
+                selectedIds.push(rowId);
+            });
+        }
+        
+        if (selectedIds.length === 0) {
+            alert('Vui lòng chọn hồ sơ cần gửi nhắc nhở');
+            return;
+        }
+        
+        if (confirm('Bạn có chắc chắn muốn gửi nhắc nhở cho ' + selectedIds.length + ' khách hàng?')) {
+            $.ajax({
+                url: '@Url.Action("SendReminder", "Transfers")',
+                type: 'POST',
+                data: { ids: selectedIds },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Đã gửi nhắc nhở thành công');
+                    } else {
+                        alert(response.message || 'Không thể gửi nhắc nhở');
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi gửi nhắc nhở');
+                }
+            });
+        }
+    }
+
+    // Print current page
+    function printCurrent() {
+        window.print();
+    }
+
+    // View installment details
+    function viewDetails(id) {
+        window.location.href = '@Url.Action("Details", "Transfers")/' + id;
+    }
+
+    // Approve single installment
+    function approveInstallment(id) {
+        if (confirm('Bạn có chắc chắn muốn duyệt hồ sơ này?')) {
+            $.ajax({
+                url: '@Url.Action("ApproveInstallment", "Transfers")',
+                type: 'POST',
+                data: { id: id },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Đã duyệt hồ sơ thành công');
+                        searchInstallments();
+                    } else {
+                        alert(response.message || 'Không thể duyệt hồ sơ');
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi duyệt hồ sơ');
+                }
+            });
+        }
+    }
+
+    // Reject installment
+    function rejectInstallment(id) {
+        var reason = prompt('Nhập lý do từ chối:');
+        if (reason) {
+            $.ajax({
+                url: '@Url.Action("RejectInstallment", "Transfers")',
+                type: 'POST',
+                data: { 
+                    id: id,
+                    reason: reason
+                },
+                success: function(response) {
+                    if (response.success) {
+                        alert('Đã từ chối hồ sơ');
+                        searchInstallments();
+                    } else {
+                        alert(response.message || 'Không thể từ chối hồ sơ');
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi từ chối hồ sơ');
+                }
+            });
+        }
+    }
+
+    // Update installments table
+    function updateInstallmentsTable(data) {
+        var tbody = $('#installmentsTable tbody');
+        tbody.empty();
+        
+        $.each(data, function(index, item) {
+            var statusBadge = '';
+            if (item.Status === 'Chờ duyệt') {
+                statusBadge = '<span class="badge badge-pending">Chờ duyệt</span>';
+            } else if (item.Status === 'Đã duyệt') {
+                statusBadge = '<span class="badge badge-approved">Đã duyệt</span>';
+            } else if (item.Status === 'Từ chối') {
+                statusBadge = '<span class="badge badge-rejected">Từ chối</span>';
+            }
+            
+            var progressBarClass = '';
+            if (item.ProgressPercent >= 75) {
+                progressBarClass = 'progress-bar-complete';
+            } else if (item.ProgressPercent >= 50) {
+                progressBarClass = 'progress-bar-info';
+            } else if (item.ProgressPercent >= 25) {
+                progressBarClass = 'progress-bar-warning';
+            } else if (item.ProgressPercent > 0) {
+                progressBarClass = 'progress-bar-success';
+            }
+            
+            var row = '<tr>' +
+                '<td><input type="checkbox" class="installment-checkbox" /></td>' +
+                '<td>' + item.CreatedDate + '</td>' +
+                '<td>' + item.CustomerName + '</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' + (item.VP || '') + '</td>' +
+                '<td class="text-right">' + item.TotalAmount + '</td>' +
+                '<td class="text-right">' + item.DownPayment + '</td>' +
+                '<td>' +
+                    '<div class="progress-info">' +
+                        '<span class="progress-text">' + item.CurrentPeriod + '/' + item.TotalPeriods + ' kỳ (' + item.ProgressPercent + '%)</span>' +
+                        '<div class="progress-bar-wrapper">' +
+                            '<div class="progress-bar ' + progressBarClass + '" style="width: ' + item.ProgressPercent + '%"></div>' +
+                        '</div>' +
+                    '</div>' +
+                '</td>' +
+                '<td class="text-right">' + (item.PaidAmount || '') + '</td>' +
+                '<td class="text-right">' + (item.RemainingAmount || '') + '</td>' +
+                '<td>' +
+                    '<div class="dropdown">' +
+                        '<button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">' +
+                            'Hành động <i class="fas fa-caret-down"></i>' +
+                        '</button>' +
+                        '<ul class="dropdown-menu">' +
+                            '<li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(' + item.Id + ')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>';
+            
+            if (item.Status === 'Chờ duyệt') {
+                row += '<li><a class="dropdown-item" href="javascript:void(0);" onclick="approveInstallment(' + item.Id + ')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>' +
+                       '<li><a class="dropdown-item" href="javascript:void(0);" onclick="rejectInstallment(' + item.Id + ')"><i class="fas fa-times"></i> Từ chối</a></li>';
+            } else if (item.Status === 'Đã duyệt') {
+                row += '<li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminder(' + item.Id + ')"><i class="fas fa-bell"></i> Gửi nhắc nhở</a></li>';
+            }
+            
+            row += '</ul>' +
+                    '</div>' +
+                '</td>' +
+                '</tr>';
+            tbody.append(row);
+        });
+        
+        // Re-bind checkbox events
+        $('.installment-checkbox').change(function() {
+            if (!$(this).prop('checked')) {
+                $('#selectAll').prop('checked', false);
+            }
+            
+            if ($('.installment-checkbox:checked').length === $('.installment-checkbox').length) {
+                $('#selectAll').prop('checked', true);
+            }
+        });
+    }
+</script>
+}
+

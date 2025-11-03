@@ -1,0 +1,347 @@
+@{
+    ViewBag.Title = "Chuyển tiền";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="transfers-container">
+    <!-- Left Panel: Transfer Form -->
+    <div class="transfer-form-panel">
+        <h3 class="panel-title">Chuyển tiền</h3>
+        
+        <form id="transferForm">
+            <div class="form-group">
+                <label>Chọn loại ví bạn muốn chuyển:</label>
+                <select class="form-control" id="walletType">
+                    <option value="consumer">Ví tiêu dùng</option>
+                    <option value="commission">Ví hoa hồng</option>
+                    <option value="savings">Ví tiết kiệm</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tài khoản người chuyển (nếu có):</label>
+                <input type="text" class="form-control" id="senderAccount" placeholder="Nhập tài khoản người chuyển" />
+            </div>
+
+            <div class="form-group">
+                <label>Tài khoản người nhận</label>
+                <input type="text" class="form-control" id="receiverAccount" placeholder="Nhập tài khoản người nhận" />
+            </div>
+
+            <div class="form-group">
+                <label>Tiền chuyển</label>
+                <input type="text" class="form-control" id="transferAmount" placeholder="Nhập số tiền muốn chuyển" />
+            </div>
+
+            <div class="form-group">
+                <label>Ghi chú</label>
+                <input type="text" class="form-control" id="transferNote" placeholder="Ghi chú" />
+            </div>
+
+            <button type="button" class="btn btn-success btn-confirm" onclick="confirmTransfer()">
+                <i class="fas fa-check"></i> Xác nhận
+            </button>
+        </form>
+    </div>
+
+    <!-- Right Panel: Transfer History -->
+    <div class="transfer-history-panel">
+        <h3 class="panel-title">Lịch sử chuyển tiền</h3>
+
+        <!-- Filter Section -->
+        <div class="transfer-filter">
+            <div class="filter-row-compact">
+                <div class="filter-item-compact">
+                    <label>Từ khóa</label>
+                    <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+                </div>
+                <div class="filter-item-compact">
+                    <label>Từ ngày</label>
+                    <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+                </div>
+                <div class="filter-item-compact">
+                    <label>Đến ngày</label>
+                    <input type="date" class="form-control" id="filterToDate" value="2025-11-09" />
+                </div>
+                <div class="filter-actions-compact">
+                    <button type="button" class="btn btn-primary btn-compact" onclick="searchTransfers()">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </button>
+                    <button type="button" class="btn btn-warning btn-compact" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Xóa lọc
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transfers Table -->
+        <div class="transfer-table-container">
+            <table class="table table-bordered" id="transfersTable">
+                <thead>
+                    <tr>
+                        <th>Thời gian</th>
+                        <th>Thành viên hưởng</th>
+                        <th>Thành viên phát sinh</th>
+                        <th>Mã giao dịch</th>
+                        <th>Số tiền</th>
+                        <th>Loại giao dịch</th>
+                        <th>Ví</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10-09-2025 16:26</td>
+                        <td class="text-primary">LEHUONGVP</td>
+                        <td class="text-primary">LEHUONGVP</td>
+                        <td>CT37848402</td>
+                        <td class="text-right">40,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:04</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td>CT94109076</td>
+                        <td class="text-right">880,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 15:33</td>
+                        <td class="text-primary">BONHAU64</td>
+                        <td class="text-primary">BONHAU64</td>
+                        <td>CT50246814</td>
+                        <td class="text-right">565,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>09-09-2025 12:18</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td>CT58371603</td>
+                        <td class="text-right">900,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>08-09-2025 09:42</td>
+                        <td class="text-primary">HUONGQUEEN</td>
+                        <td class="text-primary">HUONGQUEEN</td>
+                        <td>CT11932467</td>
+                        <td class="text-right">80,000,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 22:47</td>
+                        <td class="text-primary">PHUONGTHAO</td>
+                        <td class="text-primary">PHUONGTHAO</td>
+                        <td>CT85583215</td>
+                        <td class="text-right">190,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 22:25</td>
+                        <td class="text-primary">PHUONGTHAO</td>
+                        <td class="text-primary">PHUONGTHAO</td>
+                        <td>CT30002131</td>
+                        <td class="text-right">490,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 20:33</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td class="text-primary">NGUYENNGOCVP</td>
+                        <td>CT74893063</td>
+                        <td class="text-right">910,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 15:43</td>
+                        <td class="text-primary">LYVANNGBIA</td>
+                        <td class="text-primary">LYVANNGBIA</td>
+                        <td>CT20201522</td>
+                        <td class="text-right">1,755,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 10:50</td>
+                        <td class="text-primary">DINHCHI</td>
+                        <td class="text-primary">DINHCHI</td>
+                        <td>CT96378039</td>
+                        <td class="text-right">4,410,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 10:50</td>
+                        <td class="text-primary">NGUYENDOAN</td>
+                        <td class="text-primary">NGUYENDOAN</td>
+                        <td>CT96776363</td>
+                        <td class="text-right">4,410,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 10:49</td>
+                        <td class="text-primary">NGUYENNGAI</td>
+                        <td class="text-primary">NGUYENNGAI</td>
+                        <td>CT87179261</td>
+                        <td class="text-right">4,410,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 10:46</td>
+                        <td class="text-primary">KHUONGBN68</td>
+                        <td class="text-primary">KHUONGBN68</td>
+                        <td>CT62229351</td>
+                        <td class="text-right">378,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                    <tr>
+                        <td>05-09-2025 09:53</td>
+                        <td class="text-primary">NGUYENMO</td>
+                        <td class="text-primary">NGUYENMO</td>
+                        <td>CT26466904</td>
+                        <td class="text-right">10,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Nhận viện</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    // Search transfers
+    function searchTransfers() {
+        var keyword = $('#filterKeyword').val();
+        var fromDate = $('#filterFromDate').val();
+        var toDate = $('#filterToDate').val();
+        
+        $.ajax({
+            url: '@Url.Action("GetTransfers", "Transfers")',
+            type: 'GET',
+            data: {
+                keyword: keyword,
+                fromDate: fromDate,
+                toDate: toDate
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Update table with filtered data
+                    updateTransfersTable(response.data);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi tìm kiếm');
+            }
+        });
+    }
+
+    // Clear filters
+    function clearFilters() {
+        $('#filterKeyword').val('');
+        $('#filterFromDate').val('2020-01-01');
+        $('#filterToDate').val('2025-11-09');
+        
+        $.ajax({
+            url: '@Url.Action("ClearFilter", "Transfers")',
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    searchTransfers();
+                }
+            }
+        });
+    }
+
+    // Confirm transfer
+    function confirmTransfer() {
+        var walletType = $('#walletType').val();
+        var senderAccount = $('#senderAccount').val();
+        var receiverAccount = $('#receiverAccount').val();
+        var amount = $('#transferAmount').val();
+        var note = $('#transferNote').val();
+
+        if (!receiverAccount) {
+            alert('Vui lòng nhập tài khoản người nhận');
+            return;
+        }
+
+        if (!amount) {
+            alert('Vui lòng nhập số tiền chuyển');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ConfirmTransfer", "Transfers")',
+            type: 'POST',
+            data: {
+                walletType: walletType,
+                senderAccount: senderAccount,
+                receiverAccount: receiverAccount,
+                amount: amount,
+                note: note
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert(response.message);
+                    // Clear form
+                    $('#transferForm')[0].reset();
+                    // Refresh table
+                    searchTransfers();
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi xác nhận chuyển tiền');
+            }
+        });
+    }
+
+    // Update transfers table
+    function updateTransfersTable(data) {
+        var tbody = $('#transfersTable tbody');
+        tbody.empty();
+        
+        $.each(data, function(index, item) {
+            var row = '<tr>' +
+                '<td>' + item.Time + '</td>' +
+                '<td class="text-primary">' + item.Sender + '</td>' +
+                '<td class="text-primary">' + item.Receiver + '</td>' +
+                '<td>' + item.TransactionCode + '</td>' +
+                '<td class="text-right">' + item.Amount + '</td>' +
+                '<td>' + item.Type + '</td>' +
+                '<td>' + item.Wallet + '</td>' +
+                '<td>' + item.Note + '</td>' +
+                '</tr>';
+            tbody.append(row);
+        });
+    }
+</script>
+}

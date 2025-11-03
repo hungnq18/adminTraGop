@@ -1,0 +1,68 @@
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+}
+
+<div class="products-container">
+    <div class="products-header">
+        <h2 class="page-title">Quản lý sản phẩm</h2>
+        <a href="@Url.Action("Create", "Products")" class="btn btn-success">
+            <i class="fas fa-plus"></i> Thêm sản phẩm
+        </a>
+    </div>
+    
+    <div class="products-table-container">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày tạo</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="productsTableBody">
+                <tr>
+                    <td colspan="6" class="text-center">Đang tải dữ liệu...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load products on page load
+        $(document).ready(function() {
+            loadProducts();
+        });
+        
+        function loadProducts() {
+            // TODO: Implement AJAX call to load products
+            // For now, show empty state
+            $('#productsTableBody').html('<tr><td colspan="6" class="text-center">Chưa có sản phẩm nào</td></tr>');
+        }
+        
+        function deleteProduct(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
+                $.ajax({
+                    url: '@Url.Action("Delete", "Products")/' + id,
+                    type: 'POST',
+                    data: { __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val() },
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            loadProducts();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Có lỗi xảy ra khi xóa sản phẩm');
+                    }
+                });
+            }
+        }
+    </script>
+}

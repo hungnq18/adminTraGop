@@ -1,0 +1,408 @@
+@{
+    ViewBag.Title = "Quản lý đơn hàng khu vực";
+}
+
+<div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);">
+    <div class="table-content container quan-ly-don-hang">
+        <nav class="container breadcrumb-custom primary-block" style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                <li class="breadcrumb-item">@Html.ActionLink("Quản lý đơn hàng", "Index", "Orders")</li>
+                <li class="breadcrumb-item active" aria-current="page">Đơn hàng khu vực</li>
+            </ol>
+        </nav>
+
+        <ul class="mt-4 tab-wallet nav nav-tabs tab-control" style="padding: 0; list-style: none; margin: 0">
+            <li class="">
+                <a href="@Url.Action("TraGop", "Orders")" class="">
+                    <i class="las la-history"></i> <span>Đơn hàng trả góp</span>
+                </a>
+            </li>
+            <li class="">
+                <a href="@Url.Action("GiaSi", "Orders")" class="">
+                    <i class="las la-download"></i> <span>Đơn hàng sỉ</span>
+                </a>
+            </li>
+            <li class="">
+                <a href="@Url.Action("DoiDiem", "Orders")" class="">
+                    <i class="las la-upload"></i> <span>Đơn hàng đổi điểm</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="#menu4" data-bs-toggle="tab" class="deposit-tab active">
+                    <i class="la la-exchange"></i> <span>Đơn hàng khu vực</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content table-quan-ly-don-hang">
+            <!-- DON HANG KHU VUC -->
+            <div class="tab-pane fade active show" id="menu4" style="overflow-x: scroll">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-info">Danh sách đơn hàng khu vực</h4>
+                    <div class="d-flex gap-2">
+                        <select class="form-select" id="regionFilter">
+                            <option value="">Tất cả khu vực</option>
+                            <option value="north">Miền Bắc</option>
+                            <option value="central">Miền Trung</option>
+                            <option value="south">Miền Nam</option>
+                        </select>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xử lý</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="shipping">Đang giao hàng</option>
+                            <option value="delivered">Đã giao hàng</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                        <input type="text" class="form-control" id="searchBox" placeholder="Tìm kiếm mã đơn hàng...">
+                    </div>
+                </div>
+
+                <table class="table transaction-table" id="table4">
+                    <thead>
+                        <tr class="data-item data-head">
+                            <th class="data-col th-stt">STT</th>
+                            <th class="data-col th-time">Thời gian</th>
+                            <th class="data-col th-code">Mã đơn hàng</th>
+                            <th class="data-col th-khach-hang">Khách hàng</th>
+                            <th class="data-col th-khu-vuc">Khu vực</th>
+                            <th class="data-col th-tinh-thanh">Tỉnh thành</th>
+                            <th class="data-col th-san-pham">Sản phẩm</th>
+                            <th class="data-col th-tong-tien">Tổng tiền</th>
+                            <th class="data-col th-phi-van-chuyen">Phí vận chuyển</th>
+                            <th class="data-col th-trang-thai">Trạng thái</th>
+                            <th class="data-col th-ghi-chu">Ghi chú</th>
+                            <th class="data-col">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-region="north">
+                            <td>1</td>
+                            <td><i>01/10/2025</i></td>
+                            <td><span class="text-info">KV001234</span></td>
+                            <td>Hoàng Văn A</td>
+                            <td><span class="badge bg-primary">Miền Bắc</span></td>
+                            <td>Hà Nội</td>
+                            <td><span class="text-info">iPhone 15 Pro Max</span></td>
+                            <td><strong>29,990,000đ</strong></td>
+                            <td>50,000đ</td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('KV001234', this.value)">
+                                    <option value="pending" class="status-yellow">Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green" selected>Đã xác nhận</option>
+                                    <option value="shipping" class="status-blue">Đang giao hàng</option>
+                                    <option value="delivered" class="status-green">Đã giao hàng</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Giao hàng nhanh</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "KV001234" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('KV001234')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="trackShipping('KV001234')">
+                                        <i class="fas fa-truck"></i> Theo dõi
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-region="south">
+                            <td>2</td>
+                            <td><i>30/09/2025</i></td>
+                            <td><span class="text-info">KV001235</span></td>
+                            <td>Nguyễn Thị B</td>
+                            <td><span class="badge bg-success">Miền Nam</span></td>
+                            <td>TP. Hồ Chí Minh</td>
+                            <td><span class="text-info">MacBook Pro M3</span></td>
+                            <td><strong>45,990,000đ</strong></td>
+                            <td>100,000đ</td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('KV001235', this.value)">
+                                    <option value="pending" class="status-yellow">Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green">Đã xác nhận</option>
+                                    <option value="shipping" class="status-blue" selected>Đang giao hàng</option>
+                                    <option value="delivered" class="status-green">Đã giao hàng</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Giao hàng COD</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "KV001235" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('KV001235')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="trackShipping('KV001235')">
+                                        <i class="fas fa-truck"></i> Theo dõi
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-region="central">
+                            <td>3</td>
+                            <td><i>29/09/2025</i></td>
+                            <td><span class="text-info">KV001236</span></td>
+                            <td>Trần Văn C</td>
+                            <td><span class="badge bg-warning">Miền Trung</span></td>
+                            <td>Đà Nẵng</td>
+                            <td><span class="text-info">Samsung Galaxy S24 Ultra</span></td>
+                            <td><strong>24,990,000đ</strong></td>
+                            <td>75,000đ</td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('KV001236', this.value)">
+                                    <option value="pending" class="status-yellow">Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green">Đã xác nhận</option>
+                                    <option value="shipping" class="status-blue">Đang giao hàng</option>
+                                    <option value="delivered" class="status-green" selected>Đã giao hàng</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Hoàn thành</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "KV001236" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('KV001236')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="trackShipping('KV001236')">
+                                        <i class="fas fa-truck"></i> Theo dõi
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr data-region="north">
+                            <td>4</td>
+                            <td><i>28/09/2025</i></td>
+                            <td><span class="text-info">KV001237</span></td>
+                            <td>Lê Thị D</td>
+                            <td><span class="badge bg-primary">Miền Bắc</span></td>
+                            <td>Hải Phòng</td>
+                            <td><span class="text-info">iPad Pro M2</span></td>
+                            <td><strong>19,990,000đ</strong></td>
+                            <td>60,000đ</td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('KV001237', this.value)">
+                                    <option value="pending" class="status-yellow" selected>Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green">Đã xác nhận</option>
+                                    <option value="shipping" class="status-blue">Đang giao hàng</option>
+                                    <option value="delivered" class="status-green">Đã giao hàng</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Chờ xác nhận</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "KV001237" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('KV001237')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-info btn-sm" onclick="trackShipping('KV001237')">
+                                        <i class="fas fa-truck"></i> Theo dõi
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Regional Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Miền Bắc</h6>
+                                        <h4>2 đơn hàng</h4>
+                                        <small>49,980,000đ</small>
+                                    </div>
+                                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Miền Nam</h6>
+                                        <h4>1 đơn hàng</h4>
+                                        <small>45,990,000đ</small>
+                                    </div>
+                                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Miền Trung</h6>
+                                        <h4>1 đơn hàng</h4>
+                                        <small>24,990,000đ</small>
+                                    </div>
+                                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Summary -->
+                <div class="row mt-3">
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Tổng phí vận chuyển</h6>
+                                        <h4>285,000đ</h4>
+                                    </div>
+                                    <i class="fas fa-shipping-fast fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Chờ xử lý</h6>
+                                        <h4>1</h4>
+                                    </div>
+                                    <i class="fas fa-clock fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Đang giao hàng</h6>
+                                        <h4>1</h4>
+                                    </div>
+                                    <i class="fas fa-truck fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Đã giao hàng</h6>
+                                        <h4>2</h4>
+                                    </div>
+                                    <i class="fas fa-check-circle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateOrderStatus(orderId, status) {
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "Orders")',
+                type: 'POST',
+                data: { 
+                    orderId: orderId, 
+                    status: status,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi cập nhật trạng thái');
+                }
+            });
+        }
+
+        function editOrder(orderId) {
+            alert('Chức năng chỉnh sửa đơn hàng khu vực: ' + orderId);
+        }
+
+        function trackShipping(orderId) {
+            alert('Theo dõi vận chuyển đơn hàng: ' + orderId);
+        }
+
+        $(document).ready(function() {
+            // Initialize search functionality
+            $('#searchBox').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $('#table4 tbody tr').filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Initialize status filter
+            $('#statusFilter').on('change', function() {
+                var status = $(this).val();
+                if (status === '') {
+                    $('#table4 tbody tr').show();
+                } else {
+                    $('#table4 tbody tr').each(function() {
+                        var rowStatus = $(this).find('.status-select').val();
+                        $(this).toggle(rowStatus === status);
+                    });
+                }
+            });
+
+            // Initialize region filter
+            $('#regionFilter').on('change', function() {
+                var region = $(this).val();
+                if (region === '') {
+                    $('#table4 tbody tr').show();
+                } else {
+                    $('#table4 tbody tr').each(function() {
+                        var rowRegion = $(this).data('region');
+                        $(this).toggle(rowRegion === region);
+                    });
+                }
+            });
+        });
+    </script>
+}

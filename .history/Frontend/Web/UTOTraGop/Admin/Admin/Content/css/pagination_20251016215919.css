@@ -1,0 +1,180 @@
+/**
+ * Universal Pagination Styles
+ * Used across all admin pages for consistent pagination appearance and behavior
+ */
+
+/* ============================================
+   PAGINATION CONTAINER
+   ============================================ */
+.pagination-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15px 20px !important;
+    background: white !important;
+    border-radius: 8px !important;
+    margin-top: 20px !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    min-height: 70px !important;
+}
+
+/* ============================================
+   PAGINATION INFO (Left Side)
+   ============================================ */
+.pagination-info {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 14px !important;
+    color: #666 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.pagination-info label {
+    font-weight: 500 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.pagination-info span {
+    flex-shrink: 0 !important;
+}
+
+/* Page Size Selector */
+.page-size-select,
+#pageSize,
+#pageSizeSelect {
+    padding: 5px 10px !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    background: white !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    min-width: 70px !important;
+    height: 36px !important;
+}
+
+/* ============================================
+   PAGINATION CONTROLS (Right Side)
+   ============================================ */
+.pagination-controls {
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.page-numbers {
+    display: flex !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* ============================================
+   PAGE BUTTONS
+   ============================================ */
+.page-btn,
+#prevPage,
+#nextPage,
+#prevPageBtn,
+#nextPageBtn {
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: white !important;
+    color: #333 !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.page-btn:hover:not(:disabled),
+#prevPage:hover:not(:disabled),
+#nextPage:hover:not(:disabled),
+#prevPageBtn:hover:not(:disabled),
+#nextPageBtn:hover:not(:disabled) {
+    background: #e9ecef !important;
+    border-color: #adb5bd !important;
+}
+
+.page-btn.active,
+.page-btn.page-active {
+    background: #007bff !important;
+    color: white !important;
+    border-color: #007bff !important;
+}
+
+.page-btn:disabled,
+#prevPage:disabled,
+#nextPage:disabled,
+#prevPageBtn:disabled,
+#nextPageBtn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    background: #f8f9fa !important;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .pagination-container {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+    
+    .pagination-info {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .pagination-controls {
+        justify-content: center !important;
+    }
+    
+    .page-numbers {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagination-info {
+        flex-direction: column !important;
+        gap: 5px !important;
+        text-align: center !important;
+    }
+    
+    .page-btn,
+    #prevPage,
+    #nextPage,
+    #prevPageBtn,
+    #nextPageBtn {
+        min-width: 32px !important;
+        height: 32px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* ============================================
+   OVERRIDE INLINE STYLES
+   ============================================ */
+.pagination-container[style] {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}

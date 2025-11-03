@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+   <!--  -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- swiper -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+   <!-- styles -->
+   <!-- <link rel="stylesheet" href="./assets/styles/tailwind-base.css"> -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+   <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css">
+   <link rel="stylesheet" href="./assets/styles/base.css">
+   <link rel="stylesheet" href="./assets/styles/main.css">
+
+   <link rel="icon" href="./assets/images/unimarkfav.png">
+   
+   <title>Uni Mark</title>
+</head>
+<body>
+   <header id="header" class="header hidden-m-t "></header>
+   <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+   
+   <div id="button-group"></div>
+
+<div id="loading"></div>
+
+   <div class="main-content hiden-scroll-bar">
+      <div class="container" style="min-height: calc(100dvh - 127px);">
+         <div class="row">
+           <div class="col-12 mb-3 mb-m-0">
+               <div class="breadcrumb-custom primary-block">
+                  <div class="container">
+                     <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 ">
+                           <li class="breadcrumb-item"><a href="/">Trang Chủ</a></li>
+                           <li class="breadcrumb-item"><a href="">Cài đặt cá nhân</a></li>
+                        </ol>
+                     </nav>
+                  </div>
+               </div>
+           </div>
+            <div class="col-12">
+              <!-- <div class="card card-block card-stretch card-height rtl-mode mb-2" style="border-color: rgba(128, 128, 128, 0.193); border-radius: 10px;">
+                <div class="card-body">
+                  <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1" style="font-size: 14px !important;">
+                      <div class="card-icon sm">
+                        <i class="fa-solid fa-money-bill-wave primary-text" style="font-size: 12px !important;"></i>
+                      </div>
+                      <h3 class="card-title primary-text mb-0" langkey="direct" style="text-transform: uppercase; font-size: 16px !important;">VÍ TIỀN MẶT</h3>
+                  </div>
+                  <h4 class="card-value">68,000,000đ</h4>
+                </div>
+              </div>  
+
+              <div class="card card-block card-stretch card-height rtl-mode mb-2" style="border-color: rgba(128, 128, 128, 0.193); border-radius: 10px;">
+                <div class="card-body">
+                  <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1" style="font-size: 14px !important;">
+                      <div class="card-icon sm">
+                        <i class="fa-solid fa-wallet primary-text" style="font-size: 12px !important;"></i>
+                      </div>
+                      <h3 class="card-title primary-text mb-0" langkey="direct" style="text-transform: uppercase; font-size: 16px !important;">VÍ MUA SẮM</h3>
+                  </div>
+                  <h4 class="card-value">4,000,000 UP</h4>
+                </div>
+              </div>   -->
+
+              <a href="/san-pham-doi-diem.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <!-- <i class="fa-solid fa-gift"></i> -->
+                    <i class="fa-solid fa-gift pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Sản phẩm Đổi điểm</p>
+                  </div>
+                </div>
+              </a>
+              <a href="/san-pham-gia-si.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-store pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Sản phẩm Giá sỉ</p>
+                  </div>
+                </div>
+              </a>
+              <a href="/thongtincanhan.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-user pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Thông tin cá nhân</p>
+                  </div>
+                </div>
+              </a>
+              <a href="/tongquantaikhoan.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-key pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Tổng quan tài khoản</p>
+                  </div>
+                </div>
+              </a>
+              <a href="/thongtintragop.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-money-check-dollar pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Thông tin trả góp</p>
+                  </div>
+                </div>
+              </a>
+              <a href="./quan-ly-don-hang-admin.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-cart-shopping pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Quản lý Đơn hàng</p>
+                  </div>
+                </div>
+              </a>
+              <a href="./quan-ly-tai-chinh.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-money-bill-trend-up pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Quản lý Tài chính</p>
+                  </div>
+                </div>
+              </a>
+              <a href="./ve-chung-toi.html" class="primary-block mb-2 w-100" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-circle-info pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Về chúng tôi</p>
+                  </div>
+                </div>
+              </a>
+              <div class="primary-block mb-3" style="padding: 10px;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-arrow-right-from-bracket pe-2 pb-0 mb-0" aria-hidden="true"></i>
+                    <p class="p-0 m-0 text-sm">Đăng xuất</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   
+   <nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc"></nav>
+   <footer id="footer" class="footer hidden-m-t"></footer>
+
+   <!-- Modal -->
+   <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <form id="editUserProfile" method="post" class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Cập nhật thông tin</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mx-1 mx-md-4">
+              <div class="d-flex align-items-center justify-content-between">
+                <label class="font-bold text-sm">Ảnh đại diện</label>
+                <img class="profile-avt" style="height: 100px !important; width: 100px; object-fit: contain" src="https://mdbcdn.b-cdn.net/img/new/avatars/1.webp" />
+              </div>
+              <div class="d-flex flex-row align-items-center mb-3 mt-3">
+                <div class="form-outline flex-fill mb-0">
+                  <input
+                    type="file"
+                    id="form3Example1c"
+                    class="form-control"
+                    placeholder="Họ Tên (*)"
+                    value=""
+                    name="Avatar"
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex flex-row align-items-center mb-3">
+                <div class="form-outline flex-fill mb-0">
+                  <label class="font-bold text-sm">Họ và tên</label>
+                  <input
+                    type="text"
+                    id="form3Example1c"
+                    class="form-control"
+                    placeholder="Họ Tên (*)"
+                    value="Lê Trung"
+                    name="FullName"
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex flex-row align-items-center mb-3">
+                <div class="form-outline flex-fill mb-0 me-2">
+                  <label class="font-bold text-sm">Email</label>
+                  <input
+                    type="email"
+                    id="form3Example4c"
+                    class="form-control"
+                    placeholder="Email (*)"
+                    name="Email"
+                    value="ultimegle@gmail.com"
+                  />
+                </div>
+                <div class="form-outline flex-fill mb-0">
+                  <label class="font-bold text-sm">Số điện thoại</label>
+                  <input
+                    type="text"
+                    id="form3Example4c"
+                    class="form-control"
+                    placeholder="Số điện thoại (*)"
+                    name="PhoneNumber"
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex flex-row align-items-center">
+               <div class="form-outline flex-fill mb-0">
+                 <label class="font-bold text-sm">Địa chỉ</label>
+                 <input
+                   type="text"
+                   id="form3Example1c"
+                   class="form-control"
+                   placeholder="Địa chỉ"
+                   value=""
+                   name="FullName"
+                 />
+               </div>
+             </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn text-white" data-bs-dismiss="modal" style="background-color: #585353c7; width: 47%;">Đóng</button>
+            <button type="button" class="btn text-white" style="background-color: #a90603; width: 47%;">XÁC NHẬN</button>
+          </div>
+        </div>
+      </form>
+   </div>
+
+    <form id="formUserAddAddress" class="modal fade" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Thêm địa chỉ</h4>
+            <button type="button" class="close" data-bs-dismiss="modal">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="woocommerce-EditAccountForm edit-account" id="formChangePassword" method="post">
+              <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                <label for="account_display_name"> Tỉnh / Thành phố <span class="required">*</span> </label>
+                <select class="form-control selectLocation" name="txtCity" type="district">
+                  <option>Chọn Tỉnh / Thành phố</option>
+                  <option value="92">Thành phố Cần Thơ</option>
+                  <option value="48">Thành phố Đà Nẵng</option>
+                  <option value="1">Thành phố Hà Nội</option>
+                  <option value="31">Thành phố Hải Phòng</option>
+                  <option value="79">Thành phố Hồ Chí Minh</option>
+                  <option value="89">Tỉnh An Giang</option>
+                  <option value="77">Tỉnh Bà Rịa - Vũng Tàu</option>
+                  <option value="24">Tỉnh Bắc Giang</option>
+                  <option value="6">Tỉnh Bắc Kạn</option>
+                  <option value="95">Tỉnh Bạc Liêu</option>
+                  <option value="27">Tỉnh Bắc Ninh</option>
+                  <option value="83">Tỉnh Bến Tre</option>
+                  <option value="52">Tỉnh Bình Định</option>
+                  <option value="74">Tỉnh Bình Dương</option>
+                  <option value="70">Tỉnh Bình Phước</option>
+                  <option value="60">Tỉnh Bình Thuận</option>
+                  <option value="96">Tỉnh Cà Mau</option>
+                  <option value="4">Tỉnh Cao Bằng</option>
+                  <option value="66">Tỉnh Đắk Lắk</option>
+                  <option value="67">Tỉnh Đắk Nông</option>
+                  <option value="11">Tỉnh Điện Biên</option>
+                  <option value="75">Tỉnh Đồng Nai</option>
+                  <option value="87">Tỉnh Đồng Tháp</option>
+                  <option value="64">Tỉnh Gia Lai</option>
+                  <option value="2">Tỉnh Hà Giang</option>
+                  <option value="35">Tỉnh Hà Nam</option>
+                  <option value="42">Tỉnh Hà Tĩnh</option>
+                  <option value="30">Tỉnh Hải Dương</option>
+                  <option value="93">Tỉnh Hậu Giang</option>
+                  <option value="17">Tỉnh Hoà Bình</option>
+                  <option value="33">Tỉnh Hưng Yên</option>
+                  <option value="56">Tỉnh Khánh Hòa</option>
+                  <option value="91">Tỉnh Kiên Giang</option>
+                  <option value="62">Tỉnh Kon Tum</option>
+                  <option value="12">Tỉnh Lai Châu</option>
+                  <option value="68">Tỉnh Lâm Đồng</option>
+                  <option value="20">Tỉnh Lạng Sơn</option>
+                  <option value="10">Tỉnh Lào Cai</option>
+                  <option value="80">Tỉnh Long An</option>
+                  <option value="36">Tỉnh Nam Định</option>
+                  <option value="40">Tỉnh Nghệ An</option>
+                  <option value="37">Tỉnh Ninh Bình</option>
+                  <option value="58">Tỉnh Ninh Thuận</option>
+                  <option value="25">Tỉnh Phú Thọ</option>
+                  <option value="54">Tỉnh Phú Yên</option>
+                  <option value="44">Tỉnh Quảng Bình</option>
+                  <option value="49">Tỉnh Quảng Nam</option>
+                  <option value="51">Tỉnh Quảng Ngãi</option>
+                  <option value="22">Tỉnh Quảng Ninh</option>
+                  <option value="45">Tỉnh Quảng Trị</option>
+                  <option value="94">Tỉnh Sóc Trăng</option>
+                  <option value="14">Tỉnh Sơn La</option>
+                  <option value="72">Tỉnh Tây Ninh</option>
+                  <option value="34">Tỉnh Thái Bình</option>
+                  <option value="19">Tỉnh Thái Nguyên</option>
+                  <option value="38">Tỉnh Thanh Hóa</option>
+                  <option value="46">Tỉnh Thừa Thiên Huế</option>
+                  <option value="82">Tỉnh Tiền Giang</option>
+                  <option value="84">Tỉnh Trà Vinh</option>
+                  <option value="8">Tỉnh Tuyên Quang</option>
+                  <option value="86">Tỉnh Vĩnh Long</option>
+                  <option value="26">Tỉnh Vĩnh Phúc</option>
+                  <option value="15">Tỉnh Yên Bái</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
+                <label for="account_last_name"> Quận / Huyện <span class="required">*</span> </label>
+                <select class="form-control selectLocation" name="txtDistrict" type="commune">
+                  <option>Vui lòng chọn Tỉnh / Thành phố để hiển thị</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
+                <label for="account_last_name"> Phường / Xã <span class="required">*</span> </label>
+                <select class="form-control" name="txtCommune">
+                  <option>Vui lòng chọn Quận / Huyện để hiển thị</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                <label for="account_email"> Số nhà, Tên đường <span class="required">*</span> </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="txtStreet"
+                  autocomplete="off"
+                  placeholder="Chỉ ghi số nhà và tên đường."
+                />
+              </p>
+              <div class="clear"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Cập nhật</button>
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </form>
+</body>
+</html>
+
+<script src="./assets/scripts/utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+   
+</script>

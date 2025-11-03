@@ -1,0 +1,182 @@
+﻿@{
+    ViewBag.Title = "Hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="tragop-container">
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+            </div>
+            <div class="filter-group">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            <div class="filter-group">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-12-31" />
+            </div>
+            <div class="filter-group">
+                <label>VP phụ trách</label>
+                <select class="form-control" id="filterVP">
+                    <option value="">Tất cả</option>
+                    <option value="VP A">VP A</option>
+                    <option value="VP B">VP B</option>
+                    <option value="VP C">VP C</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Trạng thái hồ sơ</label>
+                <select class="form-control" id="filterStatus">
+                    <option value="">Tất cả</option>
+                    <option value="Chờ duyệt">Chờ duyệt</option>
+                    <option value="Đã duyệt">Đã duyệt</option>
+                    <option value="Từ chối">Từ chối</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Tình trạng thanh toán</label>
+                <select class="form-control" id="filterPayment">
+                    <option value="">Tất cả</option>
+                    <option value="Đúng hạn">Đúng hạn</option>
+                    <option value="Trễ hạn">Trễ hạn</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button type="button" class="btn btn-search" onclick="searchRecords()">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
+            <button type="button" class="btn btn-clear" onclick="clearFilters()">
+                <i class="fas fa-times"></i> Xóa lọc
+            </button>
+            <button type="button" class="btn btn-approve" onclick="approveSelected()">
+                <i class="fas fa-check"></i> Duyệt hợp đồng
+            </button>
+            <button type="button" class="btn btn-send" onclick="sendReminder()">
+                <i class="fas fa-envelope"></i> Gửi nhắc nhở
+            </button>
+            <button type="button" class="btn btn-print" onclick="printCurrent()">
+                <i class="fas fa-print"></i> In trang hiện tại
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-container">
+        <table class="table table-bordered" id="tragopTable">
+            <thead>
+                <tr>
+                    <th width="40"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"/></th>
+                    <th width="120">Ngày tạo</th>
+                    <th width="150">Tên khách hàng</th>
+                    <th width="100">Trạng thái<br/>hồ sơ</th>
+                    <th width="80">VP phụ trách</th>
+                    <th width="110">Giá trị<br/>hợp đồng</th>
+                    <th width="100">Trả trước</th>
+                    <th width="200">Tiến độ thanh toán</th>
+                    <th width="110">Số tiền<br/>đã trả</th>
+                    <th width="100">Còn lại</th>
+                    <th width="100">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" class="record-checkbox" /></td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td><span class="badge badge-pending">Chờ duyệt</span></td>
+                    <td></td>
+                    <td class="text-right">25,000,000</td>
+                    <td class="text-right"></td>
+                    <td>
+                        <div class="payment-progress">
+                            <span class="progress-label">0/12 kỳ <span class="percent-text">(0%)</span></span>
+                            <div class="progress">
+                                <div class="progress-bar bg-gray" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button">
+                                Hành động <i class="fas fa-caret-down"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails(&#39;HD001&#39;)"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="pagination-container">
+            <nav>
+                <ul class="pagination">
+                    <li class="page-item disabled"><a class="page-link" href="#">&lt;</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">&gt;</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleSelectAll() {
+    const selectAll = document.getElementById('selectAll');
+    const checkboxes = document.querySelectorAll('.record-checkbox');
+    checkboxes.forEach(cb => cb.checked = selectAll.checked);
+}
+
+function searchRecords() {
+    console.log('Searching...');
+}
+
+function clearFilters() {
+    document.getElementById('filterKeyword').value = '';
+    document.getElementById('filterFromDate').value = '2020-01-01';
+    document.getElementById('filterToDate').value = '2025-12-31';
+    document.getElementById('filterVP').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterPayment').value = '';
+}
+
+function approveSelected() {
+    const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+    if (checkboxes.length === 0) {
+        alert('Vui lòng chọn ít nhất một hồ sơ');
+        return;
+    }
+    if (confirm('Bạn có chắc chắn muốn duyệt ' + checkboxes.length + ' hồ sơ đã chọn?')) {
+        alert('Đã duyệt hồ sơ thành công');
+    }
+}
+
+function sendReminder() {
+    const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+    if (checkboxes.length === 0) {
+        alert('Vui lòng chọn ít nhất một hồ sơ');
+        return;
+    }
+    if (confirm('Bạn có chắc chắn muốn gửi nhắc nhở cho ' + checkboxes.length + ' khách hàng?')) {
+        alert('Đã gửi nhắc nhở thành công');
+    }
+}
+
+function printCurrent() {
+    window.print();
+}
+
+function viewDetails(id) {
+    window.location.href = '@Url.Action("InstallmentDetail", "Orders")?id=' + id;
+}
+</script>

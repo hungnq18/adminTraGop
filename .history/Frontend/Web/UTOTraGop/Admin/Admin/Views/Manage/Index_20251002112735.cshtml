@@ -1,0 +1,96 @@
+﻿@using Admin.Models
+@model IndexViewModel
+@{
+    ViewBag.Title = "Quản lý tài khoản";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12 col-md-9 col-lg-8 col-xl-6">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center p-4">
+                                <img src="~/Content/img/unilucky.png" class="img-fluid w-25 mb-4" alt="">
+                                <h3 class="text-white mb-4">Quản lý tài khoản</h3>
+                                
+                                @if (!string.IsNullOrEmpty(ViewBag.StatusMessage))
+                                {
+                                    <div class="alert alert-success" role="alert">
+                                        @ViewBag.StatusMessage
+                                    </div>
+                                }
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="card bg-transparent border-light">
+                                            <div class="card-body text-white">
+                                                <i class="fas fa-lock fa-2x mb-3"></i>
+                                                <h5>Mật khẩu</h5>
+                                                <p class="small">Thay đổi mật khẩu bảo mật</p>
+                                                @if (Model.HasPassword)
+                                                {
+                                                    @Html.ActionLink("Đổi mật khẩu", "ChangePassword", null, new { @class = "btn btn-gradient-modal-signin btn-sm" })
+                                                }
+                                                else
+                                                {
+                                                    @Html.ActionLink("Tạo mật khẩu", "SetPassword", null, new { @class = "btn btn-gradient-modal-signin btn-sm" })
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="card bg-transparent border-light">
+                                            <div class="card-body text-white">
+                                                <i class="fas fa-users fa-2x mb-3"></i>
+                                                <h5>Đăng nhập ngoài</h5>
+                                                <p class="small">@Model.Logins.Count tài khoản liên kết</p>
+                                                @Html.ActionLink("Quản lý", "ManageLogins", null, new { @class = "btn btn-gradient-modal-signin btn-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="card bg-transparent border-light">
+                                            <div class="card-body text-white">
+                                                <i class="fas fa-shield-alt fa-2x mb-3"></i>
+                                                <h5>Xác thực hai yếu tố</h5>
+                                                <p class="small">Chưa có nhà cung cấp xác thực hai yếu tố nào được cấu hình. Xem <a href="https://go.microsoft.com/fwlink/?LinkId=403804" target="_blank" class="main-login-link">bài viết này</a> để biết chi tiết về việc thiết lập ứng dụng ASP.NET này để hỗ trợ xác thực hai yếu tố.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    @Html.ActionLink("Quay lại", "Index", "Home", null, new { @class = "btn btn-gradient-modal-login" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}

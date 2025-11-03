@@ -1,0 +1,442 @@
+@{
+    ViewBag.Title = "Quản lý thu nội nợ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="debt-collection-container">
+    
+    <!-- Filter Section -->
+    <div class="debt-filter-section">
+        <div class="filter-row-debt">
+            <div class="filter-field">
+                <label>Từ khoá</label>
+                <input type="text" class="form-input" id="filterKeywordDebt" placeholder="" />
+            </div>
+            <div class="filter-field">
+                <label>Văn phòng</label>
+                <select class="form-input" id="filterOfficeDebt">
+                    <option value="">Tất cả văn phòng</option>
+                    <option value="VP A">VP A</option>
+                    <option value="VP B">VP B</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label>Trạng thái thanh toán</label>
+                <select class="form-input" id="filterPaymentStatusDebt">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="chua-thanh-toan">Chưa thanh toán</option>
+                    <option value="tre-han">Trễ hạn</option>
+                    <option value="da-thanh-toan">Đã thanh toán</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label>Trạng thái nhắc nhở</label>
+                <select class="form-input" id="filterReminderStatusDebt">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="chua">Chưa nhắc nhở</option>
+                    <option value="da">Đã nhắc nhở</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label>Kỳ thanh toán</label>
+                <input type="text" class="form-input" id="filterPeriodDebt" placeholder="09/2025" />
+            </div>
+        </div>
+        <div class="filter-actions-debt">
+            <button class="btn-search-debt"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-clear-debt"><i class="fas fa-times"></i> Xóa lọc</button>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="debt-table-wrapper">
+        <table class="debt-table">
+            <thead>
+                <tr>
+                    <th>Tên khách hàng</th>
+                    <th>Văn phòng</th>
+                    <th>Mã hợp đồng</th>
+                    <th>Số tiền cần thu</th>
+                    <th>Hạn thanh toán</th>
+                    <th>Trạng thái thanh toán</th>
+                    <th>Trạng thái nhắc nhở</th>
+                    <th>Lần nhắc nhở gần nhất</th>
+                    <th>Ghi chú VP</th>
+                </tr>
+            </thead>
+            <tbody id="debtTableBody">
+                <tr>
+                    <td>Nguyễn Văn A</td>
+                    <td>VP A</td>
+                    <td>HD001</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-not-paid">Chưa thanh toán</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>08/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn B</td>
+                    <td>VP B</td>
+                    <td>HD002</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-not-paid">Chưa thanh toán</span></td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn C</td>
+                    <td>VP A</td>
+                    <td>HD003</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-not-paid">Chưa thanh toán</span></td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn D</td>
+                    <td>VP B</td>
+                    <td>HD004</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-overdue">Trễ hạn</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>07/09/2025</td>
+                    <td>Khách hẹn nộp trễ 2 ngày</td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn E</td>
+                    <td>VP B</td>
+                    <td>HD005</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-overdue">Trễ hạn</span></td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn F</td>
+                    <td>VP A</td>
+                    <td>HD006</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn G</td>
+                    <td>VP B</td>
+                    <td>HD007</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn H</td>
+                    <td>VP A</td>
+                    <td>HD008</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn I</td>
+                    <td>VP A</td>
+                    <td>HD009</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Đã</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-section">
+        <button class="page-btn page-active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn page-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+</div>
+
+<style>
+/* Container */
+.debt-collection-container {
+    padding: 20px;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Filter Section */
+.debt-filter-section {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.filter-row-debt {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.filter-actions-debt {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-search-debt,
+.btn-clear-debt {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+}
+
+.btn-search-debt {
+    background: #007bff;
+    color: white;
+}
+
+.btn-search-debt:hover {
+    background: #0056b3;
+}
+
+.btn-clear-debt {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-clear-debt:hover {
+    background: #545b62;
+}
+
+/* Table */
+.debt-table-wrapper {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.debt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.debt-table thead {
+    background: #f8f9fa;
+}
+
+.debt-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.debt-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.debt-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-not-paid {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-overdue {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.status-paid {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-done {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-late {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* Pagination */
+.pagination-section {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-btn {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    min-width: 40px;
+}
+
+.page-btn:hover {
+    background: #f8f9fa;
+    border-color: #999;
+}
+
+.page-btn.page-active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.page-btn.page-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .filter-row-debt {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row-debt {
+        grid-template-columns: 1fr;
+    }
+    
+    .debt-table-wrapper {
+        overflow-x: auto;
+    }
+    
+    .debt-table {
+        min-width: 1200px;
+    }
+}
+</style>
+
+<script>
+    $(document).ready(function() {
+        // Search button
+        $('.btn-search-debt').on('click', function() {
+            searchDebtRecords();
+        });
+
+        // Clear filter button
+        $('.btn-clear-debt').on('click', function() {
+            $('#filterKeywordDebt').val('');
+            $('#filterOfficeDebt').val('');
+            $('#filterPaymentStatusDebt').val('');
+            $('#filterReminderStatusDebt').val('');
+            $('#filterPeriodDebt').val('');
+            searchDebtRecords();
+        });
+
+        // Pagination
+        $('.page-btn').on('click', function() {
+            if (!$(this).hasClass('page-active') && !$(this).hasClass('page-next')) {
+                $('.page-btn').removeClass('page-active');
+                $(this).addClass('page-active');
+                // Load data for selected page
+            }
+        });
+    });
+
+    function searchDebtRecords() {
+        var keyword = $('#filterKeywordDebt').val();
+        var office = $('#filterOfficeDebt').val();
+        var paymentStatus = $('#filterPaymentStatusDebt').val();
+        var reminderStatus = $('#filterReminderStatusDebt').val();
+        var period = $('#filterPeriodDebt').val();
+
+        // TODO: Implement AJAX search
+        console.log('Searching with:', {
+            keyword: keyword,
+            office: office,
+            paymentStatus: paymentStatus,
+            reminderStatus: reminderStatus,
+            period: period
+        });
+
+        // For now, just show alert
+        // In production, this would be an AJAX call to get filtered data
+    }
+</script>

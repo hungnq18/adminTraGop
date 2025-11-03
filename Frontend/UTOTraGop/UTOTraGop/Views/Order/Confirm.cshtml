@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title ?? "Xác nhận thanh toán";
+    string confirmType = ViewBag.ConfirmType ?? "doidiem";
+}
+
+@if (confirmType == "doidiem")
+{
+    <!-- =============== CONFIRM ĐỔI ĐIỂM =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="success-title primary-title">
+                Xác nhận thanh toán
+            </div>
+            <div class="success-name">
+                Điểm UP của Quý khách đã được cập nhật thành công!
+            </div>
+            <div class="success-desc">
+                Qúy khách vui lòng ấn vào nút xác nhận bên dưới, để xác nhận thanh toán cho sản phẩm
+            </div>
+            <div class="success-title primary-title mb-4" style="font-size: 20px;">
+                [TÊN SẢN PHẨM]
+            </div>
+            <a href="@Url.Action("Success", "Order", new { type = "doidiem" })" type="button" class="primary-button-flat py-3 px-4" style="max-width: 300px;">
+                XÁC NHẬN THANH TOÁN
+            </a>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- =============== CONFIRM DEFAULT =============== -->
+    <div class="main-content hiden-scroll-bar">
+        <div class="success d-flex flex-column align-items-center justify-content-center">
+            <div class="success-title primary-title">
+                Xác nhận thanh toán
+            </div>
+            <div class="success-name">
+                Vui lòng xác nhận thanh toán
+            </div>
+            <div class="success-contact">
+                Hotline hỗ trợ khách hàng: <span class="primary-text">0396886633</span>
+            </div>
+        </div>
+    </div>
+}
+

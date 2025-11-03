@@ -1,0 +1,1265 @@
+﻿
+.installment-container {
+    padding: 20px;
+    background: #fff;
+}
+
+.installment-filter {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.installment-table-wrapper {
+    background: #fff;
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.installment-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1400px;
+}
+
+.installment-table thead {
+    background: #f8f9fa;
+}
+
+.installment-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.installment-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.installment-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.progress-wrapper {
+    min-width: 150px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #66bb6a);
+    transition: width 0.3s ease;
+}
+
+.payment-ontime {
+    background: #e8f5e9;
+    color: #388e3c;
+}
+
+.payment-late {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.payment-cancel {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* ============= H盻・sﾆ｡ tr蘯｣ gﾃｳp (TraGop) Styles ============= */
+
+.tragop-page-container {
+    padding: 15px;
+    background: #f0f2f5;
+}
+
+/* Filter Bar */
+.tragop-filter-bar {
+    background: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.filter-inputs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-item label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.filter-input {
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 13px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filter-input:focus {
+    border-color: #80bdff;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-filter {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.btn-search {
+    background: #28a745;
+    color: white;
+}
+
+.btn-search:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-clear {
+    background: #ffc107;
+    color: #212529;
+}
+
+.btn-clear:hover {
+    background: #e0a800;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* Action Buttons Row */
+.action-buttons-row {
+    background: #fff;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.btn-action {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: white;
+    transition: all 0.2s;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-approve {
+    background: #28a745;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+.btn-remind {
+    background: #dc3545;
+}
+
+.btn-remind:hover {
+    background: #c82333;
+}
+
+.btn-export {
+    background: #17a2b8;
+}
+
+.btn-export:hover {
+    background: #138496;
+}
+
+.btn-payment {
+    background: #007bff;
+}
+
+.btn-payment:hover {
+    background: #0056b3;
+}
+
+/* Data Table */
+.tragop-table-wrapper {
+    background: white;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tragop-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tragop-data-table thead {
+    background: #f8f9fa;
+}
+
+.tragop-data-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.tragop-data-table td {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+    color: #212529;
+}
+
+.tragop-data-table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.tragop-data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Status Badges */
+.badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.badge-approved {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.badge-rejected {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.badge-active {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Payment Progress Bar */
+.payment-progress-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+}
+
+.progress-text {
+    font-size: 11px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 14px;
+    background: #e9ecef;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+.progress-bar-fill.bg-blue {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+}
+
+.progress-bar-fill.bg-orange {
+    background: linear-gradient(90deg, #fd7e14 0%, #e8590c 100%);
+}
+
+.progress-bar-fill.bg-green {
+    background: linear-gradient(90deg, #28a745 0%, #1e7e34 100%);
+}
+
+/* Pagination */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.page-btn {
+    padding: 8px 14px;
+    border: 1px solid #dee2e6;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #495057;
+}
+
+.page-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.page-btn.page-active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Action Dropdown */
+.action-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-action-toggle {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: #495057;
+    transition: all 0.2s;
+}
+
+.btn-action-toggle:hover {
+    background: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.btn-action-toggle i {
+    font-size: 10px;
+}
+
+.action-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    min-width: 160px;
+    z-index: 1000;
+    margin-top: 4px;
+}
+
+.action-menu.show {
+    display: block;
+}
+
+.action-menu a {
+    display: block;
+    padding: 10px 14px;
+    color: #495057;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.action-menu a:last-child {
+    border-bottom: none;
+}
+
+.action-menu a:hover {
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.action-menu a:first-child {
+    border-radius: 4px 4px 0 0;
+}
+
+.action-menu a:last-child {
+    border-radius: 0 0 4px 4px;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .filter-inputs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .filter-inputs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .action-buttons-row {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-inputs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tragop-table-wrapper {
+        overflow-x: auto;
+    }
+    
+    .action-buttons-row {
+        flex-direction: column;
+    }
+    
+    .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Filter Section */
+.tragop-container .filter-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tragop-container .filter-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.tragop-container .filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.tragop-container .filter-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.tragop-container .filter-group .form-control {
+    height: 36px;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.tragop-container .action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tragop-container .action-buttons .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tragop-container .btn-search {
+    background: #1976d2;
+    color: white;
+}
+
+.tragop-container .btn-search:hover {
+    background: #1565c0;
+}
+
+.tragop-container .btn-clear {
+    background: #ff9800;
+    color: white;
+}
+
+.tragop-container .btn-clear:hover {
+    background: #f57c00;
+}
+
+.tragop-container .btn-approve {
+    background: #4caf50;
+    color: white;
+}
+
+.tragop-container .btn-approve:hover {
+    background: #388e3c;
+}
+
+.tragop-container .btn-send {
+    background: #e91e63;
+    color: white;
+}
+
+.tragop-container .btn-send:hover {
+    background: #c2185b;
+}
+
+.tragop-container .btn-print {
+    background: #00bcd4;
+    color: white;
+}
+
+.tragop-container .btn-print:hover {
+    background: #0097a7;
+}
+
+/* Table Section */
+.tragop-container .table-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tragop-container #tragopTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tragop-container #tragopTable thead {
+    background: #f5f5f5;
+}
+
+.tragop-container #tragopTable thead th {
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tragop-container #tragopTable tbody td {
+    padding: 10px 8px;
+    border: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.tragop-container #tragopTable tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.tragop-container #tragopTable .text-right {
+    text-align: right;
+}
+
+/* Status Badges */
+.tragop-container .badge-pending {
+    color: #856404;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.tragop-container .badge-approved {
+    color: #155724;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.tragop-container .badge-rejected {
+    color: #721c24;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Payment Progress */
+.tragop-container .payment-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tragop-container .progress-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.tragop-container .percent-text {
+    color: #2196f3;
+    font-weight: 600;
+}
+
+.tragop-container .progress {
+    height: 18px;
+    background: #e0e0e0;
+    border-radius: 9px;
+    overflow: hidden;
+    margin: 0;
+}
+
+.tragop-container .progress-bar {
+    height: 100%;
+    border-radius: 9px;
+    transition: width 0.3s ease;
+}
+
+.tragop-container .progress-bar.bg-gray {
+    background: #e0e0e0;
+}
+
+.tragop-container .progress-bar.bg-red {
+    background: #f44336;
+}
+
+.tragop-container .progress-bar.bg-orange {
+    background: #ff9800;
+}
+
+.tragop-container .progress-bar.bg-blue {
+    background: #2196f3;
+}
+
+/* Action Dropdown */
+.tragop-container .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.tragop-container .btn-action {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #333;
+    white-space: nowrap;
+}
+
+.tragop-container .btn-action:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+.tragop-container .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    min-width: 160px;
+    z-index: 1000;
+    display: none;
+    list-style: none;
+    padding: 4px 0;
+    margin: 4px 0 0 0;
+}
+
+.tragop-container .dropdown:hover .dropdown-menu,
+.tragop-container .dropdown-menu.show {
+    display: block;
+}
+
+.tragop-container .dropdown-menu li {
+    padding: 0;
+}
+
+.tragop-container .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.tragop-container .dropdown-item:hover {
+    background: #f5f5f5;
+}
+
+.tragop-container .dropdown-item i {
+    width: 14px;
+    color: #666;
+}
+
+/* Pagination */
+.tragop-container .pagination-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.tragop-container .pagination {
+    display: flex;
+    gap: 5px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tragop-container .page-item {
+    display: inline-block;
+}
+
+.tragop-container .page-link {
+    display: block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.tragop-container .page-item.active .page-link {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
+}
+
+.tragop-container .page-item.disabled .page-link {
+    color: #999;
+    cursor: not-allowed;
+}
+
+.tragop-container .page-link:hover:not(.disabled) {
+    background: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .tragop-container .filter-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tragop-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .tragop-table-wrapper {
+        overflow-x: auto;
+    }
+}
+
+/* ============= Thu h盻妬 n盻｣ (Debt Collection) Styles ============= */
+
+/* Container */
+.debt-collection-container {
+    padding: 20px;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Filter Section */
+.debt-filter-section {
+    background: white;
+    padding: 6px 8px; /* very compact */
+    border-radius: 4px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    font-size: 12px; /* smaller font overall */
+}
+
+.filter-row-debt {
+    display: flex;
+    align-items: center;
+    gap: 6px; /* less space between */
+    flex-wrap: nowrap; /* force single row */
+    overflow-x: auto; /* scroll if overflow */
+    white-space: nowrap;
+}
+
+.filter-field {
+    flex: 0 0 auto; /* don窶冲 stretch, size to content */
+    min-width: 100px; /* inputs won窶冲 collapse too much */
+}
+
+.form-input {
+    padding: 4px 6px; /* smaller inputs */
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+    max-width: 140px; /* cap width so they stay compact */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #28a745;
+}
+
+.btn-search-debt,
+.btn-download-debt {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex: 0 0 auto; /* don窶冲 stretch */
+}
+
+.btn-search-debt {
+    background: #28a745;
+    color: white;
+    border: none;
+}
+
+.btn-download-debt {
+    background: orange;
+    color: white;
+    border: none;
+}
+
+
+
+.btn-search-debt:hover,
+.btn-download-debt:hover {
+    background: #218838;
+}
+
+/* Table */
+.debt-table-wrapper {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.debt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.debt-table thead {
+    background: #f8f9fa;
+}
+
+.debt-table th {
+    padding: 12px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.debt-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.debt-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-not-paid {
+    background: #cfe2ff;
+    color: #084298;
+    border: 1px solid #b6d4fe;
+}
+
+.status-overdue {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.status-paid {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.status-done {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.status-late {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Pagination */
+.pagination-section {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-btn {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    min-width: 40px;
+}
+
+.page-btn:hover {
+    background: #f8f9fa;
+    border-color: #999;
+}
+
+.page-btn.page-active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.page-btn.page-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.modal-close:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.half-width {
+    flex: 1;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.form-group .required {
+    color: #dc3545;
+}
+
+.form-control {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+textarea.form-control {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+.btn-primary {
+    padding: 10px 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    width: auto;
+}
+
+.btn-primary:hover {
+    background: #218838;
+}
+
+/* Detail Modal Styles */
+.modal-header-red {
+    background: #dc3545;
+    color: white;
+}
+
+.modal-header-red h3 {
+    color: white;
+}
+
+.modal-header-red .modal-close {
+    color: white;
+}
+
+.modal-header-red .modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 13px;
+}
+
+.detail-value {
+    color: #333;
+    font-size: 14px;
+}
+
+/* =================================================================

@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UTOTraGop", "UTOTraGop\UTOTraGop.csproj", "{968A2EE4-36B9-488F-8D08-EC29EC939C7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Admin", "Admin\Admin\Admin.csproj", "{1535E6F2-CEF4-437A-8C34-98982BB0D3C5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{968A2EE4-36B9-488F-8D08-EC29EC939C7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{968A2EE4-36B9-488F-8D08-EC29EC939C7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{968A2EE4-36B9-488F-8D08-EC29EC939C7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{968A2EE4-36B9-488F-8D08-EC29EC939C7B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {583F52FC-DEDD-4EF9-B7CF-854C8C399704}
+	EndGlobalSection
+EndGlobal

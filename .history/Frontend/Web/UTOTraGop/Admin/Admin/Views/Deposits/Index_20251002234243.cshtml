@@ -1,0 +1,298 @@
+@{
+    ViewBag.Title = "Quản lý nạp tiền";
+}
+
+<div class="deposits-container">
+    <!-- Filter Section -->
+    <div class="deposits-filter">
+        <div class="filter-row-compact">
+            <div class="filter-item-compact">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+            </div>
+            
+            <div class="filter-item-compact">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            
+            <div class="filter-item-compact">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-11-09" />
+            </div>
+            
+            <div class="filter-actions-compact">
+                <button type="button" class="btn btn-info btn-compact" onclick="searchDeposits()">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+                <button type="button" class="btn btn-warning btn-compact" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Xóa lọc
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Deposits Table -->
+    <div class="deposits-table-container">
+        <table class="table table-bordered table-hover" id="depositsTable">
+            <thead>
+                <tr>
+                    <th>Tùy chọn</th>
+                    <th>Thời gian</th>
+                    <th>Thành viên nạp</th>
+                    <th>Mã giao dịch</th>
+                    <th>Số tiền</th>
+                    <th>Ví</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody id="depositsTableBody">
+                <!-- Sample Data matching image -->
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(1, 'HUONGQUEEN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(1, 'HUONGQUEEN')">Thu tiền một phần</button>
+                    </td>
+                    <td>06-08-2025 15:02</td>
+                    <td class="text-primary">HUONGQUEEN</td>
+                    <td>IV00080214</td>
+                    <td class="text-success">11,915,392</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(2, 'NGUYENHATTN1961')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(2, 'NGUYENHATTN1961')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 19:46</td>
+                    <td class="text-primary">NGUYENHATTN1961</td>
+                    <td>IV52341937</td>
+                    <td class="text-success">1,260,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(3, 'LUONGANHHANG')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(3, 'LUONGANHHANG')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 19:19</td>
+                    <td class="text-primary">LUONGANHHANG</td>
+                    <td>IV24000889</td>
+                    <td class="text-success">1,000,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(4, 'DAOTHANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(4, 'DAOTHANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 17:15</td>
+                    <td class="text-primary">DAOTHANHVP</td>
+                    <td>IV36826328</td>
+                    <td class="text-success">2,688,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(5, 'DOLINHTN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(5, 'DOLINHTN')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 11:37</td>
+                    <td class="text-primary">DOLINHTN</td>
+                    <td>IV27861800</td>
+                    <td class="text-success">3,616,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(6, 'NGUYENVVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(6, 'NGUYENVVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 19:49</td>
+                    <td class="text-primary">NGUYENVVP</td>
+                    <td>IV50770048</td>
+                    <td class="text-success">5,000,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(7, 'LENHUONG1979')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(7, 'LENHUONG1979')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 17:06</td>
+                    <td class="text-primary">LENHUONG1979</td>
+                    <td>IV11668472</td>
+                    <td class="text-success">2,520,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(8, 'BUIHIEN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(8, 'BUIHIEN')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 18:57</td>
+                    <td class="text-primary">BUIHIEN</td>
+                    <td>IV48511737</td>
+                    <td class="text-success">8,252,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(9, 'TINMYT56')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(9, 'TINMYT56')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 16:22</td>
+                    <td class="text-primary">TINMYT56</td>
+                    <td>IV89653787</td>
+                    <td class="text-success">1,365,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(10, 'MAICHUVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(10, 'MAICHUVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 11:26</td>
+                    <td class="text-primary">MAICHUVP</td>
+                    <td>IV27089156</td>
+                    <td class="text-success">4,256,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(11, 'HAILANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(11, 'HAILANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>03-09-2025 15:97</td>
+                    <td class="text-primary">HAILANHVP</td>
+                    <td>IV43668644</td>
+                    <td class="text-success">2,240,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(12, 'LANANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(12, 'LANANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>03-09-2025 12:57</td>
+                    <td class="text-primary">LANANHVP</td>
+                    <td>IV50233822</td>
+                    <td class="text-success">2,052,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Set default dates
+            var today = new Date();
+            var fromDate = new Date(2020, 0, 1);
+            
+            $('#filterFromDate').val(fromDate.toISOString().split('T')[0]);
+            $('#filterToDate').val(today.toISOString().split('T')[0]);
+        });
+        
+        function searchDeposits() {
+            var filters = {
+                keyword: $('#filterKeyword').val(),
+                fromDate: $('#filterFromDate').val(),
+                toDate: $('#filterToDate').val()
+            };
+            
+            $.ajax({
+                url: '@Url.Action("GetDeposits", "Deposits")',
+                type: 'POST',
+                data: filters,
+                success: function(response) {
+                    if (response.success) {
+                        console.log('Deposits loaded:', response.data);
+                        // Update table with response.data
+                    } else {
+                        alert('Lỗi: ' + response.message);
+                    }
+                },
+                error: function() {
+                    alert('Có lỗi xảy ra khi tải dữ liệu');
+                }
+            });
+        }
+        
+        function clearFilters() {
+            $('#filterKeyword').val('');
+            
+            var today = new Date();
+            var fromDate = new Date(2020, 0, 1);
+            $('#filterFromDate').val(fromDate.toISOString().split('T')[0]);
+            $('#filterToDate').val(today.toISOString().split('T')[0]);
+            
+            $.ajax({
+                url: '@Url.Action("ClearFilter", "Deposits")',
+                type: 'POST',
+                success: function(response) {
+                    if (response.success) {
+                        console.log('Filters cleared');
+                        searchDeposits();
+                    }
+                }
+            });
+        }
+        
+        function approveDeposit(id, username) {
+            if (confirm('Bạn có chắc chắn muốn duyệt nạp tiền cho ' + username + '?')) {
+                $.ajax({
+                    url: '@Url.Action("Approve", "Deposits")',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function(response) {
+                        if (response.success) {
+                            alert(response.message);
+                            searchDeposits();
+                        } else {
+                            alert('Lỗi: ' + response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('Có lỗi xảy ra');
+                    }
+                });
+            }
+        }
+        
+        function rejectDeposit(id, username) {
+            if (confirm('Bạn có chắc chắn muốn từ chối nạp tiền cho ' + username + '?')) {
+                $.ajax({
+                    url: '@Url.Action("Reject", "Deposits")',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function(response) {
+                        if (response.success) {
+                            alert(response.message);
+                            searchDeposits();
+                        } else {
+                            alert('Lỗi: ' + response.message);
+                        }
+                    },
+                    error: function() {
+                        alert('Có lỗi xảy ra');
+                    }
+                });
+            }
+        }
+    </script>
+}

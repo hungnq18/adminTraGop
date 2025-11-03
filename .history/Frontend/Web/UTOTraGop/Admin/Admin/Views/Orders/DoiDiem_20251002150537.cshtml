@@ -1,0 +1,325 @@
+@{
+    ViewBag.Title = "Quản lý đơn hàng đổi điểm";
+}
+
+<div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);">
+    <div class="table-content container quan-ly-don-hang">
+        <nav class="container breadcrumb-custom primary-block" style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                <li class="breadcrumb-item">@Html.ActionLink("Quản lý đơn hàng", "Index", "Orders")</li>
+                <li class="breadcrumb-item active" aria-current="page">Đơn hàng đổi điểm</li>
+            </ol>
+        </nav>
+
+        <ul class="mt-4 tab-wallet nav nav-tabs tab-control" style="padding: 0; list-style: none; margin: 0">
+            <li class="">
+                <a href="@Url.Action("TraGop", "Orders")" class="">
+                    <i class="las la-history"></i> <span>Đơn hàng trả góp</span>
+                </a>
+            </li>
+            <li class="">
+                <a href="@Url.Action("GiaSi", "Orders")" class="">
+                    <i class="las la-download"></i> <span>Đơn hàng sỉ</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="#menu3" data-bs-toggle="tab" class="deposit-tab active">
+                    <i class="las la-upload"></i> <span>Đơn hàng đổi điểm</span>
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("KhuVuc", "Orders")">
+                    <i class="la la-exchange"></i> <span>Đơn hàng khu vực</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content table-quan-ly-don-hang">
+            <!-- DON HANG DOI DIEM -->
+            <div class="tab-pane fade active show" id="menu3" style="overflow-x: scroll">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-warning">Danh sách đơn hàng đổi điểm</h4>
+                    <div class="d-flex gap-2">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xử lý</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="processing">Đang xử lý</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                        <input type="text" class="form-control" id="searchBox" placeholder="Tìm kiếm mã đơn hàng...">
+                    </div>
+                </div>
+
+                <table class="table transaction-table" id="table3">
+                    <thead>
+                        <tr class="data-item data-head">
+                            <th class="data-col th-stt">STT</th>
+                            <th class="data-col th-time">Thời gian</th>
+                            <th class="data-col th-code">Mã đơn hàng</th>
+                            <th class="data-col th-khach-hang">Khách hàng</th>
+                            <th class="data-col th-san-pham">Sản phẩm</th>
+                            <th class="data-col th-diem-su-dung">Điểm sử dụng</th>
+                            <th class="data-col th-gia-tri">Giá trị quy đổi</th>
+                            <th class="data-col th-diem-con-lai">Điểm còn lại</th>
+                            <th class="data-col th-trang-thai">Trạng thái</th>
+                            <th class="data-col th-ghi-chu">Ghi chú</th>
+                            <th class="data-col">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><i>01/10/2025</i></td>
+                            <td><span class="text-warning">DD001234</span></td>
+                            <td>Nguyễn Văn A</td>
+                            <td><span class="text-warning">AirPods Pro 2</span></td>
+                            <td><span class="text-danger">5,000 điểm</span></td>
+                            <td>5,000,000đ</td>
+                            <td><span class="text-success">2,500 điểm</span></td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('DD001234', this.value)">
+                                    <option value="pending" class="status-yellow">Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green" selected>Đã xác nhận</option>
+                                    <option value="processing" class="status-blue">Đang xử lý</option>
+                                    <option value="completed" class="status-green">Hoàn thành</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Đổi điểm thành công</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "DD001234" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('DD001234')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success btn-sm" onclick="approvePointExchange('DD001234')">
+                                        <i class="fas fa-check"></i> Duyệt
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><i>30/09/2025</i></td>
+                            <td><span class="text-warning">DD001235</span></td>
+                            <td>Trần Thị B</td>
+                            <td><span class="text-warning">iPad Air 2024</span></td>
+                            <td><span class="text-danger">15,000 điểm</span></td>
+                            <td>15,000,000đ</td>
+                            <td><span class="text-success">8,200 điểm</span></td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('DD001235', this.value)">
+                                    <option value="pending" class="status-yellow" selected>Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green">Đã xác nhận</option>
+                                    <option value="processing" class="status-blue">Đang xử lý</option>
+                                    <option value="completed" class="status-green">Hoàn thành</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Chờ duyệt điểm</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "DD001235" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('DD001235')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success btn-sm" onclick="approvePointExchange('DD001235')">
+                                        <i class="fas fa-check"></i> Duyệt
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><i>29/09/2025</i></td>
+                            <td><span class="text-warning">DD001236</span></td>
+                            <td>Lê Văn C</td>
+                            <td><span class="text-warning">Apple Watch Series 9</span></td>
+                            <td><span class="text-danger">8,000 điểm</span></td>
+                            <td>8,000,000đ</td>
+                            <td><span class="text-success">1,200 điểm</span></td>
+                            <td>
+                                <select class="status-select form-select form-select-sm" onchange="updateOrderStatus('DD001236', this.value)">
+                                    <option value="pending" class="status-yellow">Chờ xử lý</option>
+                                    <option value="confirmed" class="status-green">Đã xác nhận</option>
+                                    <option value="processing" class="status-blue">Đang xử lý</option>
+                                    <option value="completed" class="status-green" selected>Hoàn thành</option>
+                                    <option value="cancelled" class="status-red">Đã hủy</option>
+                                </select>
+                            </td>
+                            <td>Đã giao hàng</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("Details", "Orders", new { id = "DD001236" })" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i> Xem
+                                    </a>
+                                    <button type="button" class="btn btn-outline-warning btn-sm" onclick="editOrder('DD001236')">
+                                        <i class="fas fa-edit"></i> Sửa
+                                    </button>
+                                    <button type="button" class="btn btn-outline-success btn-sm" onclick="approvePointExchange('DD001236')">
+                                        <i class="fas fa-check"></i> Duyệt
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Summary Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Tổng điểm đã đổi</h6>
+                                        <h4>28,000</h4>
+                                    </div>
+                                    <i class="fas fa-coins fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Giá trị quy đổi</h6>
+                                        <h4>28,000,000đ</h4>
+                                    </div>
+                                    <i class="fas fa-money-bill-wave fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Đơn hàng hoàn thành</h6>
+                                        <h4>1</h4>
+                                    </div>
+                                    <i class="fas fa-check-circle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title">Đơn hàng chờ duyệt</h6>
+                                        <h4>1</h4>
+                                    </div>
+                                    <i class="fas fa-clock fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateOrderStatus(orderId, status) {
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "Orders")',
+                type: 'POST',
+                data: { 
+                    orderId: orderId, 
+                    status: status,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi cập nhật trạng thái');
+                }
+            });
+        }
+
+        function editOrder(orderId) {
+            alert('Chức năng chỉnh sửa đơn hàng đổi điểm: ' + orderId);
+        }
+
+        function approvePointExchange(orderId) {
+            if (confirm('Bạn có chắc chắn muốn duyệt đổi điểm cho đơn hàng này?')) {
+                $.ajax({
+                    url: '@Url.Action("ApprovePointExchange", "Orders")',
+                    type: 'POST',
+                    data: { 
+                        orderId: orderId,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            location.reload();
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error('Có lỗi xảy ra khi duyệt đổi điểm');
+                    }
+                });
+            }
+        }
+
+        $(document).ready(function() {
+            // Initialize search functionality
+            $('#searchBox').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $('#table3 tbody tr').filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Initialize status filter
+            $('#statusFilter').on('change', function() {
+                var status = $(this).val();
+                if (status === '') {
+                    $('#table3 tbody tr').show();
+                } else {
+                    $('#table3 tbody tr').each(function() {
+                        var rowStatus = $(this).find('.status-select').val();
+                        $(this).toggle(rowStatus === status);
+                    });
+                }
+            });
+        });
+    </script>
+}

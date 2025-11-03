@@ -1,0 +1,130 @@
+﻿<!-- Desktop Header -->
+<div class="container">
+    <div class="header-wrapper">
+        <a href="/" class="header-logo">
+            <img src="~/Content/images/logo-white.png" alt="">
+        </a>
+        <div class="header-nav">
+            <a href="@Url.Action("Index", "Home")" class="header-nav-item hover-color-to-primary">
+                Trang chủ
+            </a>
+
+            <a href="@Url.Action("Index", "Product")" class="header-nav-item hover-color-to-primary">
+                Sản phẩm trả góp
+            </a>
+
+            <a href="@Url.Action("DoiDiem", "Product")" class="header-nav-item hover-color-to-primary">
+                Sản phẩm đổi điểm
+            </a>
+
+            <a href="@Url.Action("About", "Home")" class="header-nav-item hover-color-to-primary">
+                Về chúng tôi
+            </a>
+
+            <a href="@Url.Action("Policy", "Home")" class="header-nav-item hover-color-to-primary">
+                Chính sách
+            </a>
+        </div>
+
+        <a href="@Url.Action("Notifications", "Account")" class="header-logo" style="font-size: 22px; position: relative; top: -2px; padding: 0 10px;">
+            <i class="fa fa-bell"></i>
+        </a>
+
+        <div class="cartView">
+            <div class="header-cart centering">
+                <div class="header-cart-icon hover-color-to-primary" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <div class="header-cart-noti" id="cart-count-badge" style="display: none;">
+                    0
+                </div>
+
+                <!-- Carts block -->
+                <div class="dropdown-menu cart-block" aria-labelledby="dropdownMenuButton1" id="cart-dropdown">
+                    <!-- Loading -->
+                    <div id="cart-loading" class="text-center p-3">
+                        <i class="fa fa-spinner fa-spin"></i> Đang tải...
+                    </div>
+
+                    <!-- Empty Cart -->
+                    <div id="cart-empty" class="empty-cart" style="display: none;">
+                        <img src="~/Content/images/empty-cart.png" alt="">
+                        <div class="empty-cart-title text-center">
+                            Chưa có sản phẩm trong giỏ hàng.
+                        </div>
+                    </div>
+
+                    <!-- Cart Items -->
+                    <div id="cart-items" style="display: none;">
+                        <div id="cart-items-list" style="max-height: 400px; overflow-y: auto;">
+                            <!-- Dynamic cart items will be inserted here -->
+                        </div>
+                        <div class="cart-footer p-3" style="border-top: 1px solid #eee;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <strong>Tổng cộng:</strong>
+                                <strong id="cart-total-amount" style="color: #000;">0đ</strong>
+                            </div>
+                            <a href="@Url.Action("Index", "Cart")" class="btn primary-button w-100">
+                                Xem giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Request.IsAuthenticated)
+        {
+            <!-- Authenticated User -->
+            <div id="showprofile" class="header-user dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="header-user-avt">
+                    <img src="https://mdbcdn.b-cdn.net/img/new/avatars/1.webp" alt="">
+                </div>
+                <div class="header-user-name hover-color-to-primary">
+                    @User.Identity.Name
+                </div>
+            </div>
+            <ul class="dropdown-menu profile-show avt-drop dropdown-menu-end" aria-labelledby="showprofile">
+                <li>
+                    <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.418);">
+                        <h4 class="monney mb-2" id="header-point-balance">
+                            <i class="fa fa-spinner fa-spin"></i>
+                        </h4>
+                    </div>
+                </li>
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("Profile", "Account")">Thông tin cá nhân</a>
+                </li>
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("Dashboard", "Account")">Tổng quan tài khoản</a>
+                </li>
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("InstallmentInfo", "Account")">Thông tin trả góp</a>
+                </li>
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("Orders", "Account")">Quản lý Đơn hàng</a>
+                </li>
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("Finance", "Account")">Quản lý Tài chính</a>
+                </li>
+                @if (User.IsInRole("admin") || User.IsInRole("staff"))
+                {
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="@Url.Action("DebtCollection", "Account")">Quản lý Thu hồi nợ</a>
+                    </li>
+                }
+                <li class="d-flex align-items-center">
+                    <a class="dropdown-item" href="@Url.Action("LogOff", "Account")">Đăng xuất</a>
+                </li>
+            </ul>
+        }
+        else
+        {
+            <!-- Non-authenticated User -->
+            <div class="header-auth">
+                <a href="@Url.Action("Login", "Account")" class="header-nav-item hover-color-to-primary">Đăng nhập</a>
+                <a href="@Url.Action("Register", "Account")" class="header-nav-item hover-color-to-primary">Đăng ký</a>
+            </div>
+        }
+    </div>
+</div>

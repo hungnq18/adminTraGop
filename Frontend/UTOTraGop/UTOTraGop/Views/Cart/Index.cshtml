@@ -1,0 +1,529 @@
+﻿@{
+    ViewBag.Title = "Giỏ hàng";
+    bool isEmpty = ViewBag.IsEmpty ?? true;
+    var cartItems = ViewBag.CartItems as IEnumerable<dynamic> ?? new List<dynamic>();
+    int totalQuantity = ViewBag.TotalQuantity ?? 0;
+    decimal totalAmountCash = ViewBag.TotalAmountCash ?? 0;
+    decimal totalAmountPoints = ViewBag.TotalAmountPoints ?? 0;
+}
+
+@Html.AntiForgeryToken()
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 100px;">
+    <div class="woocommerce container pb-3 mt-3">
+        <div class="row">
+            <div class="col-12 mb-3">
+                <div class="breadcrumb-custom" style="padding: 10px 12px;">
+                    <div class="primary-block">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    Giỏ hàng
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+        }
+
+        @if (isEmpty)
+        {
+            <div class="row">
+                <div class="col-12">
+                    <div class="primary-block p-5 text-center">
+                        <h4 style="font-weight: 600; margin-bottom: 10px;">Giỏ hàng trống</h4>
+                        <p style="color: #666; margin-bottom: 30px;">Bạn chưa có sản phẩm nào trong giỏ hàng</p>
+                        <a href="@Url.Action("Index", "Product")" class="detail-buy-button primary-button" style="width: 220px; height: 44px; padding: 12px 20px; display: inline-block;">
+                            Tiếp tục mua sắm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+        <div class="row">
+            <div class="col-lg-8">
+                <form class="primary-block" id="formUpdateCart" method="post" style="border: 1px solid #ddd;">
+                    <div class="cart-title-list hidden-m-t" style="display: flex; align-items: center; padding: 12px 10px; border-bottom: 1px solid #ddd;">
+                        <div style="flex: 1; text-align: left; font-weight: 600;">Sản phẩm</div>
+                        <div style="width: 150px; text-align: left; font-weight: 600;">Giá</div>
+                        <div style="width: 150px; text-align: center; font-weight: 600; padding-right: 50px;">Số lượng</div>
+                    </div>
+
+                    <div class="cart-item text-xs font-bold">
+                        SẢN PHẨM ĐƯỢC GIAO BỞI NHÀ CUNG CẤP
+        </div>
+                    
+                        @foreach (var item in cartItems)
+                        {
+                            // Use camelCase to match Backend API
+                            decimal itemPrice = item.price ?? 0;
+                            int itemQuantity = item.quantity ?? 1;
+                            int productId = item.productId ?? 0;
+                            int itemCartType = item.cartType ?? 0;
+                            string selectedAttributes = item.selectedAttributes?.ToString() ?? "";
+                            
+                            // Filter out empty JSON objects
+                            if (selectedAttributes == "{}" || selectedAttributes == "{ }" || string.IsNullOrWhiteSpace(selectedAttributes))
+                            {
+                                selectedAttributes = "";
+                            }
+                            
+                            // Convert cartType int to string
+                            // CART CHỈ HỖ TRỢ ĐỔI ĐIỂM
+                            string itemCartTypeStr = "doidiem";
+
+                            <div class="cart-item" data-product-id="@productId" data-cart-type="@itemCartType">
+                        <div class="cart-item-img">
+                                    <img src="@(item.productImage ?? "/Content/images/no-image.png")" alt="@item.productName" />
+                                    </div>
+
+                        <div class="cart-item-content">
+                            <div class="cart-item-name">
+                                        @item.productName
+                                    </div>
+                            
+                                    @if (!string.IsNullOrEmpty(selectedAttributes))
+                                    {
+                                        <div class="cart-item-attributes" style="color: #666; font-size: 13px; margin-top: 5px;">
+                                            @selectedAttributes
+                                        </div>
+                                    }
+                            
+                            <div class="cart-item-infor" style="display: flex; align-items: center; flex: 2;">
+                                        <div style="width: 150px; text-align: left; font-weight: 600; font-size: 14px;">
+                                            @if (itemCartType == 1)
+                                            {<span style="color: #a20401;">@itemPrice.ToString("N0") UP</span>}
+                                            else
+                                            {<span>@itemPrice.ToString("N0")đ</span>}
+                                        </div>
+                                <div style="width: 150px; display: flex; align-items: center; justify-content: center; padding-right: 50px;">
+                                            <div class="quantity-control">
+                                                <button type="button" class="qty-btn qty-minus" onclick="updateQuantity(@productId, @(itemQuantity - 1), '@itemCartTypeStr')">
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                                <input type="text" value="@itemQuantity" class="qty-input" readonly />
+                                                <button type="button" class="qty-btn qty-plus" onclick="updateQuantity(@productId, @(itemQuantity + 1), '@itemCartTypeStr')">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="cart-item-remove" onclick="confirmRemoveItem(@productId, '@itemCartTypeStr', '@item.productName')">
+                                        <i class="fa fa-circle-xmark"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="centering justify-content-between mt-2 p-2">
+                            <button type="button" class="detail-buy-button second-button" onclick="confirmClearAllCart()" style="width: 180px; padding: 12px 20px; height: 44px;">
+                                XÓA TẤT CẢ
+                            </button>
+                            <a href="@Url.Action("DoiDiem", "Product")" class="detail-buy-button primary-button" style="width: 220px; padding: 12px 20px; height: 44px; line-height: 20px; text-align: center;">
+                                TIẾP TỤC MUA SẮM
+                        </a>
+                </div>
+                </form>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="detail-ticket primary-block">
+                    <div>
+                        <div class="PayRequired">
+                            <div class="checkout-primary-title col-12">
+                                Thông tin thanh toán
+                            </div>
+
+                            <div class="checkout-product">
+                                <div class="checkout-product-header d-flex justify-content-between">
+                                    <p>SẢN PHẨM</p>
+                                    <p>TẠM TÍNH</p>
+                                </div>
+                                    @foreach (var item in cartItems)
+                                    {
+                                        int itemCartType = item.cartType ?? 0;
+                                        decimal itemTotalPrice = item.totalPrice ?? 0;
+                                        
+                                <div class="checkout-product-values mt-2 d-flex justify-content-between">
+                                    <p class="checkout-product-name">
+                                                @item.productName <span style="color: #999;">x @item.quantity</span>
+                                            </p>
+                                            <p class="checkout-product-price">
+                                                @if (itemCartType == 1)
+                                                {<span style="color: #a20401;">@itemTotalPrice.ToString("N0") UP</span>}
+                                                else
+                                                {<span>@itemTotalPrice.ToString("N0")đ</span>}
+                                            </p>
+                                        </div>
+                                    }
+                            </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-total-item mt-3">
+                            <div class="cart-total-text">Tổng số lượng</div>
+                            <div class="cart-total-price">@totalQuantity sản phẩm</div>
+                    </div>
+
+                        @if (totalAmountCash > 0 && totalAmountPoints > 0)
+                        {
+                            <!-- Có cả tiền và UP -->
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text" style="font-weight: 600; color: #a20401;">Tổng thanh toán</div>
+                                <div class="cart-total-price" style="font-weight: 700; font-size: 18px;">
+                                    <div class="price">@totalAmountCash.ToString("N0")đ</div>
+                                    <div style="color: #a20401; margin-top: 5px;">+ @totalAmountPoints.ToString("N0") UP</div>
+                                </div>
+                            </div>
+                        }
+                        else if (totalAmountPoints > 0)
+                        {
+                            <!-- Chỉ có UP -->
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text" style="font-weight: 600; color: #a20401;">Tổng thanh toán</div>
+                                <div class="cart-total-price" style="font-weight: 700; font-size: 20px; color: #a20401;">
+                                    @totalAmountPoints.ToString("N0") UP
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Chỉ có tiền -->
+                    <div class="cart-total-item mt-2">
+                                <div class="cart-total-text" style="font-weight: 600;">Tổng thanh toán</div>
+                                <div class="cart-total-price price" style="font-weight: 700; font-size: 20px;">
+                                    @totalAmountCash.ToString("N0")đ
+                                </div>
+                    </div>
+                        }
+                    
+                    <div class="checkout-product-line"></div>
+                    
+                        @if (totalAmountPoints > 0)
+                        {
+                            <div class="centering justify-content-end mt-3">
+                                <a href="@Url.Action("Checkout", "Order", new { type = "doidiem" })" class="detail-buy-button primary-button w-100 text-center" style="height: 44px; padding: 12px 20px; line-height: 20px;">
+                                    THANH TOÁN
+                                </a>
+                            </div>
+                        }
+                        else if (totalAmountCash > 0)
+                        {
+                            <div class="alert alert-danger mt-3 text-center" style="font-size: 14px; padding: 15px; border-radius: 8px;">
+                                <i class="fa fa-exclamation-triangle"></i> <strong>Không thể thanh toán</strong><br/>
+                                <span style="font-size: 13px;">Chỉ hỗ trợ thanh toán cho sản phẩm đổi điểm (UP). Vui lòng thêm sản phẩm đổi điểm vào giỏ hàng.</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-secondary mt-3 text-center" style="font-size: 14px; padding: 15px; border-radius: 8px;">
+                                <i class="fa fa-shopping-cart"></i> Giỏ hàng trống
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal Confirm Remove Item -->
+<div class="modal fade" id="modalConfirmRemove" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: none; padding: 30px 30px 10px;">
+                <h5 class="modal-title font-bold">
+                    Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="padding: 10px 30px 20px;">
+                <p style="margin: 0;">Bạn có chắc muốn xóa sản phẩm "<span id="removeProductName" style="font-weight: 600;"></span>" khỏi giỏ hàng?</p>
+            </div>
+            <div class="modal-footer" style="border-top: none; padding: 0 30px 30px; justify-content: center; gap: 10px;">
+                <button type="button" class="detail-buy-button second-button" data-bs-dismiss="modal" style="width: 120px; height: 44px; padding: 12px 20px;">
+                    Huỷ
+                </button>
+                <button type="button" class="detail-buy-button primary-button" id="btnConfirmRemove" style="width: 120px; height: 44px; padding: 12px 20px;">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirm Clear Cart -->
+<div class="modal fade" id="modalConfirmClear" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: none; padding: 30px 30px 10px;">
+                <h5 class="modal-title font-bold">
+                    Xác nhận xóa giỏ hàng
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="padding: 10px 30px 20px;">
+                <p style="margin: 0;">Bạn có chắc muốn xóa tất cả sản phẩm trong giỏ hàng?</p>
+            </div>
+            <div class="modal-footer" style="border-top: none; padding: 0 30px 30px; justify-content: center; gap: 10px;">
+                <button type="button" class="detail-buy-button second-button" data-bs-dismiss="modal" style="width: 120px; height: 44px; padding: 12px 20px;">
+                    Huỷ
+                </button>
+                <button type="button" class="detail-buy-button primary-button" id="btnConfirmClear" style="width: 120px; height: 44px; padding: 12px 20px;">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 30px; border-radius: 15px; text-align: center; min-width: 200px;">
+        <p style="margin: 0; font-weight: 600; font-size: 16px;">Đang xử lý...</p>
+    </div>
+</div>
+
+@section Scripts {
+<style>
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* QUANTITY CONTROL STYLING */
+    /* ═══════════════════════════════════════════════════════════════ */
+    .quantity-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .quantity-control:hover {
+        border-color: var(--primary-color);
+        box-shadow: 0 2px 8px rgba(162, 4, 1, 0.15);
+    }
+    
+    .qty-btn {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        color: #666;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .qty-btn:hover {
+        background: var(--primary-color);
+        color: white;
+    }
+    
+    .qty-btn:active {
+        transform: scale(0.95);
+    }
+    
+    .qty-minus {
+        border-right: 1px solid #e0e0e0;
+    }
+    
+    .qty-plus {
+        border-left: 1px solid #e0e0e0;
+    }
+    
+    .qty-input {
+        width: 50px;
+        height: 36px;
+        border: none;
+        text-align: center;
+        font-weight: 600;
+        font-size: 15px;
+        color: #333;
+        background: transparent;
+        outline: none;
+    }
+    
+    /* Responsive cho mobile */
+    @@media (max-width: 768px) {
+        .quantity-control {
+            border-width: 1.5px;
+        }
+        
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            font-size: 12px;
+        }
+        
+        .qty-input {
+            width: 45px;
+            height: 32px;
+            font-size: 14px;
+        }
+    }
+</style>
+
+<script>
+    // ═══════════════════════════════════════════════════════════════
+    // HELPER FUNCTIONS
+    // ═══════════════════════════════════════════════════════════════
+    function showLoading() {
+        $('#loadingOverlay').css('display', 'flex');
+    }
+
+    function hideLoading() {
+        $('#loadingOverlay').css('display', 'none');
+    }
+
+    // ═══════════════════════════════════════════════════════════════
+    // UPDATE QUANTITY
+    // ═══════════════════════════════════════════════════════════════
+    function updateQuantity(productId, newQuantity, type) {
+        if (newQuantity < 1) return;
+        
+        showLoading();
+        
+        var data = {
+            ProductId: productId,
+            Quantity: newQuantity,
+            Type: type,
+            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+        };
+        
+        $.ajax({
+            url: '@Url.Action("UpdateQuantity", "Cart")',
+            type: 'POST',
+            data: data,
+            success: function(result) {
+                if (result.success) {
+                    location.reload();
+                } else {
+                    hideLoading();
+                    alert(result.message || 'Không thể cập nhật số lượng');
+                }
+            },
+            error: function() {
+                hideLoading();
+                alert('Có lỗi xảy ra khi cập nhật số lượng');
+            }
+        });
+    }
+    
+    // ═══════════════════════════════════════════════════════════════
+    // REMOVE ITEM - Show Modal
+    // ═══════════════════════════════════════════════════════════════
+    let removeItemData = { productId: 0, type: '' };
+
+    function confirmRemoveItem(productId, type, productName) {
+        removeItemData = { productId: productId, type: type };
+        $('#removeProductName').text(productName);
+        $('#modalConfirmRemove').modal('show');
+    }
+
+    // Remove item - Confirm
+    $(document).ready(function() {
+        $('#btnConfirmRemove').on('click', function() {
+            $('#modalConfirmRemove').modal('hide');
+            showLoading();
+        
+        var data = {
+                ProductId: removeItemData.productId,
+                Type: removeItemData.type,
+            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+        };
+        
+            $.ajax({
+                url: '@Url.Action("RemoveItem", "Cart")',
+                type: 'POST',
+                data: data,
+                success: function(result) {
+                    if (result.success) {
+                        location.reload();
+                } else {
+                        hideLoading();
+                        alert(result.message || 'Không thể xóa sản phẩm');
+                    }
+                },
+                error: function() {
+                    hideLoading();
+                    alert('Có lỗi xảy ra khi xóa sản phẩm');
+                }
+            });
+        });
+    });
+    
+    // ═══════════════════════════════════════════════════════════════
+    // CLEAR ALL CART - Show Modal
+    // ═══════════════════════════════════════════════════════════════
+    function confirmClearAllCart() {
+        $('#modalConfirmClear').modal('show');
+    }
+
+    // Clear all cart - CART CHỈ HỖ TRỢ ĐỔI ĐIỂM
+    $(document).ready(function() {
+        $('#btnConfirmClear').on('click', function() {
+            $('#modalConfirmClear').modal('hide');
+            showLoading();
+            
+            // CART CHỈ HỖ TRỢ ĐỔI ĐIỂM
+            var cartTypes = ['doidiem'];
+            var completedCount = 0;
+            var hasError = false;
+            
+            // Clear từng loại cart
+            cartTypes.forEach(function(type) {
+        var data = {
+            type: type,
+            __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+        };
+        
+                $.ajax({
+                    url: '@Url.Action("ClearCart", "Cart")',
+                    type: 'POST',
+                    data: data,
+                    success: function(result) {
+                        completedCount++;
+                        if (!result.success) {
+                            hasError = true;
+                        }
+                        
+                        // Khi đã clear xong tất cả
+                        if (completedCount === cartTypes.length) {
+                            if (hasError) {
+                                hideLoading();
+                                alert('Có lỗi xảy ra khi xóa một số giỏ hàng');
+                            }
+                            location.reload();
+                        }
+                    },
+                    error: function() {
+                        completedCount++;
+                        hasError = true;
+                        
+                        if (completedCount === cartTypes.length) {
+                            hideLoading();
+                alert('Có lỗi xảy ra khi xóa giỏ hàng');
+                        }
+                    }
+                });
+            });
+        });
+    });
+</script>
+}

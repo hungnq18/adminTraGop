@@ -1,0 +1,495 @@
+﻿/* =================================================================
+   CONSOLIDATED REUSABLE COMPONENTS 
+   Use these universal-* classes across all admin pages for consistency
+   
+   Components Available:
+   - universal-page-container: Page wrapper
+   - universal-filter-bar: Filter section with inputs and buttons
+   - universal-data-table: Data tables with consistent styling  
+   - universal-badge-*: Status badges (success, warning, danger, info)
+   - universal-btn-*: Buttons (search, clear, primary, danger, etc)
+   - universal-modal-*: Modal popups and overlays
+   - universal-action-dropdown: Action dropdown menus
+   - universal-pagination: Page navigation
+   - universal-form-*: Form inputs and layout
+   
+   Benefits:
+   - Consistent UI across all pages
+   - Reduced CSS duplication
+   - Easier maintenance
+   - Responsive by default
+   ================================================================= */
+
+/* Universal Page Container */
+.admin-page-container {
+    padding: 15px;
+    background: #fff;
+}
+
+/* Universal Filter Bar - Replaces tragop-filter-bar, debt-filter-section, etc */
+.universal-filter-bar {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.universal-filter-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.universal-filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 120px;
+}
+
+.universal-filter-item label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+.universal-filter-input {
+    padding: 5px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.universal-filter-input:focus {
+    outline: none;
+    border-color: #28a745;
+}
+
+.universal-filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Universal Buttons */
+.universal-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.universal-btn-search {
+    background: #28a745;
+    color: white;
+}
+
+.universal-btn-search:hover {
+    background: #218838;
+}
+
+.universal-btn-clear {
+    background: #ffc107;
+    color: #000;
+}
+
+.universal-btn-clear:hover {
+    background: #e0a800;
+}
+
+.universal-btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.universal-btn-primary:hover {
+    background: #0069d9;
+}
+
+.universal-btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.universal-btn-danger:hover {
+    background: #c82333;
+}
+
+.universal-btn-warning {
+    background: #fd7e14;
+    color: white;
+}
+
+.universal-btn-warning:hover {
+    background: #e8690b;
+}
+
+.universal-btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.universal-btn-info:hover {
+    background: #138496;
+}
+
+/* Universal Data Table */
+.universal-table-wrapper {
+    background: white;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.universal-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.universal-data-table thead {
+    background: #f8f9fa;
+}
+
+.universal-data-table th {
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.universal-data-table td {
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+.universal-data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+/* Universal Status Badges */
+.universal-badge {
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.universal-badge-success, 
+.badge-approved,
+#depositsTable .badge-success,
+#withdrawalsTable .badge-success {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.universal-badge-warning,
+.badge-pending,
+#depositsTable .badge-warning,
+#withdrawalsTable .badge-warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffecb5;
+}
+
+.universal-badge-danger,
+.badge-rejected,
+#depositsTable .badge-danger,
+#withdrawalsTable .badge-danger {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+.universal-badge-info,
+.badge-active {
+    background: #cfe2ff;
+    color: #084298;
+    border: 1px solid #b6d4fe;
+}
+
+/* Universal Pagination */
+.universal-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 15px 0;
+}
+
+.universal-page-btn {
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    background: white;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    min-width: 40px;
+    text-align: center;
+}
+
+.universal-page-btn:hover {
+    background: #e9ecef;
+}
+
+.universal-page-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Universal Action Dropdown */
+.universal-action-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.universal-action-toggle {
+    padding: 5px 10px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.universal-action-toggle:hover {
+    background: #e9ecef;
+}
+
+.universal-action-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    min-width: 150px;
+    z-index: 1000;
+    margin-top: 2px;
+}
+
+.universal-action-menu.show {
+    display: block;
+}
+
+.universal-action-menu a,
+.universal-action-menu button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: left;
+    text-decoration: none;
+    color: #333;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.universal-action-menu a:last-child,
+.universal-action-menu button:last-child {
+    border-bottom: none;
+}
+
+.universal-action-menu a:hover,
+.universal-action-menu button:hover {
+    background: #f8f9fa;
+}
+
+/* Universal Modal Overlay */
+.universal-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.universal-modal-container {
+    background: white;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.universal-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #007bff;
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+.universal-modal-header.danger {
+    background: #dc3545;
+}
+
+.universal-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.universal-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.universal-modal-close:hover {
+    opacity: 0.8;
+}
+
+.universal-modal-body {
+    padding: 20px;
+}
+
+.universal-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Universal Form Styles */
+.universal-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.universal-form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.universal-form-group.full-width {
+    width: 100%;
+}
+
+.universal-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.universal-form-control {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.universal-form-control:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Universal Detail Grid (for detail modals) */
+.universal-detail-grid {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px 20px;
+    padding: 15px 0;
+}
+
+.universal-detail-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.universal-detail-value {
+    color: #333;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .universal-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .universal-filter-inputs {
+        width: 100%;
+    }
+    
+    .universal-filter-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .universal-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .universal-modal-container {
+        width: 95%;
+    }
+    
+    .universal-form-row {
+        flex-direction: column;
+    }
+    
+    .universal-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .universal-action-menu {
+        right: auto;
+        left: 0;
+    }
+}

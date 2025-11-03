@@ -1,0 +1,1363 @@
+﻿@{@{
+
+    ViewBag.Title = "Hồ sơ trả góp";    ViewBag.Title = "Hồ sơ trả góp";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}}
+
+
+
+<div class="tragop-container"><div class="tragop-container">
+
+    <!-- Filter Section -->    <!-- Filter Section -->
+
+    <div class="filter-section">    <div class="filter-section">
+
+        <div class="filter-row">        <div class="filter-row">
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>Từ khóa</label>                <label>Từ khóa</label>
+
+                <input type="text" class="form-control" id="filterKeyword" placeholder="" />                <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+
+            </div>            </div>
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>Từ ngày</label>                <label>Từ ngày</label>
+
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+
+            </div>            </div>
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>Đến ngày</label>                <label>Đến ngày</label>
+
+                <input type="date" class="form-control" id="filterToDate" value="2025-12-31" />                <input type="date" class="form-control" id="filterToDate" value="2025-12-31" />
+
+            </div>            </div>
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>VP phụ trách</label>                <label>VP phụ trách</label>
+
+                <select class="form-control" id="filterVP">                <select class="form-control" id="filterVP">
+
+                    <option value="">Tất cả</option>                    <option value="">Tất cả</option>
+
+                    <option value="VP A">VP A</option>                    <option value="VP A">VP A</option>
+
+                    <option value="VP B">VP B</option>                    <option value="VP B">VP B</option>
+
+                    <option value="VP C">VP C</option>                    <option value="VP C">VP C</option>
+
+                </select>                </select>
+
+            </div>            </div>
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>Trạng thái hồ sơ</label>                <label>Trạng thái hồ sơ</label>
+
+                <select class="form-control" id="filterStatus">                <select class="form-control" id="filterStatus">
+
+                    <option value="">Tất cả</option>                    <option value="">Tất cả</option>
+
+                    <option value="Chờ duyệt">Chờ duyệt</option>                    <option value="Chờ duyệt">Chờ duyệt</option>
+
+                    <option value="Đã duyệt">Đã duyệt</option>                    <option value="Đã duyệt">Đã duyệt</option>
+
+                    <option value="Từ chối">Từ chối</option>                    <option value="Từ chối">Từ chối</option>
+
+                </select>                </select>
+
+            </div>            </div>
+
+            <div class="filter-group">            <div class="filter-group">
+
+                <label>Tình trạng thanh toán</label>                <label>Tình trạng thanh toán</label>
+
+                <select class="form-control" id="filterPayment">                <select class="form-control" id="filterPayment">
+
+                    <option value="">Tất cả</option>                    <option value="">Tất cả</option>
+
+                    <option value="Đúng hạn">Đúng hạn</option>                    <option value="Đúng hạn">Đúng hạn</option>
+
+                    <option value="Trễ hạn">Trễ hạn</option>                    <option value="Trễ hạn">Trễ hạn</option>
+
+                </select>                </select>
+
+            </div>            </div>
+
+        </div>        </div>
+
+                
+
+        <div class="action-buttons">        <div class="action-buttons">
+
+            <button type="button" class="btn btn-search" onclick="searchRecords()">            <button type="button" class="btn btn-primary" onclick="searchRecords()">
+
+                <i class="fas fa-search"></i> Tìm kiếm                <i class="fas fa-search"></i> Tìm kiếm
+
+            </button>            </button>
+
+            <button type="button" class="btn btn-clear" onclick="clearFilters()">            <button type="button" class="btn btn-warning" onclick="clearFilters()">
+
+                <i class="fas fa-times"></i> Xóa lọc                <i class="fas fa-times"></i> Xóa lọc
+
+            </button>            </button>
+
+            <button type="button" class="btn btn-approve" onclick="approveSelected()">            <button type="button" class="btn btn-success" onclick="approveSelected()">
+
+                <i class="fas fa-check"></i> Duyệt hợp đồng                <i class="fas fa-check"></i> Duyệt hợp đồng
+
+            </button>            </button>
+
+            <button type="button" class="btn btn-send" onclick="sendReminder()">            <button type="button" class="btn btn-danger" onclick="sendReminder()">
+
+                <i class="fas fa-envelope"></i> Gửi nhắc nhở                <i class="fas fa-envelope"></i> Gửi nhắc nhở
+
+            </button>            </button>
+
+            <button type="button" class="btn btn-print" onclick="printCurrent()">            <button type="button" class="btn btn-info" onclick="printCurrent()">
+
+                <i class="fas fa-print"></i> In trang hiện tại                <i class="fas fa-print"></i> In trang hiện tại
+
+            </button>            </button>
+
+        </div>        </div>
+
+    </div>    </div>
+
+
+
+    <!-- Table Section -->    <!-- Table Section -->
+
+    <div class="table-container">    <div class="table-container">
+
+        <table class="table table-bordered" id="tragopTable">        <table class="table table-bordered" id="tragopTable">
+
+            <thead>            <thead>
+
+                <tr>                <tr>
+
+                    <th width="40"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"/></th>                    <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"/></th>
+
+                    <th width="120">Ngày tạo</th>                    <th>Ngày tạo</th>
+
+                    <th width="150">Tên khách hàng</th>                    <th>Tên khách hàng</th>
+
+                    <th width="100">Trạng thái<br/>hồ sơ</th>                    <th>Trạng thái<br/>hồ sơ</th>
+
+                    <th width="80">VP phụ trách</th>                    <th>VP phụ trách</th>
+
+                    <th width="110">Giá trị<br/>hợp đồng</th>                    <th>Giá trị<br/>hợp đồng</th>
+
+                    <th width="100">Trả trước</th>                    <th>Trả trước</th>
+
+                    <th width="200">Tiến độ thanh toán</th>                    <th>Tiến độ thanh toán</th>
+
+                    <th width="110">Số tiền<br/>đã trả</th>                    <th>Số tiền<br/>đã trả</th>
+
+                    <th width="100">Còn lại</th>                    <th>Còn lại</th>
+
+                    <th width="100">Hành động</th>                    <th>Hành động</th>
+
+                </tr>                </tr>
+
+            </thead>            </thead>
+
+            <tbody>            <tbody>
+
+                <tr>                <tr>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td>12/09/2025 14:55</td>                    <td>12/09/2025 14:55</td>
+
+                    <td>Nguyễn Văn A</td>                    <td>Nguyễn Văn A</td>
+
+                    <td><span class="badge badge-pending">Chờ duyệt</span></td>                    <td><span class="badge badge-warning">Chờ duyệt</span></td>
+
+                    <td></td>                    <td></td>
+
+                    <td class="text-right">25,000,000</td>                    <td class="text-right">25,000,000</td>
+
+                    <td class="text-right"></td>                    <td class="text-right"></td>
+
+                    <td>                    <td>
+
+                        <div class="payment-progress">                        <div class="payment-progress">
+
+                            <span class="progress-label">0/12 kỳ <span class="percent-text">(0%)</span></span>                            <span class="progress-label">0/12 kỳ (0%)</span>
+
+                            <div class="progress">                            <div class="progress">
+
+                                <div class="progress-bar bg-gray" style="width: 0%"></div>                                <div class="progress-bar" style="width: 0%"></div>
+
+                            </div>                            </div>
+
+                        </div>                        </div>
+
+                    </td>                    </td>
+
+                    <td class="text-right"></td>                    <td class="text-right"></td>
+
+                    <td class="text-right"></td>                    <td class="text-right"></td>
+
+                    <td>                    <td>
+
+                        <div class="dropdown">                        <div class="dropdown">
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                                Hành động <i class="fas fa-caret-down"></i>                                Hành động <i class="fas fa-caret-down"></i>
+
+                            </button>                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                            <ul class="dropdown-menu">
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD001')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD001')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                            </ul>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD001')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                        </div>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD001')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                    </td>                            </ul>
+
+                </tr>                        </div>
+
+                <tr>                    </td>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                </tr>
+
+                    <td>12/09/2025 14:55</td>                <tr>
+
+                    <td>Nguyễn Văn A</td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td><span class="badge badge-pending">Chờ duyệt</span></td>                    <td>12/09/2025 14:55</td>
+
+                    <td></td>                    <td>Nguyễn Văn A</td>
+
+                    <td class="text-right">25,000,000</td>                    <td><span class="badge badge-warning">Chờ duyệt</span></td>
+
+                    <td class="text-right"></td>                    <td></td>
+
+                    <td>                    <td class="text-right">25,000,000</td>
+
+                        <div class="payment-progress">                    <td class="text-right"></td>
+
+                            <span class="progress-label">0/12 kỳ <span class="percent-text">(0%)</span></span>                    <td>
+
+                            <div class="progress">                        <div class="payment-progress">
+
+                                <div class="progress-bar bg-gray" style="width: 0%"></div>                            <span class="progress-label">0/12 kỳ (0%)</span>
+
+                            </div>                            <div class="progress">
+
+                        </div>                                <div class="progress-bar" style="width: 0%"></div>
+
+                    </td>                            </div>
+
+                    <td class="text-right"></td>                        </div>
+
+                    <td class="text-right"></td>                    </td>
+
+                    <td>                    <td class="text-right"></td>
+
+                        <div class="dropdown">                    <td class="text-right"></td>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                    <td>
+
+                                Hành động <i class="fas fa-caret-down"></i>                        <div class="dropdown">
+
+                            </button>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                            <ul class="dropdown-menu dropdown-menu-right">                                Hành động <i class="fas fa-caret-down"></i>
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD002')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                            </button>
+
+                            </ul>                            <ul class="dropdown-menu">
+
+                        </div>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD002')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                    </td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD002')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                </tr>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD002')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                <tr>                            </ul>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                        </div>
+
+                    <td>12/08/2025 14:55</td>                    </td>
+
+                    <td>Nguyễn Văn A</td>                </tr>
+
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>                <tr>
+
+                    <td>VP A</td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td class="text-right">25,000,000</td>                    <td>12/08/2025 14:55</td>
+
+                    <td class="text-right">13,000,000</td>                    <td>Nguyễn Văn A</td>
+
+                    <td>                    <td><span class="badge badge-success">Đã duyệt</span></td>
+
+                        <div class="payment-progress">                    <td>VP A</td>
+
+                            <span class="progress-label">1/12 kỳ <span class="percent-text">(8%)</span></span>                    <td class="text-right">25,000,000</td>
+
+                            <div class="progress">                    <td class="text-right">13,000,000</td>
+
+                                <div class="progress-bar bg-red" style="width: 8%"></div>                    <td>
+
+                            </div>                        <div class="payment-progress">
+
+                        </div>                            <span class="progress-label">1/12 kỳ (8%)</span>
+
+                    </td>                            <div class="progress">
+
+                    <td class="text-right">14,000,000</td>                                <div class="progress-bar bg-danger" style="width: 8%"></div>
+
+                    <td class="text-right">11,000,000</td>                            </div>
+
+                    <td>                        </div>
+
+                        <div class="dropdown">                    </td>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                    <td class="text-right">14,000,000</td>
+
+                                Hành động <i class="fas fa-caret-down"></i>                    <td class="text-right">11,000,000</td>
+
+                            </button>                    <td>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                        <div class="dropdown">
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD003')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                            </ul>                                Hành động <i class="fas fa-caret-down"></i>
+
+                        </div>                            </button>
+
+                    </td>                            <ul class="dropdown-menu">
+
+                </tr>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD003')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                <tr>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD003')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD003')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                    <td>12/07/2025 14:55</td>                            </ul>
+
+                    <td>Nguyễn Văn A</td>                        </div>
+
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>                    </td>
+
+                    <td>VP A</td>                </tr>
+
+                    <td class="text-right">25,000,000</td>                <tr>
+
+                    <td class="text-right">13,000,000</td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td>                    <td>12/07/2025 14:55</td>
+
+                        <div class="payment-progress">                    <td>Nguyễn Văn A</td>
+
+                            <span class="progress-label">5/12 kỳ <span class="percent-text">(43%)</span></span>                    <td><span class="badge badge-success">Đã duyệt</span></td>
+
+                            <div class="progress">                    <td>VP A</td>
+
+                                <div class="progress-bar bg-orange" style="width: 43%"></div>                    <td class="text-right">25,000,000</td>
+
+                            </div>                    <td class="text-right">13,000,000</td>
+
+                        </div>                    <td>
+
+                    </td>                        <div class="payment-progress">
+
+                    <td class="text-right">18,000,000</td>                            <span class="progress-label">5/12 kỳ (43%)</span>
+
+                    <td class="text-right">7,000,000</td>                            <div class="progress">
+
+                    <td>                                <div class="progress-bar bg-warning" style="width: 43%"></div>
+
+                        <div class="dropdown">                            </div>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                        </div>
+
+                                Hành động <i class="fas fa-caret-down"></i>                    </td>
+
+                            </button>                    <td class="text-right">18,000,000</td>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                    <td class="text-right">7,000,000</td>
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD004')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                    <td>
+
+                            </ul>                        <div class="dropdown">
+
+                        </div>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                    </td>                                Hành động <i class="fas fa-caret-down"></i>
+
+                </tr>                            </button>
+
+                <tr>                            <ul class="dropdown-menu">
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD004')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                    <td>12/07/2025 14:55</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD004')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                    <td>Nguyễn Văn A</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD004')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                    <td><span class="badge badge-rejected">Từ chối</span></td>                            </ul>
+
+                    <td></td>                        </div>
+
+                    <td class="text-right">25,000,000</td>                    </td>
+
+                    <td class="text-right"></td>                </tr>
+
+                    <td>                <tr>
+
+                        <div class="payment-progress">                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                            <span class="progress-label">0/12 kỳ <span class="percent-text">(0%)</span></span>                    <td>12/07/2025 14:55</td>
+
+                            <div class="progress">                    <td>Nguyễn Văn A</td>
+
+                                <div class="progress-bar bg-gray" style="width: 0%"></div>                    <td><span class="badge badge-danger">Từ chối</span></td>
+
+                            </div>                    <td>VP A</td>
+
+                        </div>                    <td class="text-right">25,000,000</td>
+
+                    </td>                    <td class="text-right">13,000,000</td>
+
+                    <td class="text-right"></td>                    <td>
+
+                    <td class="text-right"></td>                        <div class="payment-progress">
+
+                    <td>                            <span class="progress-label">0/12 kỳ (0%)</span>
+
+                        <div class="dropdown">                            <div class="progress">
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                                <div class="progress-bar" style="width: 0%"></div>
+
+                                Hành động <i class="fas fa-caret-down"></i>                            </div>
+
+                            </button>                        </div>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                    </td>
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD005')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                    <td class="text-right"></td>
+
+                            </ul>                    <td class="text-right"></td>
+
+                        </div>                    <td>
+
+                    </td>                        <div class="dropdown">
+
+                </tr>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                <tr>                                Hành động <i class="fas fa-caret-down"></i>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                            </button>
+
+                    <td>12/05/2025 14:55</td>                            <ul class="dropdown-menu">
+
+                    <td>Nguyễn Văn A</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD005')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD005')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                    <td>VP A</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD005')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                    <td class="text-right">25,000,000</td>                            </ul>
+
+                    <td class="text-right">13,000,000</td>                        </div>
+
+                    <td>                    </td>
+
+                        <div class="payment-progress">                </tr>
+
+                            <span class="progress-label">3/12 kỳ <span class="percent-text">(25%)</span></span>                <tr>
+
+                            <div class="progress">                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                                <div class="progress-bar bg-red" style="width: 25%"></div>                    <td>12/05/2025 14:55</td>
+
+                            </div>                    <td>Nguyễn Văn A</td>
+
+                        </div>                    <td><span class="badge badge-success">Đã duyệt</span></td>
+
+                    </td>                    <td>VP A</td>
+
+                    <td class="text-right">16,000,000</td>                    <td class="text-right">25,000,000</td>
+
+                    <td class="text-right">9,000,000</td>                    <td class="text-right">13,000,000</td>
+
+                    <td>                    <td>
+
+                        <div class="dropdown">                        <div class="payment-progress">
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                            <span class="progress-label">3/12 kỳ (25%)</span>
+
+                                Hành động <i class="fas fa-caret-down"></i>                            <div class="progress">
+
+                            </button>                                <div class="progress-bar bg-danger" style="width: 25%"></div>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                            </div>
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD006')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                        </div>
+
+                            </ul>                    </td>
+
+                        </div>                    <td class="text-right">16,000,000</td>
+
+                    </td>                    <td class="text-right">9,000,000</td>
+
+                </tr>                    <td>
+
+                <tr>                        <div class="dropdown">
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                    <td>12/05/2025 14:55</td>                                Hành động <i class="fas fa-caret-down"></i>
+
+                    <td>Nguyễn Văn A</td>                            </button>
+
+                    <td><span class="badge badge-rejected">Từ chối</span></td>                            <ul class="dropdown-menu">
+
+                    <td></td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD006')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                    <td class="text-right">25,000,000</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD006')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                    <td class="text-right"></td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD006')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                    <td>                            </ul>
+
+                        <div class="payment-progress">                        </div>
+
+                            <span class="progress-label">0/12 kỳ <span class="percent-text">(0%)</span></span>                    </td>
+
+                            <div class="progress">                </tr>
+
+                                <div class="progress-bar bg-gray" style="width: 0%"></div>                <tr>
+
+                            </div>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                        </div>                    <td>12/02/2025 14:55</td>
+
+                    </td>                    <td>Nguyễn Văn A</td>
+
+                    <td class="text-right"></td>                    <td><span class="badge badge-warning">Chờ duyệt</span></td>
+
+                    <td class="text-right"></td>                    <td>VP A</td>
+
+                    <td>                    <td class="text-right">25,000,000</td>
+
+                        <div class="dropdown">                    <td class="text-right">13,000,000</td>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                    <td>
+
+                                Hành động <i class="fas fa-caret-down"></i>                        <div class="payment-progress">
+
+                            </button>                            <span class="progress-label">0/12 kỳ (0%)</span>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                            <div class="progress">
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD007')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                                <div class="progress-bar" style="width: 0%"></div>
+
+                            </ul>                            </div>
+
+                        </div>                        </div>
+
+                    </td>                    </td>
+
+                </tr>                    <td class="text-right"></td>
+
+                <tr>                    <td class="text-right"></td>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                    <td>
+
+                    <td>12/03/2025 14:55</td>                        <div class="dropdown">
+
+                    <td>Nguyễn Văn A</td>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>                                Hành động <i class="fas fa-caret-down"></i>
+
+                    <td>VP A</td>                            </button>
+
+                    <td class="text-right">25,000,000</td>                            <ul class="dropdown-menu">
+
+                    <td class="text-right">13,000,000</td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD007')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                    <td>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD007')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                        <div class="payment-progress">                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD007')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                            <span class="progress-label">10/12 kỳ <span class="percent-text">(25%)</span></span>                            </ul>
+
+                            <div class="progress">                        </div>
+
+                                <div class="progress-bar bg-blue" style="width: 25%"></div>                    </td>
+
+                            </div>                </tr>
+
+                        </div>                <tr>
+
+                    </td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td class="text-right">23,000,000</td>                    <td>12/03/2025 14:55</td>
+
+                    <td class="text-right">2,000,000</td>                    <td>Nguyễn Văn A</td>
+
+                    <td>                    <td><span class="badge badge-success">Đã duyệt</span></td>
+
+                        <div class="dropdown">                    <td>VP A</td>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                    <td class="text-right">25,000,000</td>
+
+                                Hành động <i class="fas fa-caret-down"></i>                    <td class="text-right">13,000,000</td>
+
+                            </button>                    <td>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                        <div class="payment-progress">
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD008')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                            <span class="progress-label">10/12 kỳ (25%)</span>
+
+                            </ul>                            <div class="progress">
+
+                        </div>                                <div class="progress-bar bg-info" style="width: 25%"></div>
+
+                    </td>                            </div>
+
+                </tr>                        </div>
+
+                <tr>                    </td>
+
+                    <td><input type="checkbox" class="record-checkbox" /></td>                    <td class="text-right">23,000,000</td>
+
+                    <td>12/02/2025 14:55</td>                    <td class="text-right">2,000,000</td>
+
+                    <td>Nguyễn Văn A</td>                    <td>
+
+                    <td><span class="badge badge-approved">Đã duyệt</span></td>                        <div class="dropdown">
+
+                    <td>VP A</td>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                    <td class="text-right">25,000,000</td>                                Hành động <i class="fas fa-caret-down"></i>
+
+                    <td class="text-right">13,000,000</td>                            </button>
+
+                    <td>                            <ul class="dropdown-menu">
+
+                        <div class="payment-progress">                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD008')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+                            <span class="progress-label">12/12 kỳ <span class="percent-text">(25%)</span></span>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD008')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+                            <div class="progress">                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD008')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+                                <div class="progress-bar bg-blue" style="width: 25%"></div>                            </ul>
+
+                            </div>                        </div>
+
+                        </div>                    </td>
+
+                    </td>                </tr>
+
+                    <td class="text-right">25,000,000</td>                <tr>
+
+                    <td class="text-right">0</td>                    <td><input type="checkbox" class="record-checkbox" /></td>
+
+                    <td>                    <td>12/02/2025 14:55</td>
+
+                        <div class="dropdown">                    <td>Nguyễn Văn A</td>
+
+                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-toggle="dropdown">                    <td><span class="badge badge-success">Đã duyệt</span></td>
+
+                                Hành động <i class="fas fa-caret-down"></i>                    <td>VP A</td>
+
+                            </button>                    <td class="text-right">25,000,000</td>
+
+                            <ul class="dropdown-menu dropdown-menu-right">                    <td class="text-right">13,000,000</td>
+
+                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD009')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>                    <td>
+
+                            </ul>                        <div class="payment-progress">
+
+                        </div>                            <span class="progress-label">12/12 kỳ (25%)</span>
+
+                    </td>                            <div class="progress">
+
+                </tr>                                <div class="progress-bar bg-primary" style="width: 25%"></div>
+
+            </tbody>                            </div>
+
+        </table>                        </div>
+
+                            </td>
+
+        <!-- Pagination -->                    <td class="text-right">25,000,000</td>
+
+        <div class="pagination-container">                    <td class="text-right">0</td>
+
+            <nav>                    <td>
+
+                <ul class="pagination">                        <div class="dropdown">
+
+                    <li class="page-item disabled"><a class="page-link" href="#">&lt;</a></li>                            <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>                                Hành động <i class="fas fa-caret-down"></i>
+
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>                            </button>
+
+                    <li class="page-item"><a class="page-link" href="#">&gt;</a></li>                            <ul class="dropdown-menu">
+
+                </ul>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD009')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+
+            </nav>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="approveRecord('HD009')"><i class="fas fa-check"></i> Duyệt hợp đồng</a></li>
+
+        </div>                                <li><a class="dropdown-item" href="javascript:void(0);" onclick="sendReminderSingle('HD009')"><i class="fas fa-envelope"></i> Gửi nhắc nhở</a></li>
+
+    </div>                            </ul>
+
+</div>                        </div>
+
+                    </td>
+
+<style>                </tr>
+
+    .tragop-container {            </tbody>
+
+        padding: 20px;        </table>
+
+    }        
+
+        <!-- Pagination -->
+
+    /* Filter Section */        <div class="pagination-container">
+
+    .filter-section {            <nav>
+
+        background: #fff;                <ul class="pagination">
+
+        padding: 20px;                    <li class="page-item disabled"><a class="page-link" href="#">&lt;</a></li>
+
+        border-radius: 4px;                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+
+        margin-bottom: 20px;                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);                    <li class="page-item"><a class="page-link" href="#">&gt;</a></li>
+
+    }                </ul>
+
+            </nav>
+
+    .filter-row {        </div>
+
+        display: grid;    </div>
+
+        grid-template-columns: repeat(6, 1fr);</div>
+
+        gap: 15px;
+
+        margin-bottom: 15px;<!-- Confirmation Modal -->
+
+    }<div id="confirmModal" class="confirm-modal-overlay">
+
+    <div class="confirm-modal-box">
+
+    .filter-group {        <div class="confirm-modal-content">
+
+        display: flex;            <p id="confirmMessage">Hiển thị confirm message ở top-center của màn hình đang thao tác</p>
+
+        flex-direction: column;            <div class="confirm-modal-actions">
+
+    }                <button class="btn-confirm-ok" id="btnConfirmOk">OK</button>
+
+                <button class="btn-confirm-cancel" id="btnConfirmCancel">Cancel</button>
+
+    .filter-group label {            </div>
+
+        font-size: 13px;        </div>
+
+        font-weight: 500;    </div>
+
+        color: #333;</div>
+
+        margin-bottom: 5px;
+
+    }<style>
+
+/* Confirmation Modal Styles */
+
+    .filter-group .form-control {.confirm-modal-overlay {
+
+        height: 36px;    display: none;
+
+        padding: 6px 12px;    position: fixed;
+
+        border: 1px solid #ddd;    top: 0;
+
+        border-radius: 4px;    left: 0;
+
+        font-size: 14px;    width: 100%;
+
+    }    height: 100%;
+
+    background: rgba(0, 0, 0, 0.3);
+
+    .action-buttons {    z-index: 9999;
+
+        display: flex;    justify-content: center;
+
+        gap: 10px;    align-items: flex-start;
+
+        flex-wrap: wrap;    padding-top: 100px;
+
+    }}
+
+
+
+    .action-buttons .btn {.confirm-modal-overlay.show {
+
+        padding: 8px 16px;    display: flex;
+
+        border: none;}
+
+        border-radius: 4px;
+
+        font-size: 14px;.confirm-modal-box {
+
+        font-weight: 500;    background: white;
+
+        cursor: pointer;    border-radius: 4px;
+
+        display: inline-flex;    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+        align-items: center;    min-width: 400px;
+
+        gap: 6px;    max-width: 500px;
+
+    }    animation: slideDown 0.3s ease-out;
+
+}
+
+    .btn-search {
+
+        background: #1976d2;@@keyframes slideDown {
+
+        color: white;    from {
+
+    }        transform: translateY(-50px);
+
+        opacity: 0;
+
+    .btn-search:hover {    }
+
+        background: #1565c0;    to {
+
+    }        transform: translateY(0);
+
+        opacity: 1;
+
+    .btn-clear {    }
+
+        background: #ff9800;}
+
+        color: white;
+
+    }.confirm-modal-content {
+
+    padding: 25px;
+
+    .btn-clear:hover {}
+
+        background: #f57c00;
+
+    }.confirm-modal-content p {
+
+    margin: 0 0 20px 0;
+
+    .btn-approve {    font-size: 14px;
+
+        background: #4caf50;    color: #333;
+
+        color: white;    line-height: 1.6;
+
+    }}
+
+
+
+    .btn-approve:hover {.confirm-modal-actions {
+
+        background: #388e3c;    display: flex;
+
+    }    justify-content: flex-end;
+
+    gap: 10px;
+
+    .btn-send {}
+
+        background: #e91e63;
+
+        color: white;.btn-confirm-ok {
+
+    }    padding: 8px 24px;
+
+    background: #1a73e8;
+
+    .btn-send:hover {    color: white;
+
+        background: #c2185b;    border: none;
+
+    }    border-radius: 4px;
+
+    font-size: 14px;
+
+    .btn-print {    cursor: pointer;
+
+        background: #00bcd4;    font-weight: 500;
+
+        color: white;    transition: background 0.3s;
+
+    }}
+
+
+
+    .btn-print:hover {.btn-confirm-ok:hover {
+
+        background: #0097a7;    background: #1557b0;
+
+    }}
+
+
+
+    /* Table Section */.btn-confirm-cancel {
+
+    .table-container {    padding: 8px 24px;
+
+        background: #fff;    background: #f1f3f4;
+
+        padding: 20px;    color: #333;
+
+        border-radius: 4px;    border: none;
+
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);    border-radius: 4px;
+
+    }    font-size: 14px;
+
+    cursor: pointer;
+
+    #tragopTable {    font-weight: 500;
+
+        width: 100%;    transition: background 0.3s;
+
+        border-collapse: collapse;}
+
+        font-size: 13px;
+
+    }.btn-confirm-cancel:hover {
+
+    background: #e0e0e0;
+
+    #tragopTable thead {}
+
+        background: #f5f5f5;</style>
+
+    }
+
+<script>
+
+    #tragopTable thead th {    let confirmCallback = null;
+
+        padding: 10px 8px;
+
+        text-align: left;    // Show confirmation modal
+
+        font-weight: 600;    function showConfirmDialog(message, onConfirm) {
+
+        color: #333;        document.getElementById('confirmMessage').textContent = message;
+
+        border: 1px solid #ddd;        document.getElementById('confirmModal').classList.add('show');
+
+        font-size: 13px;        confirmCallback = onConfirm;
+
+        vertical-align: middle;    }
+
+    }
+
+    // Hide confirmation modal
+
+    #tragopTable tbody td {    function hideConfirmDialog() {
+
+        padding: 10px 8px;        document.getElementById('confirmModal').classList.remove('show');
+
+        border: 1px solid #e0e0e0;        confirmCallback = null;
+
+        vertical-align: middle;    }
+
+    }
+
+    // OK button handler
+
+    #tragopTable tbody tr:hover {    document.getElementById('btnConfirmOk').addEventListener('click', function() {
+
+        background: #f9f9f9;        if (confirmCallback) {
+
+    }            confirmCallback();
+
+        }
+
+    #tragopTable .text-right {        hideConfirmDialog();
+
+        text-align: right;    });
+
+    }
+
+    // Cancel button handler
+
+    /* Status Badges */    document.getElementById('btnConfirmCancel').addEventListener('click', function() {
+
+    .badge {        hideConfirmDialog();
+
+        padding: 4px 10px;    });
+
+        border-radius: 12px;
+
+        font-size: 12px;    // Close modal when clicking outside
+
+        font-weight: 500;    document.getElementById('confirmModal').addEventListener('click', function(e) {
+
+        display: inline-block;        if (e.target === this) {
+
+        white-space: nowrap;            hideConfirmDialog();
+
+    }        }
+
+    });
+
+    .badge-pending {
+
+        background: #fff3cd;    function handleInstallmentAction(select, recordId) {
+
+        color: #856404;        const action = $(select).val();
+
+    }        if (!action) return;
+
+
+
+    .badge-approved {        switch(action) {
+
+        background: #d4edda;            case 'view':
+
+        color: #155724;                window.location.href = '@Url.Action("InstallmentDetail", "Orders")?id=' + recordId;
+
+    }                break;
+
+            case 'duyet':
+
+    .badge-rejected {                showConfirmDialog('Bạn có chắc chắn muốn duyệt hồ sơ trả góp ' + recordId + ' không?', function() {
+
+        background: #f8d7da;                    // Perform approve action
+
+        color: #721c24;                    $.ajax({
+
+    }                        url: '@Url.Action("ApproveInstallment", "Orders")',
+
+                        type: 'POST',
+
+    /* Payment Progress */                        data: {
+
+    .payment-progress {                            installmentId: recordId,
+
+        display: flex;                            note: ''
+
+        flex-direction: column;                        },
+
+        gap: 4px;                        success: function(response) {
+
+    }                            if (response.success) {
+
+                                alert('Duyệt hồ sơ thành công!');
+
+    .progress-label {                                location.reload();
+
+        font-size: 12px;                            } else {
+
+        color: #666;                                alert('Có lỗi xảy ra: ' + response.message);
+
+        font-weight: 500;                            }
+
+    }                        },
+
+                        error: function() {
+
+    .percent-text {                            alert('Có lỗi xảy ra khi duyệt hồ sơ.');
+
+        color: #2196f3;                        }
+
+        font-weight: 600;                    });
+
+    }                });
+
+                break;
+
+    .progress {            case 'gui-nhac-nho':
+
+        height: 18px;                showConfirmDialog('Bạn có chắc chắn muốn gửi nhắc nhở thanh toán cho khách hàng của hồ sơ ' + recordId + ' không?', function() {
+
+        background: #e0e0e0;                    // Perform send reminder action
+
+        border-radius: 9px;                    $.ajax({
+
+        overflow: hidden;                        url: '@Url.Action("SendReminder", "Orders")',
+
+        margin: 0;                        type: 'POST',
+
+    }                        data: {
+
+                            installmentId: recordId
+
+    .progress-bar {                        },
+
+        height: 100%;                        success: function(response) {
+
+        border-radius: 9px;                            if (response.success) {
+
+        transition: width 0.3s ease;                                alert('Đã gửi nhắc nhở thành công!');
+
+    }                            } else {
+
+                                alert('Có lỗi xảy ra: ' + response.message);
+
+    .progress-bar.bg-gray {                            }
+
+        background: #e0e0e0;                        },
+
+    }                        error: function() {
+
+                            alert('Có lỗi xảy ra khi gửi nhắc nhở.');
+
+    .progress-bar.bg-red {                        }
+
+        background: #f44336;                    });
+
+    }                });
+
+                break;
+
+    .progress-bar.bg-orange {        }
+
+        background: #ff9800;
+
+    }        $(select).val('');
+
+    }
+
+    .progress-bar.bg-blue {</script>
+
+        background: #2196f3;
+    }
+
+    /* Action Dropdown */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .btn-action {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #333;
+        white-space: nowrap;
+    }
+
+    .btn-action:hover {
+        background: #f5f5f5;
+        border-color: #999;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        min-width: 160px;
+        z-index: 1000;
+        display: none;
+        list-style: none;
+        padding: 4px 0;
+        margin: 4px 0 0 0;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu li {
+        padding: 0;
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        color: #333;
+        text-decoration: none;
+        font-size: 13px;
+        transition: background 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+        background: #f5f5f5;
+    }
+
+    .dropdown-item i {
+        width: 14px;
+        color: #666;
+    }
+
+    /* Pagination */
+    .pagination-container {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .pagination {
+        display: flex;
+        gap: 5px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .page-item {
+        display: inline-block;
+    }
+
+    .page-link {
+        display: block;
+        padding: 6px 12px;
+        border: 1px solid #ddd;
+        background: #fff;
+        color: #333;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .page-item.active .page-link {
+        background: #1976d2;
+        color: white;
+        border-color: #1976d2;
+    }
+
+    .page-item.disabled .page-link {
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .page-link:hover:not(.disabled) {
+        background: #f5f5f5;
+    }
+
+    /* Responsive */
+    @@media (max-width: 1400px) {
+        .filter-row {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .filter-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<script>
+    function toggleSelectAll() {
+        const selectAll = document.getElementById('selectAll');
+        const checkboxes = document.querySelectorAll('.record-checkbox');
+        checkboxes.forEach(cb => {
+            cb.checked = selectAll.checked;
+        });
+    }
+
+    function searchRecords() {
+        const keyword = document.getElementById('filterKeyword').value;
+        const fromDate = document.getElementById('filterFromDate').value;
+        const toDate = document.getElementById('filterToDate').value;
+        const vp = document.getElementById('filterVP').value;
+        const status = document.getElementById('filterStatus').value;
+        const payment = document.getElementById('filterPayment').value;
+
+        console.log('Searching with filters:', {
+            keyword, fromDate, toDate, vp, status, payment
+        });
+        
+        // TODO: Implement AJAX search
+    }
+
+    function clearFilters() {
+        document.getElementById('filterKeyword').value = '';
+        document.getElementById('filterFromDate').value = '2020-01-01';
+        document.getElementById('filterToDate').value = '2025-12-31';
+        document.getElementById('filterVP').value = '';
+        document.getElementById('filterStatus').value = '';
+        document.getElementById('filterPayment').value = '';
+        searchRecords();
+    }
+
+    function approveSelected() {
+        const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+        if (checkboxes.length === 0) {
+            alert('Vui lòng chọn ít nhất một hồ sơ');
+            return;
+        }
+        
+        if (confirm('Bạn có chắc chắn muốn duyệt ' + checkboxes.length + ' hồ sơ đã chọn?')) {
+            // TODO: Implement approve logic
+            alert('Đã duyệt hồ sơ thành công');
+        }
+    }
+
+    function sendReminder() {
+        const checkboxes = document.querySelectorAll('.record-checkbox:checked');
+        if (checkboxes.length === 0) {
+            alert('Vui lòng chọn ít nhất một hồ sơ');
+            return;
+        }
+        
+        if (confirm('Bạn có chắc chắn muốn gửi nhắc nhở cho ' + checkboxes.length + ' khách hàng?')) {
+            // TODO: Implement send reminder logic
+            alert('Đã gửi nhắc nhở thành công');
+        }
+    }
+
+    function printCurrent() {
+        window.print();
+    }
+
+    function viewDetails(id) {
+        window.location.href = '@Url.Action("InstallmentDetail", "Orders")?id=' + id;
+    }
+</script>

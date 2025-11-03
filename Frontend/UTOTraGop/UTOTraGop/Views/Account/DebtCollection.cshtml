@@ -1,0 +1,242 @@
+@{
+    ViewBag.Title = "Quản lý thu hồi nợ";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="container pb-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-custom mb-2 mb-0-m" style="padding: 10px 12px;">
+                    <div class="primary-block">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item active" aria-current="page">Quản lý thu hồi nợ</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="primary-block p-3">
+                    <!-- Filter Section -->
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <input type="text" class="form-control" placeholder="Tìm kiếm..." id="searchInput">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-control" id="filterStatus">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="chua-dong">Chưa đóng</option>
+                                <option value="da-dong">Đã đóng</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-control" id="filterPeriod">
+                                <option value="">Tất cả nợ cũ</option>
+                                <option value="no-1-ky">Nợ 1 kỳ</option>
+                                <option value="no-2-ky">Nợ 2 kỳ</option>
+                                <option value="no-3-ky">Nợ 3 kỳ trở lên</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-primary" id="btnSearch">
+                                <i class="fa fa-search"></i> Tìm kiếm
+                            </button>
+                            <button class="btn btn-secondary" id="btnClear">
+                                <i class="fa fa-times"></i> Xóa lọc
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Table Section -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Khách hàng</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Nợ cũ</th>
+                                    <th>Kỳ hiện tại</th>
+                                    <th>Ngày đến hạn</th>
+                                    <th>Trạng thái thanh toán</th>
+                                    <th>Nhắc nhở</th>
+                                    <th>Ghi chú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample Data Row 1 -->
+                                <tr>
+                                    <td>Nguyễn Văn A</td>
+                                    <td>0123456789</td>
+                                    <td><span class="badge bg-danger">Nợ 1 kỳ</span></td>
+                                    <td>09/2025</td>
+                                    <td>10/09/2025</td>
+                                    <td><span class="badge bg-danger">Chưa đóng</span></td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú..." value="Khách hẹn trả hẹ 3 ngày">
+                                        <button class="btn btn-sm btn-primary mt-1">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Data Row 2 -->
+                                <tr>
+                                    <td>Trần Văn B</td>
+                                    <td>0987456231</td>
+                                    <td><span class="badge bg-secondary">Không</span></td>
+                                    <td>09/2025</td>
+                                    <td>10/09/2025</td>
+                                    <td><span class="badge bg-danger">Chưa đóng</span></td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                        <button class="btn btn-sm btn-primary mt-1">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Data Row 3 -->
+                                <tr>
+                                    <td>Nguyễn Thị C</td>
+                                    <td>0321456987</td>
+                                    <td><span class="badge bg-danger">Nợ 2 kỳ</span></td>
+                                    <td>09/2025</td>
+                                    <td>10/09/2025</td>
+                                    <td><span class="badge bg-danger">Chưa đóng</span></td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                        <button class="btn btn-sm btn-primary mt-1">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Data Row 4 -->
+                                <tr>
+                                    <td>Trần Tấn D</td>
+                                    <td>0192543675</td>
+                                    <td><span class="badge bg-secondary">Không</span></td>
+                                    <td>09/2025</td>
+                                    <td>10/09/2025</td>
+                                    <td><span class="badge bg-success">Đã đóng</span></td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                        <button class="btn btn-sm btn-primary mt-1">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Data Row 5 -->
+                                <tr>
+                                    <td>Phạm Văn E</td>
+                                    <td>0321456987</td>
+                                    <td><span class="badge bg-secondary">Không</span></td>
+                                    <td>09/2025</td>
+                                    <td>10/09/2025</td>
+                                    <td><span class="badge bg-success">Đã đóng</span></td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Nhập ghi chú...">
+                                        <button class="btn btn-sm btn-primary mt-1">
+                                            <i class="fa fa-check"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination (Optional) -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            Hiển thị 1 đến 5 của 5 kết quả
+                        </div>
+                        <nav>
+                            <ul class="pagination mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Trước</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Sau</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Search functionality
+            $('#btnSearch').on('click', function() {
+                var searchText = $('#searchInput').val().toLowerCase();
+                var filterStatus = $('#filterStatus').val();
+                var filterPeriod = $('#filterPeriod').val();
+
+                $('tbody tr').each(function() {
+                    var row = $(this);
+                    var text = row.text().toLowerCase();
+                    var status = row.find('.badge').eq(1).text().toLowerCase();
+                    var period = row.find('.badge').eq(0).text().toLowerCase();
+
+                    var matchSearch = searchText === '' || text.indexOf(searchText) > -1;
+                    var matchStatus = filterStatus === '' || status.indexOf(filterStatus.replace('-', ' ')) > -1;
+                    var matchPeriod = filterPeriod === '' || period.indexOf(filterPeriod.replace('no-', 'nợ ').replace('-ky', ' kỳ')) > -1;
+
+                    if (matchSearch && matchStatus && matchPeriod) {
+                        row.show();
+                    } else {
+                        row.hide();
+                    }
+                });
+            });
+
+            // Clear filter
+            $('#btnClear').on('click', function() {
+                $('#searchInput').val('');
+                $('#filterStatus').val('');
+                $('#filterPeriod').val('');
+                $('tbody tr').show();
+            });
+
+            // Save note functionality
+            $('.btn-primary.btn-sm').on('click', function() {
+                var note = $(this).prev('input').val();
+                if (note) {
+                    alert('Đã lưu ghi chú: ' + note);
+                    // In real app, send AJAX request to save note
+                } else {
+                    alert('Vui lòng nhập ghi chú');
+                }
+            });
+        });
+    </script>
+}
+

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+   <!--  -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- swiper -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+   <!-- styles -->
+   <!-- <link rel="stylesheet" href="./assets/styles/tailwind-base.css"> -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+   <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css">
+   <link rel="stylesheet" href="./assets/styles/base.css">
+   <link rel="stylesheet" href="./assets/styles/main.css">
+
+   <link rel="icon" href="./assets/images/unimarkfav.png">
+   
+   <title>Uni Mark</title>
+</head>
+<body>
+   <header id="header" class="header hidden-m-t "></header>
+   <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+   
+   <div id="button-group"></div>
+
+<div id="loading"></div>
+
+   <div class="main-content hiden-scroll-bar">
+    <div class="container">
+      <div class="row pb-3">
+        <!-- Main image -->
+        <div class="col-12 mb-3 mb-0-m">
+          <div class="breadcrumb-custom primary-block">
+              <div class="container">
+                  <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                      <ol class="breadcrumb mb-0 ">
+                          <li class="breadcrumb-item"><a href="/">Trang Chủ</a></li>
+                          <li class="breadcrumb-item"><a href="./san-pham-doi-diem.html">Sản phẩm đổi điểm</a></li>
+                          <li class="breadcrumb-item"><a href="/home/luckybuy?cateId=56b518b8-5031-4337-a29c-f85de2174d53">Đồ Gia Dụng - Điện Tử</a></li>
+                          <li class="breadcrumb-item active" aria-current="page">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</li>
+                      </ol>
+                  </nav>
+              </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8 col-md-12">
+          <div class="detail-img primary-block">
+            <div class="swiper mySwiper2 detail-img-main-slider" style="--swiper-navigation-color: #fff; --swiper-pagination-color: #fff">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <img src="./assets/images/product.png" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/d7071e9ab40d943fb30f340faf2b1b1c" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/d7071e9ab40d943fb30f340faf2b1b1c" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/3cc9144dfb4812362d2b012d8cabccc9" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/c28baf318171b897e6a3da9aed8158e3" />
+                </div>
+              </div>
+              <div class="swiper-button-next"></div>
+              <div class="swiper-button-prev"></div>
+            </div>
+            <div class="swiper mySwiper detail-img-thumbs-slider" thumbsSlider="">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <img src="./assets/images/product.png" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/d7071e9ab40d943fb30f340faf2b1b1c" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/d7071e9ab40d943fb30f340faf2b1b1c" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/3cc9144dfb4812362d2b012d8cabccc9" />
+                </div>
+                <div class="swiper-slide">
+                  <img src="https://file.uto.vn/image/c28baf318171b897e6a3da9aed8158e3" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ticket infor -->
+        <div class=" col-lg-4 col-md-12 mt-3-mobile">
+          <div class="detail-ticket primary-block">
+            <div class="detail-ticket-name">
+              TÊN SẢN PHẨM
+            </div>
+
+            <div class="detail-ticket-item mt-2">
+              <div class="detail-ticket-title">
+                Giá sỉ
+              </div>
+              <div class="detail-ticket-price price">
+                25.500.000đ
+              </div>
+            </div>
+
+            <div class="detail-ticket-item mt-2">
+              <div class="detail-ticket-title">
+                Bảo hành
+              </div>
+              <div class="detail-ticket-price price" style="color: #000; font-size: 16px;">
+                12 tháng
+              </div>
+            </div>
+
+            <div class="centering mt-2">
+                <button class="detail-buy-button primary-button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                  ĐỔI NGAY
+                </button>
+            </div>
+
+          </div>
+
+          <!-- SHARING -->
+          <div class="detail-ticket primary-block text-center" style="margin-top: 20px;">
+              <h4 class="mb-2"><span>Liên kết chia sẻ</span></h4>
+              <div style="display: flex">
+                  <input value="http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" class="form-control">
+                  <button text="http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" class="btn btn-success copy" style="background: var(--primaryColor);">
+                      <i class="fa fa-clone"></i>
+                  </button>
+              </div>
+              <hr>
+              <div style="text-align:center">
+                  <div style="padding: 20px;text-align: center; margin: auto;">
+                      <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" style="text-decoration: none;">
+                          <img style="width: 30px;position: relative; top: 4px; margin: 0 5px;border-radius: 5px;" src="./assets/images/icons/ic-fb.png">
+                      </a>
+                      <a target="_blank" href="https://twitter.com/share?url=http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" style="text-decoration: none;">
+                          <img style="width: 30px; position: relative; top: 4px; margin: 0 5px; border-radius: 5px;" src="./assets/images/icons/ic-x.png">
+                      </a>
+                      <a class="zalo-share-button" data-href="http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" data-oaid="3390877102212137867" data-customize="true" data-layout="2" data-color="blue">
+                          <img style="width: 30px; position: relative; top: 4px; margin: 0 5px; border-radius: 5px;" src="./assets/images/icons/ic-zl.png">
+                      </a>
+                      <a target="_blank" href="https://telegram.me/share/url?url=http://unilucky.vn/product/detail/may-cong-nghe-vat-ly-tri-lieu-luong-tu-xung-dien-toan-than?r=" style="text-decoration: none;">
+                          <img style="width: 30px; position: relative; top: 4px; margin: 0 5px; border-radius: 5px;" src="./assets/images/icons/ic-tele.png">
+                      </a>
+                  </div>
+              </div>
+          </div>
+        </div>
+
+        <!-- Product desc -->
+        <div class="col-lg-8 col-md-12 mt-3">
+            <div class="detail-desc primary-block">
+                <div class="detail-desc-title">
+                    THÔNG TIN SẢN PHẨM
+                </div>
+
+                <div class="detail-desc-content">
+                    <div class="text-item-detail">
+                        <p style="padding-left: 40px;"><strong>MÁY MASSAGE CHÂN TỪ TRƯỜNG SINH HỌC PEMF và bước sóng TERAHERTZ THZ TRUYỀN NĂNG LƯỢNG DUY TRÌ SỨC SỐNG</strong></p>
+                        <p><strong>9 CÔNG DỤNG LỚN</strong></p>
+                        <p>1. Hoạt hóa tế bào Kích thích hoạt hóa tế bào Cải thiện chức năng tạng phủ Phòng ngừa u.thư</p>
+                        <p>2. Tăng cường miễn dịch Nâng cao nhiệt năng cơ thể Bài hàn trừ thấp Tăng cường miễn dịch</p>
+                        <p>3. Khơi thông kinh lạc Khơi thông kinh lạc Ôn ấm khí huyết Tăng cường vi tuần hoàn</p>
+                        <p>4. Tiêu viêm giảm đau Khơi thông tắc nghẽn Đẩy nhanh quá trình sửa chữa tế bào, dây thần kinh, xương, cơ, dây chằng, v.v.</p>
+                        <p>5.Tuần hoàn máu Khơi thông mạch máu Thanh lọc máu Đào thải độc tố</p>
+                        <p>6. Cải thiện mất ngủ Cải thiện mất ngủ Tăng cường thải độc bạch huyết Điều hòa nội tiết tố</p>
+                        <p>7. Cường thận bài toan Điều hòa chức năng thận Cải thiện tần số tiểu tiện Cải thiện tuyến tiền liệt</p>
+                        <p>8. Điều hòa tử cung Cải thiện khí huyết Tiêu u cục Điều chỉnh tăng sản vú</p>
+                        <p>9. Thon gọn giảm cân Thon gọn giảm béo Tiêu mỡ thải độc Ngừa lão hóa THỜI GIAN SỬ DỤNG 30P TƯƠNG ĐƯƠNG VỚI - 20 lần giác hơi - 10 lần châm ngải - 1 lần chăm sóc toàn thân - 2.000m chạy bộ chậm - 30 buổi massage</p>
+                        <p><strong>HƯỚNG DẪN SỬ DỤNG :</strong><br>BƯỚC 1 CẮM NGUỒN ĐIỆN ÁP PHÙ HỢP 220 -240V KẾT NỐI CÁC CỔNG THIẾT BỊ RỒI BẬT NÚT KHỞI ĐỘNG THIẾT BỊ<br><br>BƯỚC 2 ĐẶT 2 BÀN CHÂN LÊN ĐẾ SƯỞI ẤM TỪ TÍNH,LUÔN ĐỂ LÒNG BÀN CHÂN TRÊN MẶT THIẾT BỊ ĐỂ CHÂN. HAI ĐẦU GỐI KHÔNG CHẠM NHAU (KHÔNG ĐƯỢC ĐỨNG LÊN THIẾT BỊ)<br><br>BƯỚC 3 CÀI ĐẶT CÁC CHẾ ĐỘ THÔNG QUA NÚT BẤM TRÊN THIẾT BỊ HOẶC ĐIỀU KHIỂN TỪ XA KHOẢNG THỜI GIAN: MẶC ĐỊNH 30 PHÚT CHỌN MỨC NĂNG LƯỢNG TỪ 1 ĐẾN 10 TÙY THEO MỨC ĐỘ MÀ CƠ THỂ CẢM THẤY PHÙ HỢP, NHIỆT ĐỘ VÀ CƯỜNG ĐỘ RUNG TÙY THUỘC VÀO SỰ THOẢI MÁI CỦA CƠ THỂ KẾT NỐI ĐIỆN THOẠI VỚI THIẾT BỊ ĐỂ NGHE NHẠC THƯ GIÃN TRONG QUÁ TRÌNH SỬ DỤNG<br><br>BƯỚC 4 SAU KHI CHĂM SÓC BẰNG THIẾT BỊ , NGHỈ NGƠI TỪ 1 TIẾNG - 2 TIẾNG LƯU Ý 1 NGÀY TỐI ĐA 2 LẦN MỖI LẦN CÁCH NHAU 8 TIẾNG UỐNG 1 CỐC NƯỚC ẤM TRƯỚC KHI NGỒI THIẾT BỊ KHÔNG SỬ DỤNG QUẠT TRỰC TIẾP TRÁNH ĐỂ ĐIỀU HOÀ QUÁ LẠNH KHI SỬ DỤNG PHẢI<br><br>ĐỌC RÕ NHỮNG LƯU Ý VÀ NHỮNG TRƯỜNG HỢP CẤM SỬ DỤNG ĐƯỢC GHI TRÊN THIẾT BỊ.</p>
+                        <p><img src="https://file.uto.vn/image/a794595ced0b40e637eab75f406833d9" width="1012" height="1349"></p>
+                        <p>&nbsp;</p>
+                    </div>
+                </div>
+                <div class="centering">
+                    <div id="detailDescViewMore" class="detail-buy-button second-button">Xem Thêm</div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+   </div>
+   
+   <nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc"></nav>
+   <footer id="footer" class="footer hidden-m-t"></footer>
+
+  <!-- Modal -->
+  <div class="modal fade payment-modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="width: 600px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Thông báo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center justify-content-center">
+            <div class="success-icon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+          <p class="text-center font-bold py-3">Thêm vào giỏ hàng thành công</p>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a href="./gio-hang.html" type="button" class="btn btn-warning">Đi đến giỏ hàng</a>
+          <button type="button" class="btn btn-danger primary-bg" data-bs-dismiss="modal">Tiếp tục mua sắm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+<script src="./assets/scripts/utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    loop: true,
+    spaceBetween: 10,
+    slidesPerView: 4,
+    freeMode: true,
+    watchSlidesProgress: true,
+  });
+  const swiper2 = new Swiper(".mySwiper2", {
+    loop: true,
+    spaceBetween: 10,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    thumbs: {
+      swiper: swiper,
+    },
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = (selector) => document.querySelector(selector);
+
+    $('#detailDescViewMore')?.addEventListener('click', (e) => {
+      const detailDescViewMore = $('#detailDescViewMore');
+      const detailDescContent = $('.detail-desc-content');
+
+      if (detailDescViewMore.textContent === "Xem Thêm") {
+        detailDescContent.style.maxHeight = "unset";
+        detailDescViewMore.textContent = "Thu Gọn";
+      } else {
+        detailDescContent.style.maxHeight = "623px";
+        detailDescViewMore.textContent = "Xem Thêm";
+      }
+    });
+  });
+</script>

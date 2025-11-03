@@ -1,0 +1,4 @@
+{
+    "dotnet.preferCSharpExtension": true,
+    "dotnet.defaultSolution": "Frontend/Web/UTOTraGop/Admin/Admin.sln"
+}

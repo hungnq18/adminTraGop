@@ -1,0 +1,167 @@
+@{
+    ViewBag.Title = "Danh sách rút tiền";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="withdrawals-container">
+    <!-- Filter Section -->
+    <div class="withdrawals-filter">
+        <div class="filter-grid">
+            <div class="filter-col">
+                <div class="filter-item">
+                    <label>Từ khóa</label>
+                    <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+                </div>
+            </div>
+            <div class="filter-col">
+                <div class="filter-item">
+                    <label>Từ ngày</label>
+                    <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+                </div>
+            </div>
+            <div class="filter-col">
+                <div class="filter-item">
+                    <label>Đến ngày</label>
+                    <input type="date" class="form-control" id="filterToDate" value="2025-09-09" />
+                </div>
+            </div>
+            <div class="filter-col">
+                <div class="filter-item">
+                    <label>Trạng thái</label>
+                    <select class="form-control" id="filterStatus">
+                        <option value="">Tất cả</option>
+                        <option value="pending">Đang chờ</option>
+                        <option value="success">Thành công</option>
+                        <option value="cancelled">Đã hủy</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button type="button" class="btn btn-primary btn-filter" onclick="searchWithdrawals()">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+                <button type="button" class="btn btn-warning btn-filter" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Xóa lọc
+                </button>
+                <button type="button" class="btn btn-info btn-filter" onclick="exportWithdrawals()">
+                    <i class="fas fa-file-download"></i> Xuất Excel
+                </button>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Bulk Actions Bar -->
+    <div class="bulk-actions-bar" id="bulkActionsBar" style="display: none; background: #f0f8ff; border: 1px solid #4a90e2; border-radius: 4px; padding: 12px 20px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-weight: 500; color: #2c5aa0;">
+                <i class="fas fa-check-square"></i> Đã chọn: <strong id="selectedCount">0</strong> yêu cầu
+            </span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-success" onclick="bulkApproveWithdrawals()">
+                <i class="fas fa-check"></i> Duyệt hàng loạt
+            </button>
+            <button class="btn btn-danger" onclick="bulkCancelWithdrawals()">
+                <i class="fas fa-times"></i> Hủy hàng loạt
+            </button>
+        </div>
+    </div>
+
+    <!-- Withdrawals Table -->
+    <div class="withdrawals-table-container">
+        <table class="table table-bordered" id="withdrawalsTable">
+            <thead>
+                <tr>
+                    <th width="50"><input type="checkbox" id="selectAllCheckbox" /></th>
+                    <th>Túy chọn</th>
+                    <th>Thời gian</th>
+                    <th>Thanh viên rút</th>
+                    <th>Mã giao dịch</th>
+                    <th>Số tiền</th>
+                    <th>Ví</th>
+                    <th>Trạng thái</th>
+                    <th>Duyệt</th>
+                </tr>
+            </thead>
+            <tbody id="withdrawalsTableBody">
+                <tr>
+                    <td>
+                        <button class="btn btn-sm btn-detail" onclick="viewDetails(1)">Chi tiết</button>
+                    </td>
+                    <td>09-09-2025 14:14</td>
+                    <td class="text-primary">NGUYENHOAT80</td>
+                    <td>W89523557</td>
+                    <td class="text-right">2,645,000</td>
+                    <td>Ví thưởng</td>
+                    <td><span class="badge badge-warning">Đang chờ</span></td>
+                    <td>
+                        <button class="btn-action btn-approve" onclick="approveWithdrawal(1)">Duyệt</button>
+                        <button class="btn-action btn-cancel" onclick="cancelWithdrawal(1)">Hủy</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn btn-sm btn-detail" onclick="viewDetails(2)">Chi tiết</button>
+                    </td>
+                    <td>30-08-2025 06:24</td>
+                    <td class="text-primary">NGUYENHOAT80</td>
+                    <td>W73510480</td>
+                    <td class="text-right">2,664,000</td>
+                    <td>Ví thưởng</td>
+                    <td><span class="badge badge-warning">Đang chờ</span></td>
+                    <td>
+                        <button class="btn-action btn-approve" onclick="approveWithdrawal(2)">Duyệt</button>
+                        <button class="btn-action btn-cancel" onclick="cancelWithdrawal(2)">Hủy</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn btn-sm btn-detail" onclick="viewDetails(3)">Chi tiết</button>
+                    </td>
+                    <td>31-07-2025 13:51</td>
+                    <td class="text-primary">LUONGCAN</td>
+                    <td>W04963967</td>
+                    <td class="text-right">600,000</td>
+                    <td>Ví thưởng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                    <td>
+                        <span class="text-muted">-</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Pagination Controls -->
+        <div class="pagination-wrapper" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 15px 20px; background: #f8f9fa; border-radius: 4px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <label style="font-weight: 500;">Hiển thị:</label>
+                <select id="pageSize" onchange="changePageSize()" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; background: white;">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                <span style="color: #666;">yêu cầu/trang</span>
+            </div>
+            
+            <div id="paginationInfo" style="font-weight: 500; color: #333;">
+                Hiển thị 0 - 0 của 0 yêu cầu
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <button id="prevPage" onclick="goToPrevPage()" class="btn btn-sm" style="padding: 6px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">
+                    <i class="fas fa-chevron-left"></i> Trước
+                </button>
+                <div id="pageNumbers" style="display: flex; gap: 5px;">
+                    <!-- Page numbers will be inserted here -->
+                </div>
+                <button id="nextPage" onclick="goToNextPage()" class="btn btn-sm" style="padding: 6px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">
+                    Sau <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/withdrawals.js"></script>

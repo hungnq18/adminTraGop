@@ -1,0 +1,638 @@
+@{
+    ViewBag.Title = "Chi tiết hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="installment-detail-container">
+    
+    <!-- Page Title -->
+    <div class="page-title">
+        <h3>[Chi tiết hồ sơ đã duyệt]</h3>
+    </div>
+
+    <!-- Header with Tabs and Actions -->
+    <div class="detail-header">
+        <div class="header-tabs">
+            <button class="tab-btn" onclick="location.href='@Url.Action("TraGop", "Orders")'">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+            <button class="tab-btn active">
+                Chi tiết hồ sơ số HD001
+            </button>
+            <button class="tab-btn btn-approve-header">
+                <i class="fas fa-check"></i> Đã duyệt
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="detail-content">
+        
+        <!-- Action Status Tabs -->
+        <div class="status-tabs">
+            <button class="status-tab active">Đang chờ</button>
+            <button class="status-tab">Từ chối</button>
+        </div>
+
+        <!-- General Information Section -->
+        <div class="info-section">
+            <h3 class="section-title">Thông tin chung</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Mã hồ sơ</label>
+                    <span>HD001</span>
+                </div>
+                <div class="info-item">
+                    <label>Mã đơn hàng</label>
+                    <span>DH001</span>
+                </div>
+                <div class="info-item">
+                    <label>Khách hàng</label>
+                    <span>Nguyễn Văn A</span>
+                </div>
+                <div class="info-item">
+                    <label>Hạn đơn hàng</label>
+                    <span>Ngày duyệt</span>
+                </div>
+                <div class="info-item">
+                    <label>Trạng thái</label>
+                    <span>VP A</span>
+                </div>
+                <div class="info-item">
+                    <label>Ngày tạo</label>
+                    <span>12/06/2025 14:55</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Information Section -->
+        <div class="info-section">
+            <h3 class="section-title">Thông tin khách hàng</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>CCCD</label>
+                    <span>0123456789</span>
+                </div>
+                <div class="info-item">
+                    <label>Số điện thoại</label>
+                    <span>0909123987</span>
+                </div>
+                <div class="info-item wide">
+                    <label>Địa chỉ</label>
+                    <span>243 Nguyễn Văn Lượng, Gò Vấp, TP Hồ Chí Minh</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contract & Payment Section -->
+        <div class="info-section">
+            <h3 class="section-title">Hợp đồng & Thanh toán</h3>
+            <div class="payment-grid">
+                <div class="payment-column">
+                    <div class="info-item">
+                        <label>Tổng giá trị hợp đồng</label>
+                        <span class="amount">25.000.000đ</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Số kỳ đã trả</label>
+                        <span>0/12 kỳ</span>
+                    </div>
+                </div>
+                <div class="payment-column">
+                    <div class="info-item">
+                        <label>Trả trước</label>
+                        <span class="amount">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Số tiền đã trả</label>
+                        <span>-</span>
+                    </div>
+                </div>
+                <div class="payment-column">
+                    <div class="info-item">
+                        <label>Hợp đồng góp (tháng)</label>
+                        <span>12 kỳ</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Còn lại</label>
+                        <span>-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-note">
+                <label>Ghi chú thanh toán (trả góp): Lãi suất ưu đãi 0%</label>
+            </div>
+        </div>
+
+        <!-- Attachments Section -->
+        <div class="info-section">
+            <h3 class="section-title">Tài liệu đính kèm</h3>
+            <div class="attachment-list">
+                <div class="attachment-item">
+                    <label>Hợp đồng góp (file)</label>
+                    <button class="btn-view" onclick="viewAttachment('contract')">Xem</button>
+                </div>
+                <div class="attachment-item">
+                    <label>Ảnh CCCD</label>
+                    <button class="btn-view" onclick="viewAttachment('cccd')">Xem</button>
+                </div>
+                <div class="attachment-item">
+                    <label>Ảnh chân dung</label>
+                    <button class="btn-view" onclick="viewAttachment('portrait')">Xem</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Reject Dialog Modal -->
+<div class="confirm-dialog" id="rejectDialog" style="display: none;">
+    <div class="dialog-overlay" onclick="closeDialog('rejectDialog')"></div>
+    <div class="dialog-content">
+        <h4>TỪ CHỐI HỒSƠ sxxx</h4>
+        <p>Bạn chắc chắn muốn Từ chối đơn hàng này?</p>
+        <div class="dialog-input">
+            <label>Lý do từ chối:</label>
+            <textarea id="rejectReason" placeholder="Nhập lý do từ chối..." oninput="toggleRejectButton()"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn-dialog-ok" id="rejectOkBtn" disabled onclick="confirmReject()">OK</button>
+            <button class="btn-dialog-cancel" onclick="closeDialog('rejectDialog')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Approve Dialog Modal -->
+<div class="confirm-dialog" id="approveDialog" style="display: none;">
+    <div class="dialog-overlay" onclick="closeDialog('approveDialog')"></div>
+    <div class="dialog-content">
+        <h4>TỪ CHỐI HỒSƠ sxxx</h4>
+        <p>Bạn chắc chắn muốn Từ chối đơn hàng này?</p>
+        <div class="dialog-input">
+            <label>Lý do từ chối:</label>
+            <textarea id="approveNote" placeholder="Nhập ghi chú..." oninput="toggleApproveButton()"></textarea>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn-dialog-ok" id="approveOkBtn" disabled onclick="confirmApprove()">OK</button>
+            <button class="btn-dialog-cancel" onclick="closeDialog('approveDialog')">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Container */
+.installment-detail-container {
+    background: #fff;
+    min-height: calc(100vh - 100px);
+}
+
+/* Header */
+.detail-header {
+    background: #fff;
+    padding: 15px 20px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.tab-btn.active {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #1976d2;
+}
+
+.tab-btn:hover:not(.active) {
+    background: #f5f5f5;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-reject {
+    padding: 8px 20px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s;
+}
+
+.btn-reject:hover {
+    background: #c82333;
+}
+
+.btn-approve {
+    padding: 8px 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+/* Content */
+.detail-content {
+    padding: 20px;
+}
+
+/* Status Tabs */
+.status-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.status-tab {
+    padding: 8px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.status-tab.active {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+/* Info Sections */
+.info-section {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #28a745;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item.wide {
+    grid-column: span 3;
+}
+
+.info-item label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.info-item span {
+    font-size: 14px;
+    color: #333;
+}
+
+.info-item .amount {
+    font-weight: 600;
+    color: #28a745;
+}
+
+/* Payment Grid */
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.payment-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.payment-note {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.payment-note label {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Attachments */
+.attachment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.attachment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.attachment-item label {
+    font-size: 14px;
+    color: #333;
+}
+
+.btn-view {
+    padding: 6px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-view:hover {
+    background: #0056b3;
+}
+
+/* Confirm Dialog */
+.confirm-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+}
+
+.dialog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    min-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dialog-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.dialog-content p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.dialog-input {
+    margin-bottom: 20px;
+}
+
+.dialog-input label {
+    display: block;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.dialog-input textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-dialog-ok {
+    padding: 8px 24px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-dialog-ok:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-dialog-ok:not(:disabled):hover {
+    background: #0056b3;
+}
+
+.btn-dialog-cancel {
+    padding: 8px 24px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-dialog-cancel:hover {
+    background: #5a6268;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .payment-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-item.wide {
+        grid-column: span 1;
+    }
+}
+</style>
+
+<script>
+    function showRejectDialog() {
+        $('#rejectDialog').fadeIn(300);
+        $('#rejectReason').val('');
+        $('#rejectOkBtn').prop('disabled', true);
+    }
+
+    function showApproveDialog() {
+        $('#approveDialog').fadeIn(300);
+        $('#approveNote').val('');
+        $('#approveOkBtn').prop('disabled', true);
+    }
+
+    function closeDialog(dialogId) {
+        $('#' + dialogId).fadeOut(300);
+    }
+
+    function toggleRejectButton() {
+        const reason = $('#rejectReason').val().trim();
+        $('#rejectOkBtn').prop('disabled', reason === '');
+    }
+
+    function toggleApproveButton() {
+        const note = $('#approveNote').val().trim();
+        $('#approveOkBtn').prop('disabled', note === '');
+    }
+
+    function confirmReject() {
+        const reason = $('#rejectReason').val().trim();
+        if (!reason) return;
+
+        // TODO: Implement reject API call
+        $.ajax({
+            url: '@Url.Action("RejectInstallment", "Orders")',
+            type: 'POST',
+            data: {
+                installmentId: 'HD001',
+                reason: reason
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Đã từ chối hồ sơ thành công');
+                    closeDialog('rejectDialog');
+                    // Reload or redirect
+                    window.location.reload();
+                } else {
+                    alert('Có lỗi xảy ra: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi từ chối hồ sơ');
+            }
+        });
+    }
+
+    function confirmApprove() {
+        const note = $('#approveNote').val().trim();
+        if (!note) return;
+
+        // TODO: Implement approve API call
+        $.ajax({
+            url: '@Url.Action("ApproveInstallment", "Orders")',
+            type: 'POST',
+            data: {
+                installmentId: 'HD001',
+                note: note
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Đã duyệt hồ sơ thành công');
+                    closeDialog('approveDialog');
+                    // Reload or redirect
+                    window.location.reload();
+                } else {
+                    alert('Có lỗi xảy ra: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi duyệt hồ sơ');
+            }
+        });
+    }
+
+    function viewAttachment(type) {
+        // TODO: Implement view attachment
+        alert('Xem tài liệu: ' + type);
+    }
+
+    $(document).ready(function() {
+        // Close dialog when pressing ESC
+        $(document).keyup(function(e) {
+            if (e.key === "Escape") {
+                $('.confirm-dialog').fadeOut(300);
+            }
+        });
+    });
+</script>

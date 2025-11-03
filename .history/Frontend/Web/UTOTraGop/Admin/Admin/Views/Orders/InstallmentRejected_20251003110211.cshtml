@@ -1,0 +1,738 @@
+@{
+    ViewBag.Title = "Chi tiết hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="installment-detail-page">
+    
+    <!-- Page Header -->
+    <div class="page-header-rejected">
+        <button class="btn-back" onclick="location.href='@Url.Action("TraGop", "Orders")'">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </button>
+        <h2>Chi tiết hồ sơ HD001</h2>
+        <span class="status-rejected-badge">
+            <i class="fas fa-times-circle"></i> Từ chối
+        </span>
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="detail-layout-rejected">
+        
+        <!-- Left Column (60%) -->
+        <div class="detail-left-col">
+            
+            <!-- General Info -->
+            <div class="card-section-white">
+                <h3 class="section-title">Thông tin chung</h3>
+                <div class="info-grid-2col">
+                    <div class="info-item">
+                        <span class="info-label-text">Mã hồ sơ</span>
+                        <span class="info-value-text">HD001</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Mã đơn hàng</span>
+                        <span class="info-value-text">DH001</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Khách hàng</span>
+                        <span class="info-value-text">Nguyễn Văn A</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Ngày từ chối</span>
+                        <span class="info-value-text">12/09/2025 14:55</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Văn phòng phụ trách</span>
+                        <span class="info-value-text">VP A</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Ngày lập</span>
+                        <span class="info-value-text">12/09/2025 14:55</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Lý do từ chối</span>
+                        <span class="info-value-text">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Info -->
+            <div class="card-section-white">
+                <h3 class="section-title">Thông tin khách hàng</h3>
+                <div class="info-grid-2col">
+                    <div class="info-item">
+                        <span class="info-label-text">CCCD</span>
+                        <span class="info-value-text">0123456789</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label-text">Số điện thoại</span>
+                        <span class="info-value-text">0909123987</span>
+                    </div>
+                    <div class="info-item full-width-item">
+                        <span class="info-label-text">Địa chỉ</span>
+                        <span class="info-value-text">247 Nguyễn Văn Lương, Gò Vấp, TP Hồ Chí Minh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contract & Payment -->
+            <div class="card-section-white">
+                <h3 class="section-title">Hợp đồng & Thanh toán</h3>
+                <div class="payment-info-section">
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Tổng giá trị hợp đồng</span>
+                        <span class="payment-value-text">25.000.000đ</span>
+                    </div>
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Trả trước</span>
+                        <span class="payment-value-text">12 kỳ</span>
+                    </div>
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Số kỳ thanh toán</span>
+                        <span class="payment-value-text">-</span>
+                    </div>
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Số kỳ đã trả</span>
+                        <span class="payment-value-text">-</span>
+                    </div>
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Số tiền đã trả</span>
+                        <span class="payment-value-text">0/12 kỳ</span>
+                    </div>
+                    <div class="payment-row-item">
+                        <span class="payment-label-text">Còn lại</span>
+                        <span class="payment-value-text">-</span>
+                    </div>
+                </div>
+                <div class="payment-note-box">
+                    Ghi chú thanh toán / lãi suất: Lần thanh toán gần nhất: gần nhất
+                </div>
+            </div>
+
+            <!-- Attachments -->
+            <div class="card-section-white">
+                <h3 class="section-title">Tài liệu đính kèm</h3>
+                <div class="attachment-list-section">
+                    <div class="attachment-item-row">
+                        <span class="attachment-name">Hợp đồng góp (PDF)</span>
+                        <button class="btn-view-attachment" onclick="viewDocument('contract')">Xem</button>
+                    </div>
+                    <div class="attachment-item-row">
+                        <span class="attachment-name">Ảnh CCCD</span>
+                        <button class="btn-view-attachment" onclick="viewDocument('id')">Xem</button>
+                    </div>
+                    <div class="attachment-item-row">
+                        <span class="attachment-name">Ảnh chân dung</span>
+                        <button class="btn-view-attachment" onclick="viewDocument('portrait')">Xem</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column (40%) -->
+        <div class="detail-right-col">
+            
+            <!-- Actions -->
+            <div class="card-section-white">
+                <h3 class="section-title">Hành động</h3>
+                <div class="action-button-group">
+                    <button class="btn-action-primary" onclick="approveInstallment()">
+                        <i class="fas fa-check"></i> Phê duyệt
+                    </button>
+                    <button class="btn-action-danger" onclick="showRejectDialog()">
+                        <i class="fas fa-ban"></i> Từ chối
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="card-section-white">
+                <h3 class="section-title">Lịch sử thanh toán</h3>
+                <div class="payment-table-wrapper">
+                    <table class="payment-history-tbl">
+                        <thead>
+                            <tr>
+                                <th>Kỳ</th>
+                                <th>Ngày đến hạn</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày thanh toán</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="no-data-row">Chưa có dữ liệu thanh toán</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Approve Confirmation Modal -->
+<div id="approveModal" class="custom-modal">
+    <div class="modal-content-box">
+        <div class="modal-header-section">
+            <h3>Xác nhận phê duyệt</h3>
+            <button class="modal-close-btn" onclick="closeApproveModal()">&times;</button>
+        </div>
+        <div class="modal-body-section">
+            <p>Bạn có chắc chắn muốn phê duyệt hồ sơ trả góp <strong>HD001</strong>?</p>
+            <div class="form-group-modal">
+                <label>Ghi chú (tùy chọn)</label>
+                <textarea id="approveNote" class="form-textarea" rows="3" placeholder="Nhập ghi chú..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer-section">
+            <button class="btn-modal-cancel" onclick="closeApproveModal()">Hủy</button>
+            <button class="btn-modal-submit" onclick="submitApproval()">Xác nhận</button>
+        </div>
+    </div>
+</div>
+
+<!-- Reject Confirmation Modal -->
+<div id="rejectModal" class="custom-modal">
+    <div class="modal-content-box">
+        <div class="modal-header-section">
+            <h3>Xác nhận từ chối</h3>
+            <button class="modal-close-btn" onclick="closeRejectModal()">&times;</button>
+        </div>
+        <div class="modal-body-section">
+            <p>Bạn có chắc chắn muốn từ chối hồ sơ trả góp <strong>HD001</strong>?</p>
+            <div class="form-group-modal">
+                <label>Lý do từ chối <span class="text-danger">*</span></label>
+                <textarea id="rejectReason" class="form-textarea" rows="3" placeholder="Nhập lý do từ chối..." oninput="validateRejectForm()"></textarea>
+                <small class="text-danger" id="rejectError" style="display:none;">Vui lòng nhập lý do từ chối</small>
+            </div>
+        </div>
+        <div class="modal-footer-section">
+            <button class="btn-modal-cancel" onclick="closeRejectModal()">Hủy</button>
+            <button class="btn-modal-submit" id="btnSubmitReject" onclick="submitRejection()" disabled>Xác nhận</button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Page Layout */
+.installment-detail-page {
+    padding: 20px;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Header */
+.page-header-rejected {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.btn-back:hover {
+    background: #f8f9fa;
+    border-color: #999;
+}
+
+.page-header-rejected h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    flex: 1;
+}
+
+.status-rejected-badge {
+    padding: 8px 16px;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Layout */
+.detail-layout-rejected {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 20px;
+}
+
+/* Card Sections */
+.card-section-white {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* Info Grid */
+.info-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item.full-width-item {
+    grid-column: span 2;
+}
+
+.info-label-text {
+    font-size: 13px;
+    color: #666;
+}
+
+.info-value-text {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Payment Section */
+.payment-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.payment-row-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.payment-label-text {
+    font-size: 13px;
+    color: #666;
+}
+
+.payment-value-text {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.payment-note-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Attachments */
+.attachment-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.attachment-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.attachment-name {
+    font-size: 14px;
+    color: #333;
+}
+
+.btn-view-attachment {
+    padding: 6px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.btn-view-attachment:hover {
+    background: #0056b3;
+}
+
+/* Action Buttons */
+.action-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-action-primary {
+    padding: 10px 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-action-primary:hover {
+    background: #218838;
+}
+
+.btn-action-danger {
+    padding: 10px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-action-danger:hover {
+    background: #c82333;
+}
+
+/* Payment History Table */
+.payment-table-wrapper {
+    overflow-x: auto;
+}
+
+.payment-history-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.payment-history-tbl th {
+    padding: 10px 8px;
+    background: #f8f9fa;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 12px;
+}
+
+.payment-history-tbl td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.no-data-row {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 30px !important;
+}
+
+/* Modal Styles */
+.custom-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+.modal-content-box {
+    background: white;
+    margin: 10% auto;
+    width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.modal-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.modal-header-section h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+}
+
+.modal-close-btn:hover {
+    color: #333;
+}
+
+.modal-body-section {
+    padding: 20px;
+}
+
+.modal-body-section p {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.form-group-modal {
+    margin-top: 15px;
+}
+
+.form-group-modal label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.text-danger {
+    color: #dc3545;
+}
+
+.modal-footer-section {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-modal-cancel {
+    padding: 8px 20px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-modal-cancel:hover {
+    background: #5a6268;
+}
+
+.btn-modal-submit {
+    padding: 8px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-modal-submit:hover:not(:disabled) {
+    background: #0056b3;
+}
+
+.btn-modal-submit:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .detail-layout-rejected {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-grid-2col {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-item.full-width-item {
+        grid-column: span 1;
+    }
+}
+</style>
+
+<script>
+    // View document
+    function viewDocument(type) {
+        alert('Xem tài liệu: ' + type);
+    }
+
+    // Show approve modal
+    function approveInstallment() {
+        document.getElementById('approveModal').style.display = 'block';
+    }
+
+    // Close approve modal
+    function closeApproveModal() {
+        document.getElementById('approveModal').style.display = 'none';
+        document.getElementById('approveNote').value = '';
+    }
+
+    // Submit approval
+    function submitApproval() {
+        var note = document.getElementById('approveNote').value;
+        
+        // AJAX call to approve
+        $.ajax({
+            url: '@Url.Action("ApproveInstallment", "Orders")',
+            type: 'POST',
+            data: {
+                installmentId: 'HD001',
+                note: note
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Phê duyệt hồ sơ thành công!');
+                    closeApproveModal();
+                    window.location.href = '@Url.Action("TraGop", "Orders")';
+                } else {
+                    alert('Có lỗi xảy ra: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi phê duyệt hồ sơ.');
+            }
+        });
+    }
+
+    // Show reject modal
+    function showRejectDialog() {
+        document.getElementById('rejectModal').style.display = 'block';
+    }
+
+    // Close reject modal
+    function closeRejectModal() {
+        document.getElementById('rejectModal').style.display = 'none';
+        document.getElementById('rejectReason').value = '';
+        document.getElementById('rejectError').style.display = 'none';
+        document.getElementById('btnSubmitReject').disabled = true;
+    }
+
+    // Validate reject form
+    function validateRejectForm() {
+        var reason = document.getElementById('rejectReason').value.trim();
+        var submitBtn = document.getElementById('btnSubmitReject');
+        var errorMsg = document.getElementById('rejectError');
+        
+        if (reason.length > 0) {
+            submitBtn.disabled = false;
+            errorMsg.style.display = 'none';
+        } else {
+            submitBtn.disabled = true;
+        }
+    }
+
+    // Submit rejection
+    function submitRejection() {
+        var reason = document.getElementById('rejectReason').value.trim();
+        
+        if (reason.length === 0) {
+            document.getElementById('rejectError').style.display = 'block';
+            return;
+        }
+        
+        // AJAX call to reject
+        $.ajax({
+            url: '@Url.Action("RejectInstallment", "Orders")',
+            type: 'POST',
+            data: {
+                installmentId: 'HD001',
+                reason: reason
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert('Từ chối hồ sơ thành công!');
+                    closeRejectModal();
+                    window.location.href = '@Url.Action("TraGop", "Orders")';
+                } else {
+                    alert('Có lỗi xảy ra: ' + response.message);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi từ chối hồ sơ.');
+            }
+        });
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+        var approveModal = document.getElementById('approveModal');
+        var rejectModal = document.getElementById('rejectModal');
+        
+        if (event.target == approveModal) {
+            closeApproveModal();
+        }
+        if (event.target == rejectModal) {
+            closeRejectModal();
+        }
+    }
+</script>

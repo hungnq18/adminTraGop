@@ -1,0 +1,221 @@
+﻿@{
+    ViewBag.Title = "Uni Mark";
+}
+
+<!-- FIRST BANNER -->
+<div class="wow animate__animated animate__fadeInDown" data-wow-duration=".5s" data-wow-delay="1s" style="padding-top: 40px;">
+    <div class="swiper-first-banner slide-full">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="~/Content/images/landing-slide-header-01.png" alt="">
+            </div>
+            <div class="swiper-slide">
+                <img src="~/Content/images/landing-slide-header-01.png" alt="">
+            </div>
+            <div class="swiper-slide">
+                <img src="~/Content/images/landing-slide-header-01.png" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STRONGS -->
+<div class="landing-strongs">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="landing-strongs-item d-flex gap-3 align-content-center wow animate__animated animate__fadeInRight" data-wow-duration=".4s" data-wow-delay="1s">
+                    <div class="landing-strongs-img">
+                        <img src="~/Content/images/landing-icon-01.png" alt="">
+                    </div>
+                    <div class="landing-strongs-item-wrapper d-flex flex-column">
+                        <div class="landing-strongs-item-name">
+                            Đăng ký dễ dàng, hoàn tiền lên đến 2 triệu mỗi tháng
+                        </div>
+                        <div class="landing-strongs-item-content">
+                            Không cần chứng minh thu nhập, chỉ cần 5 phút đăng ký hoàn tiền 2 triệu mỗi tháng sau khi mua 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="landing-strongs-item d-flex gap-3 align-content-center wow animate__animated animate__fadeInRight" data-wow-duration=".4s" data-wow-delay="1.25s">
+                    <div class="landing-strongs-img">
+                        <img src="~/Content/images/landing-icon-02.png" alt="">
+                    </div>
+                    <div class="landing-strongs-item-wrapper d-flex flex-column">
+                        <div class="landing-strongs-item-name">
+                            Không lãi xuất, xét duyệt nhanh trong 24h
+                        </div>
+                        <div class="landing-strongs-item-content">
+                            Mua sắm thoải mái với chương trình trả góp 0%, không lo về lãi suất. Thủ tục đơn giản, xét duyệt nhanh chóng trong vòng 24 giờ. 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="landing-strongs-item d-flex gap-3 align-content-center wow animate__animated animate__fadeInRight" data-wow-duration=".4s" data-wow-delay="1.5s">
+                    <div class="landing-strongs-img">
+                        <img src="~/Content/images/landing-icon-03.png" alt="">
+                    </div>
+                    <div class="landing-strongs-item-wrapper d-flex flex-column">
+                        <div class="landing-strongs-item-name">
+                            Đảm bảo chính hảng & bảo hành đầy đủ
+                        </div>
+                        <div class="landing-strongs-item-content">
+                            Cung cấp sản phẩm chính hãng với chất lượng đáng tin cậy được bảo trợ bởi VIỆN PHÁT TRIỂN THƯƠNG HIỆU & CHỐNG HÀNG GIẢ. Mọi sản phẩm đều đi kèm chế độ bảo hành toàn diện.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="landing-strongs-item d-flex gap-3 align-content-center wow animate__animated animate__fadeInRight" data-wow-duration=".4s" data-wow-delay="1.75s">
+                    <div class="landing-strongs-img">
+                        <img src="~/Content/images/landing-icon-04.png" alt="">
+                    </div>
+                    <div class="landing-strongs-item-wrapper d-flex flex-column">
+                        <div class="landing-strongs-item-name">
+                            An toàn bảo mật
+                        </div>
+                        <div class="landing-strongs-item-content">
+                            Mọi thông tin khách hàng đều được bảo mật chặt chẽ.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT BANNER / STEPS -->
+<div class="steps wow animate__animated animate__fadeInUp" data-wow-duration=".4s" data-wow-delay="1.5s">
+    <img src="~/Content/images/landing-slide-content-01.png" alt="">
+</div>
+
+<!-- PRODUCTS -->
+<div class="landing-products wow animate__animated animate__fadeInUp" data-wow-duration=".5s" data-wow-delay=".25s" style="padding: 15px 0;">
+    <div class="container">
+        <div class="d-flex justify-content-center">
+            <div class="primary-title">
+                Khám phá<br class="d-md-none">các sản phẩm trả góp
+            </div>
+        </div>
+        <div class="d-flex justify-content-center mt-1" style="margin-top: 8px !important;">
+            <a href="@Url.Action("Index", "Product", new { type = "tragop" })" class="primary-button-flat animate__animated animate__pulse animate__infinite">
+                KHÁM PHÁ NGAY
+            </a>
+        </div>
+        
+        <div class="row mt-3 justify-content-center">
+            @{
+                var featuredProducts = ViewBag.FeaturedProducts as IEnumerable<dynamic> ?? new List<dynamic>();
+                var limitedProducts = featuredProducts.Take(6).ToList();
+                
+                if (limitedProducts.Any())
+                {
+                    foreach (var product in limitedProducts)
+                    {
+                        decimal monthlyPayment = 0;
+                        try
+                        {
+                            // ✅ SỬ DỤNG monthlyPayment ĐÃ ĐƯỢC TÍNH SẴN TỪ BACKEND
+                            if (product.monthlyPayment != null && product.monthlyPayment > 0)
+                            {
+                                monthlyPayment = Convert.ToDecimal(product.monthlyPayment);
+                            }
+                            else
+                            {
+                                // ❌ Fallback: Tính toán tự động (nếu backend chưa tính)
+                                bool isInstallment = product.isInstallment == true;
+                                int? installmentMonths = product.installmentMonths;
+                                decimal? salePrice = product.salePrice;
+                                decimal prodPrice = product.price ?? 0;
+                                
+                                if (isInstallment && installmentMonths.HasValue && installmentMonths.Value > 0)
+                                {
+                                    int minPercent = product.minDownPaymentPercent ?? 40;
+                                    decimal productPrice = salePrice ?? prodPrice;
+                                    decimal downPayment = productPrice * minPercent / 100;
+                                    decimal remainingAmount = productPrice - downPayment;
+                                    monthlyPayment = remainingAmount / installmentMonths.Value;
+                                }
+                            }
+                        }
+                        catch { monthlyPayment = 0; }
+                        
+                        <div class="col-lg-4 col-md-4 col-6 mb-4">
+                            <a href="@Url.Action("Details", "Product", new { id = product.productId, type = "tragop" })" style="text-decoration: none;">
+                                <div class="landing-products-item">
+                                    <div class="landing-products-item-img" style="height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                                        <img src="@(product.mainImage ?? "/Content/images/no-image.png")" 
+                                             alt="@product.productName"
+                                             style="width: 100%; height: 100%; object-fit: contain;">
+                                    </div>
+                                    <div class="landing-products-item-name">
+                                        @product.productName
+                                    </div>
+                                    @{
+                                        string shortDesc = product.shortDescription ?? "";
+                                    }
+                                    @if (!string.IsNullOrEmpty(shortDesc))
+                                    {
+                                        <div class="landing-products-item-decs d-md-none">
+                                            @shortDesc
+                                        </div>
+                                    }
+                                        @if (monthlyPayment > 0)
+                                        {
+                                        <div class="landing-products-item-price">
+                                                Trả góp chỉ từ @monthlyPayment.ToString("N0")đ/tháng
+                                            </div>
+                                        }
+                                    @if (product.isInstallment == true)
+                                    {
+                                        <div class="landing-products-item-cashback">
+                                            Hoàn tiền lên đến 60%
+                                        </div>
+                                    }
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <p class="text-center text-muted py-5">Chưa có sản phẩm nổi bật</p>
+                        </div>
+                }
+            }
+        </div>
+
+        <div class="d-flex justify-content-center mt-8 mb-3">
+            <a href="@Url.Action("Index", "Product", new { type = "tragop" })" class="primary-button-flat">
+                XEM THÊM
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- STEPS -->
+<div class="steps wow animate__animated animate__fadeInUp" data-wow-duration=".5s" data-wow-delay=".25s">
+    <img class="hidden-m-t" src="~/Content/images/landing-steps.png" alt="">
+    <img class="hide-on-pc hidden-low-pc" src="~/Content/images/landing-steps-mobile.png" alt="">
+</div>
+
+@section scripts {
+    <script src="~/Content/js/api-client.js"></script>
+    <script src="~/Content/js/product.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Swiper for first banner
+            const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+                loop: true,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false
+                },
+            });
+        });
+    </script>
+}

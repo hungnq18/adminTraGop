@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <!--  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/scripts/jquery-3.1.1.min.js"></script>
+    <script src="./assets/scripts/quanlydonhang.js"></script>
+
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- styles -->
+    <!-- <link rel="stylesheet" href="./assets/styles/tailwind-base.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/styles/base.css" />
+    <link rel="stylesheet" href="./assets/styles/main.css" />
+
+    <link rel="icon" href="./assets/images/unimarkfav.png" />
+
+    <title>Uni Mark</title>
+  </head>
+  <body>
+    <header id="header" class="header hidden-m-t"></header>
+    <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+
+    <div id="button-group"></div>
+
+<div id="loading"></div>
+
+    <div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);">
+      <div class="table-content container quan-ly-don-hang">
+        <nav
+          class="container breadcrumb-custom primary-block"
+          style="--bs-breadcrumb-divider: '>'"
+          aria-label="breadcrumb"
+        >
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Trang Chủ</a></li>
+            <li class="breadcrumb-item"><a href="">Quản lý đơn hàng</a></li>
+          </ol>
+        </nav>
+        <ul class="mt-4 tab-wallet nav nav-tabs tab-control" style="padding: 0; list-style: none; margin: 0">
+          <li class="active">
+            <a href="#menu1" data-bs-toggle="tab" class="deposit-tab active"
+              ><i class="las la-history"></i> <span langkey="don_hang_tra_gop">Đơn hàng trả góp</span></a
+            >
+          </li>
+          <li class="">
+            <a href="#menu2" data-bs-toggle="tab" class=""
+              ><i class="las la-download"></i> <span langkey="don_hang_si">Đơn hàng sỉ</span></a
+            >
+          </li>
+          <li class="">
+            <a href="#menu3" data-bs-toggle="tab" class=""
+              ><i class="las la-upload"></i> <span langkey="don_hang_doi_diem">Đơn hàng đổi điểm</span></a
+            >
+          </li>
+          <li>
+            <a href="#menu4" data-bs-toggle="tab"
+              ><i class="la la-exchange"></i> <span langkey="don_hang_khu_vuc">Đơn hàng khu vực</span></a
+            >
+          </li>
+        </ul>
+
+        <div class="tab-content table-quan-ly-don-hang">
+          <!-- DON HANG TRA GOP -->
+          <div class="tab-pane fade active show" id="menu1" style="overflow-x: scroll">
+            <table class="table transaction-table" id="table1">
+              <thead>
+                <tr class="data-item data-head">
+                  <th class="data-col th-stt" langkey="stt">STT</th>
+                  <th class="data-col th-time" langkey="time">Thời gian</th>
+                  <th class="data-col th-code" langkey="code">Mã giao dịch</th>
+                  <th class="data-col th-san-pham-tra-gop">Sản phẩm trả góp</th>
+                  <th class="data-col th-so-tien-tra-truoc">Số tiền trả trước</th>
+                  <th class="data-col th-so-tien-tra-gop-hang-thang">Số tiền trả góp hàng tháng</th>
+                  <th class="data-col th-trang-thai-ho-so">Trạng thái hồ sơ</th>
+                  <th class="data-col th-thanh-toan-tra-truoc">Thanh toán trả trước</th>
+                  <th class="data-col th-thanh-toan-tra-gop">Thanh toán trả góp</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><i>30/05/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Super foot</span></td>
+                  <td>4,000,000đ</td>
+                  <td>270,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green">Được duyệt</option>
+                      <option class="status-red">Từ chối</option>
+                      <option class="status-yellow">Chờ duyệt</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button btn-tra-truoc active">
+                      <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                    </button>
+                  </td>
+                  <td><button class="table-button btn-tra-gop"><i class="fa-solid fa-credit-card"></i> TRẢ GÓP</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><i>30/06/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nanocurmin</span></td>
+                  <td>4,000,000đ</td>
+                  <td>270,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green">Được duyệt</option>
+                      <option class="status-red">Từ chối</option>
+                      <option class="status-yellow">Chờ duyệt</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button btn-tra-truoc">
+                      <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                    </button>
+                  </td>
+                  <td>
+                    <a href="./thongtintragop.html" 
+                      class="table-button btn-tra-gop active"
+                    >
+                      <i class="fa-solid fa-credit-card"></i> TRẢ GÓP
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><i>30/07/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Destech</span></td>
+                  <td>4,000,000đ</td>
+                  <td>270,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green">Được duyệt</option>
+                      <option class="status-red" selected>Từ chối</option>
+                      <option class="status-yellow">Chờ duyệt</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button btn-tra-truoc">
+                      <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                    </button>
+                  </td>
+                  <td><button class="table-button btn-tra-gop"><i class="fa-solid fa-credit-card"></i> TRẢ GÓP</button></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><i>30/08/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Thiên ma</span></td>
+                  <td>4,000,000đ</td>
+                  <td>270,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Được duyệt</option>
+                      <option class="status-red">Từ chối</option>
+                      <option class="status-yellow">Chờ duyệt</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button btn-tra-truoc">
+                      <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                    </button>
+                  </td>
+                  <td><button class="table-button btn-tra-gop"><i class="fa-solid fa-credit-card"></i> TRẢ GÓP</button></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><i>30/09/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Super foot</span></td>
+                  <td>4,000,000đ</td>
+                  <td>270,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green">Được duyệt</option>
+                      <option class="status-red">Từ chối</option>
+                      <option class="status-yellow" selected>Chờ duyệt</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button btn-tra-truoc">
+                      <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                    </button>
+                  </td>
+                  <td><button class="table-button btn-tra-gop done">
+                    <i class="fa-solid fa-circle-check"></i> HOÀN TẤT
+                  </button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- DON HANG SI -->
+          <div class="tab-pane fade" id="menu2" style="overflow-x: scroll">
+            <table class="table transaction-table" id="table2">
+              <thead>
+                <tr class="data-item data-head">
+                  <th id="th-stt" class="data-col">STT</th>
+                  <th id="th-time" class="data-col">Thời gian</th>
+                  <th id="th-order-code" class="data-col">Mã đơn hàng</th>
+                  <th id="th-amount" class="data-col">Số tiền</th>
+                  <th id="th-payment-status" class="data-col">Trạng thái thanh toán</th>
+                  <th id="th-delivery-status" class="data-col">Trạng thái giao hàng</th>
+                  <th id="th-details" class="data-col">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><i>30/05/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-gray" selected>Chưa thanh toán</option>
+                      <option class="status-green">Đã thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow" selected>Đang chờ xác nhận</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalSi">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><i>30/06/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-gray" selected>Chưa thanh toán</option>
+                      <option class="status-green">Đã thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow" selected>Đang chờ xác nhận</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalSi">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><i>30/07/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-blue" selected>Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalSi">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><i>30/08/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã giao hàng</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalSi">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><i>30/09/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã giao hàng</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalSi">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- DON HANG DOI DIEM -->
+          <div class="tab-pane fade" id="menu3" style="overflow-x: scroll">
+            <table class="table transaction-table" id="table3">
+              <thead>
+                <tr class="data-item data-head">
+                  <th id="th-stt" class="data-col">STT</th>
+                  <th id="th-time" class="data-col">Thời gian</th>
+                  <th id="th-order-code" class="data-col">Mã đơn hàng</th>
+                  <th id="th-amount" class="data-col">Số tiền</th>
+                  <th id="th-payment-status" class="data-col">Trạng thái thanh toán</th>
+                  <th id="th-delivery-status" class="data-col">Trạng thái giao hàng</th>
+                  <th id="th-details" class="data-col">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><i>30/05/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-gray" selected>Chưa thanh toán</option>
+                      <option class="status-green">Đã thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow" selected>Đang chờ xác nhận</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalDoiDiem">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><i>30/06/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-gray" selected>Chưa thanh toán</option>
+                      <option class="status-green">Đã thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow" selected>Đang chờ xác nhận</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalDoiDiem">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><i>30/07/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-blue" selected>Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                      <option class="status-green">Đã giao hàng</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalDoiDiem">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><i>30/08/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã giao hàng</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalDoiDiem">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><i>30/09/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td>4,000,000đ</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã thanh toán</option>
+                      <option class="status-gray">Chưa thanh toán</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-green" selected>Đã giao hàng</option>
+                      <option class="status-blue">Hàng đang được giao</option>
+                      <option class="status-yellow">Đang chờ xác nhận</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalDoiDiem">
+                      <i class="fa-solid fa-eye"></i> Chi tiết
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- DON HANG KHU VUC -->
+          <div class="tab-pane fade" id="menu4" style="overflow-x: scroll">
+            <table class="table transaction-table" id="table4">
+              <thead>
+                <tr class="data-item data-head">
+                  <th class="th-so-thu-tu">STT</th>
+                  <th class="th-thoi-gian">Thời gian</th>
+                  <th class="th-ma-don-hang">Mã đơn hàng</th>
+                  <th class="th-ten-san-pham">Tên sản phẩm</th>
+                  <th class="th-id-khach-hang">ID Khách hàng</th>
+                  <th class="th-ho-va-ten">Họ và tên</th>
+                  <th class="th-so-dien-thoai">Số điện thoại</th>
+                  <th class="th-so-ky-status-green">Số kỳ đã thanh toán</th>
+                  <th class="th-trang-thai-thanh-toan">Trạng thái thanh toán</th>
+                  <th class="th-chi-tiet">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><i>30/05/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Super foot</span></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nguyễn Văn A</span></td>
+                  <td><span class="text-orange">1234567890</span></td>
+                  <td>1</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow" selected>Gần đến hạn trả góp</option>
+                      <option class="status-green">Trả góp đầy đủ</option>
+                      <option class="status-gray">Đã hoàn tất trả góp</option>
+                      <option class="status-red">Quá hạn trả góp</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalKhuVuc">
+                      <i class="fa-solid fa-eye"></i> CHI TIẾT
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><i>30/06/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nanocurmin</span></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nguyễn Văn A</span></td>
+                  <td><span class="text-orange">1234567890</span></td>
+                  <td>2</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow">Gần đến hạn trả góp</option>
+                      <option class="status-green">Trả góp đầy đủ</option>
+                      <option class="status-gray" selected>Đã hoàn tất trả góp</option>
+                      <option class="status-red">Quá hạn trả góp</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalKhuVuc">
+                      <i class="fa-solid fa-eye"></i> CHI TIẾT
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><i>30/07/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Destech</span></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nguyễn Văn A</span></td>
+                  <td><span class="text-orange">1234567890</span></td>
+                  <td>3</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow">Gần đến hạn trả góp</option>
+                      <option class="status-green" selected>Trả góp đầy đủ</option>
+                      <option class="status-gray">Đã hoàn tất trả góp</option>
+                      <option class="status-red">Quá hạn trả góp</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalKhuVuc">
+                      <i class="fa-solid fa-eye"></i> CHI TIẾT
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><i>30/08/2025</i></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Thiên ma</span></td>
+                  <td><span class="text-orange">123456zxcv</span></td>
+                  <td><span class="text-orange">Nguyễn Văn A</span></td>
+                  <td><span class="text-orange">1234567890</span></td>
+                  <td>5</td>
+                  <td>
+                    <select class="status-select">
+                      <option class="status-yellow">Gần đến hạn trả góp</option>
+                      <option class="status-green">Trả góp đầy đủ</option>
+                      <option class="status-gray">Đã hoàn tất trả góp</option>
+                      <option class="status-red" selected>Quá hạn trả góp</option>
+                    </select>
+                  </td>
+                  <td>
+                    <button class="table-button active" data-bs-toggle="modal" data-bs-target="#modalKhuVuc">
+                      <i class="fa-solid fa-eye"></i> CHI TIẾT
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc"></nav>
+    <footer id="footer" class="footer hidden-m-t" style="position: relative; z-index: 1"></footer>
+
+    <!-- Modals -->
+    <!-- DON HANG TRA GOP MODAL -->
+    <div class="modal quan-ly-don-hang-modal fade" id="modalTraTruoc" tabindex="-1" aria-labelledby="modalTraTruocLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="width: fit-content; max-width: fit-content">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Thanh toán</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="container p-0">
+              <div class="row">
+                <div class="col-lg-4">
+                  <div
+                    class="info-deposit card card-block card-stretch card-height rtl-mode"
+                    style="padding: 10px; overflow-x: auto; height: 168px"
+                  >
+                    <table>
+                      <tbody>
+                        <tr>
+                          <th colspan="2" class="text-center">
+                            <h4 langkey="transfer_information" style="font-size: 18px">Thông tin chuyển tiền</h4>
+                          </th>
+                        </tr>
+                        <tr class="text-sm">
+                          <td><div class="mt-2"></div></td>
+                          <td><div class=""></div></td>
+                        </tr>
+                        <tr class="text-sm">
+                          <td>Ngân hàng:</td>
+                          <td class="d-flex justify-content-end copy" text="SACOMBANK">
+                            SACOMBANK &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                          </td>
+                        </tr>
+                        <tr class="text-sm">
+                          <td>Chi nhánh:</td>
+                          <td class="d-flex justify-content-end copy" text="Ho Chi Minh">
+                            Ho Chi Minh &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                          </td>
+                        </tr>
+                        <tr class="text-sm">
+                          <td>Chủ tài khoản:</td>
+                          <td class="d-flex justify-content-end copy" text="DAM TO UYEN">
+                            DAM TO UYEN &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                          </td>
+                        </tr>
+                        <tr class="text-sm">
+                          <td>Số tài khoản:</td>
+                          <td class="d-flex justify-content-end">
+                            <b class="copy" text="060242421291"
+                              >060242421291 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i
+                            ></b>
+                          </td>
+                        </tr>
+                        <tr class="text-sm">
+                          <td>Ghi chú:</td>
+                          <td class="d-flex justify-content-end">
+                            <b style="color: #f74e4e" class="copy" text="UN23700494"
+                              >UN23700494 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i
+                            ></b>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="col-lg-3 checkout-qr">
+                  <div
+                    class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2"
+                    style="text-align: center"
+                  >
+                    <img
+                      src="./assets/images/qr.png"
+                      style="
+                        width: 125px;
+                        max-width: 100%;
+                        margin-bottom: 10px;
+                        margin: auto;
+                        margin-bottom: 0;
+                        margin-top: 0;
+                      "
+                    />
+                    <div>
+                      <b style="border-bottom: unset; font-size: 12px" langkey="scan_qr_code_to_transfer_money"
+                        >QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <div
+                    class="info-deposit card card-block card-stretch card-height rtl-mode"
+                    style="padding: 10px; overflow-x: auto; height: 168px"
+                  >
+                    <h3 class="title-name text-center text-lg">
+                      <i class="fa fa-exclamation-triangle" style="color: orange"></i>
+                      <b langkey="caution">Lưu ý</b>
+                    </h3>
+                    <div class="gaps-1x"></div>
+                    <ul class="content-note text-xs font-bold">
+                      <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                      <li>
+                        <span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span>
+                      </li>
+                      <li>
+                        <span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span>
+                      </li>
+                      <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                      <li><span>- Số tiền hoàn của bạn sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                      <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-center d-flex gap-2">
+            <button class="detail-buy-button primary-button" style="width: fit-content; background-color: gray;" data-bs-toggle="modal" data-bs-target="#khondutien">
+              Không đủ tiền (Test UI)
+            </button>
+            <a
+              href="./success-quanlydonhang-tragop.html"
+              type="button"
+              class="detail-buy-button primary-button"
+              style="max-width: 300px"
+            >
+              Tiếp tục&emsp;
+              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DON HANG SI MODAL -->
+    <div class="modal quan-ly-don-hang-modal fade" id="modalSi" tabindex="-1" aria-labelledby="modalSiLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="max-width: 800px; min-width: 50%">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="section-title">
+              Đơn hàng sỉ
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body grid-two-cols bg-gray gap-md">
+            <!-- Order Info -->
+            <div class="card-section" data-section="order-info">
+              <h5 class="section-title">
+                <i class="fa-solid fa-cart-shopping" style="font-size: 14px; transform: translateY(-2px);"></i> 
+                Thông tin đơn hàng
+              </h5>
+              <ul class="info-list">
+                <li>
+                  <span class="label">Thời gian:</span>
+                  <span class="value value-time">08-04-2025 08:53</span>
+                </li>
+                <li>
+                  <span class="label">Mã đơn:</span>
+                  <span class="value value-order-code">UNIMART_V080425085310</span>
+                </li>
+                <li>
+                  <span class="label">Sản phẩm:</span>
+                  <span class="value value-products">
+                    Kẹo Dứa Sáp Dẻo Muối Bào Châu 50g (sl: 1)
+                  </span>
+                </li>
+                <li>
+                  <span class="label">Tạm tính:</span>
+                  <span class="value value-subtotal">835.000 đ</span>
+                </li>
+                <li>
+                  <span class="label">Phí giao hàng:</span>
+                  <span class="value value-shipping-fee">0 đ</span>
+                </li>
+                <li>
+                  <span class="label">Voucher khuyến mãi:</span>
+                  <span class="value value-voucher">0 đ</span>
+                </li>
+                <li>
+                  <span class="label">Tổng tiền:</span>
+                  <span class="value value-total"><strong>835.000 đ</strong></span>
+                </li>
+                <li>
+                  <span class="label">Thanh toán:</span>
+                  <span class="value value-payment-status">Đã thanh toán</span>
+                </li>
+                <li>
+                  <span class="label">Giao hàng:</span>
+                  <span class="value value-delivery-status">Đã giao hàng</span>
+                </li>
+                <li>
+                  <span class="label">Đơn vị vận chuyển:</span>
+                  <span class="value value-delivery-status">best_express</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Shipping Info -->
+            <div class="card-section" data-section="shipping-info">
+              <h5 class="section-title"><i class="fa-solid fa-truck-fast" style="font-size: 14px;transform: translateY(-2px);"></i> Thông tin nhận hàng</h5>
+              <ul class="info-list">
+                <li>
+                  <span class="label">Họ tên người nhận:</span>
+                  <span class="value value-recipient-name">quanlynvphcm</span>
+                </li>
+                <li>
+                  <span class="label">Số điện thoại:</span>
+                  <span class="value value-recipient-phone">096****8331</span>
+                </li>
+                <li>
+                  <span class="label">Địa chỉ nhận hàng:</span>
+                  <span class="value value-recipient-address">(Chưa cung cấp)</span>
+                </li>
+                <li>
+                  <span class="label">Ghi chú:</span>
+                  <span class="value value-note">(Không có)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button class="btn-danger btn mt-2 w-100" style="max-width: 200px;">
+                Hủy đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DON HANG DOI DIEM MODAL -->
+    <div class="modal quan-ly-don-hang-modal fade" id="modalDoiDiem" tabindex="-1" aria-labelledby="modalDoiDiemLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="max-width: 800px; min-width: 50%">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="section-title">
+              Đơn hàng đổi điểm
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body grid-two-cols bg-gray gap-md">
+            <!-- Order Info -->
+            <div class="card-section" data-section="order-info">
+              <h5 class="section-title">
+                <i class="fa-solid fa-cart-shopping" style="font-size: 14px; transform: translateY(-2px);"></i> 
+                Thông tin đơn hàng
+              </h5>
+              <ul class="info-list">
+                <li>
+                  <span class="label">Thời gian:</span>
+                  <span class="value value-time">08-04-2025 08:53</span>
+                </li>
+                <li>
+                  <span class="label">Mã đơn:</span>
+                  <span class="value value-order-code">UNIMART_V080425085310</span>
+                </li>
+                <li>
+                  <span class="label">Sản phẩm:</span>
+                  <span class="value value-products">
+                    Kẹo Dứa Sáp Dẻo Muối Bào Châu 50g (sl: 1)
+                  </span>
+                </li>
+                <li>
+                  <span class="label">Tạm tính:</span>
+                  <span class="value value-subtotal">835.000 đ</span>
+                </li>
+                <li>
+                  <span class="label">Phí giao hàng:</span>
+                  <span class="value value-shipping-fee">0 đ</span>
+                </li>
+                <li>
+                  <span class="label">Voucher khuyến mãi:</span>
+                  <span class="value value-voucher">0 đ</span>
+                </li>
+                <li>
+                  <span class="label">Tổng tiền:</span>
+                  <span class="value value-total"><strong>835.000 đ</strong></span>
+                </li>
+                <li>
+                  <span class="label">Thanh toán:</span>
+                  <span class="value value-payment-status">Đã thanh toán</span>
+                </li>
+                <li>
+                  <span class="label">Giao hàng:</span>
+                  <span class="value value-delivery-status">Đã giao hàng</span>
+                </li>
+                <li>
+                  <span class="label">Đơn vị vận chuyển:</span>
+                  <span class="value value-delivery-status">best_express</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Shipping Info -->
+            <div class="card-section" data-section="shipping-info">
+              <h5 class="section-title"><i class="fa-solid fa-truck-fast" style="font-size: 14px;transform: translateY(-2px);"></i> Thông tin nhận hàng</h5>
+              <ul class="info-list">
+                <li>
+                  <span class="label">Họ tên người nhận:</span>
+                  <span class="value value-recipient-name">quanlynvphcm</span>
+                </li>
+                <li>
+                  <span class="label">Số điện thoại:</span>
+                  <span class="value value-recipient-phone">096****8331</span>
+                </li>
+                <li>
+                  <span class="label">Địa chỉ nhận hàng:</span>
+                  <span class="value value-recipient-address">(Chưa cung cấp)</span>
+                </li>
+                <li>
+                  <span class="label">Ghi chú:</span>
+                  <span class="value value-note">(Không có)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button class="btn-danger btn mt-2 w-100" style="max-width: 200px;">
+                Hủy đơn
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DON HANG KHU VUC MODAL -->
+    <div class="modal quan-ly-don-hang-modal fade" id="modalKhuVuc" tabindex="-1" aria-labelledby="modalKhuVucLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="max-width: 800px; min-width: 50%">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="installment-modal__header primary-text">
+              <h5 class="installment-modal__title">THÔNG TIN TRẢ GÓP KHÁCH HÀNG</h5>
+              <h5 class="installment-modal__name">[TÊN]</h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body bg-gray installment-modal">
+            <div class="card-section" data-section="order-info">
+              <ul class="installment-modal__info">
+                <li>
+                  <span class="label label-time">Thời gian</span>
+                  <span class="value value-time">[time]</span>
+                </li>
+                <li>
+                  <span class="label label-order-code">Mã đơn</span>
+                  <span class="value value-order-code">[madon]</span>
+                </li>
+                <li>
+                  <span class="label label-product-name">Sản phẩm</span>
+                  <span class="value value-product-name">[Tên sản phẩm]</span>
+                </li>
+                <li>
+                  <span class="label label-price">Giá sản phẩm</span>
+                  <span class="value value-price">[price]</span>
+                </li>
+                <li>
+                  <span class="label label-total">Tổng tiền trả sau</span>
+                  <span class="value value-total">[n]</span>
+                </li>
+                <li>
+                  <span class="label label-each-term">Số tiền cần thanh toán mỗi kỳ</span>
+                  <span class="value value-each-term">[n1]</span>
+                </li>
+                <li>
+                  <span class="label label-paid-term">Số kỳ đã thanh toán</span>
+                  <span class="value value-paid-term">[n1]</span>
+                </li>
+                <li>
+                  <span class="label label-late-term">Số kỳ quá hạn thanh toán</span>
+                  <span class="value value-late-term">[n2]</span>
+                </li>
+                <li>
+                  <span class="label label-due-date">Ngày hạn thanh toán</span>
+                  <span class="value value-due-date">[date]</span>
+                </li>
+                <li>
+                  <span class="label label-final-date">Ngày thanh toán cuối cùng</span>
+                  <span class="value value-final-date">[date1]</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHONG DU TIEN THANH TOAN TRA TRUOC -->
+    <div class="modal fade payment-modal" id="khondutien" tabindex="-1" aria-labelledby="khongdutienLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" style="width: 600px;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Thông báo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="d-flex align-items-center justify-content-center">
+              <div class="error-icon">
+                <i class="fa-solid fa-xmark"></i>
+              </div>
+            </div>
+            <p class="text-center font-bold py-3 m-text-sm">
+              Tiền mặt của bạn không Đủ Để Thanh Toán Đơn Hàng.<br /> 
+              Vui Lòng Nạp Tiền Hoặc Liên Hệ Hotline: <a class="main-login-link" style="color: var(--primary-color);" href="./thongtintragop.html">0396.88.66.33</a> Để Được Hỗ Trợ
+            </p>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-danger primary-bg" style="min-width: 300px;" data-bs-dismiss="modal">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="formUserAddAddress" class="modal fade" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title">Thêm địa chỉ</h4>
+            <button type="button" class="close" data-bs-dismiss="modal">×</button>
+          </div>
+          <div class="modal-body">
+            <div class="woocommerce-EditAccountForm edit-account" id="formChangePassword" method="post">
+              <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                <label for="account_display_name"> Tỉnh / Thành phố <span class="required">*</span> </label>
+                <select class="form-control selectLocation" name="txtCity" type="district">
+                  <option>Chọn Tỉnh / Thành phố</option>
+                  <option value="92">Thành phố Cần Thơ</option>
+                  <option value="48">Thành phố Đà Nẵng</option>
+                  <option value="1">Thành phố Hà Nội</option>
+                  <option value="31">Thành phố Hải Phòng</option>
+                  <option value="79">Thành phố Hồ Chí Minh</option>
+                  <option value="89">Tỉnh An Giang</option>
+                  <option value="77">Tỉnh Bà Rịa - Vũng Tàu</option>
+                  <option value="24">Tỉnh Bắc Giang</option>
+                  <option value="6">Tỉnh Bắc Kạn</option>
+                  <option value="95">Tỉnh Bạc Liêu</option>
+                  <option value="27">Tỉnh Bắc Ninh</option>
+                  <option value="83">Tỉnh Bến Tre</option>
+                  <option value="52">Tỉnh Bình Định</option>
+                  <option value="74">Tỉnh Bình Dương</option>
+                  <option value="70">Tỉnh Bình Phước</option>
+                  <option value="60">Tỉnh Bình Thuận</option>
+                  <option value="96">Tỉnh Cà Mau</option>
+                  <option value="4">Tỉnh Cao Bằng</option>
+                  <option value="66">Tỉnh Đắk Lắk</option>
+                  <option value="67">Tỉnh Đắk Nông</option>
+                  <option value="11">Tỉnh Điện Biên</option>
+                  <option value="75">Tỉnh Đồng Nai</option>
+                  <option value="87">Tỉnh Đồng Tháp</option>
+                  <option value="64">Tỉnh Gia Lai</option>
+                  <option value="2">Tỉnh Hà Giang</option>
+                  <option value="35">Tỉnh Hà Nam</option>
+                  <option value="42">Tỉnh Hà Tĩnh</option>
+                  <option value="30">Tỉnh Hải Dương</option>
+                  <option value="93">Tỉnh Hậu Giang</option>
+                  <option value="17">Tỉnh Hoà Bình</option>
+                  <option value="33">Tỉnh Hưng Yên</option>
+                  <option value="56">Tỉnh Khánh Hòa</option>
+                  <option value="91">Tỉnh Kiên Giang</option>
+                  <option value="62">Tỉnh Kon Tum</option>
+                  <option value="12">Tỉnh Lai Châu</option>
+                  <option value="68">Tỉnh Lâm Đồng</option>
+                  <option value="20">Tỉnh Lạng Sơn</option>
+                  <option value="10">Tỉnh Lào Cai</option>
+                  <option value="80">Tỉnh Long An</option>
+                  <option value="36">Tỉnh Nam Định</option>
+                  <option value="40">Tỉnh Nghệ An</option>
+                  <option value="37">Tỉnh Ninh Bình</option>
+                  <option value="58">Tỉnh Ninh Thuận</option>
+                  <option value="25">Tỉnh Phú Thọ</option>
+                  <option value="54">Tỉnh Phú Yên</option>
+                  <option value="44">Tỉnh Quảng Bình</option>
+                  <option value="49">Tỉnh Quảng Nam</option>
+                  <option value="51">Tỉnh Quảng Ngãi</option>
+                  <option value="22">Tỉnh Quảng Ninh</option>
+                  <option value="45">Tỉnh Quảng Trị</option>
+                  <option value="94">Tỉnh Sóc Trăng</option>
+                  <option value="14">Tỉnh Sơn La</option>
+                  <option value="72">Tỉnh Tây Ninh</option>
+                  <option value="34">Tỉnh Thái Bình</option>
+                  <option value="19">Tỉnh Thái Nguyên</option>
+                  <option value="38">Tỉnh Thanh Hóa</option>
+                  <option value="46">Tỉnh Thừa Thiên Huế</option>
+                  <option value="82">Tỉnh Tiền Giang</option>
+                  <option value="84">Tỉnh Trà Vinh</option>
+                  <option value="8">Tỉnh Tuyên Quang</option>
+                  <option value="86">Tỉnh Vĩnh Long</option>
+                  <option value="26">Tỉnh Vĩnh Phúc</option>
+                  <option value="15">Tỉnh Yên Bái</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
+                <label for="account_last_name"> Quận / Huyện <span class="required">*</span> </label>
+                <select class="form-control selectLocation" name="txtDistrict" type="commune">
+                  <option>Vui lòng chọn Tỉnh / Thành phố để hiển thị</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
+                <label for="account_last_name"> Phường / Xã <span class="required">*</span> </label>
+                <select class="form-control" name="txtCommune">
+                  <option>Vui lòng chọn Quận / Huyện để hiển thị</option>
+                </select>
+              </p>
+              <div class="clear"></div>
+              <p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+                <label for="account_email"> Số nhà, Tên đường <span class="required">*</span> </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="txtStreet"
+                  autocomplete="off"
+                  placeholder="Chỉ ghi số nhà và tên đường."
+                />
+              </p>
+              <div class="clear"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Cập nhật</button>
+            <button type="button" class="btn btn-default" data-bs-dismiss="modal">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </body>
+</html>
+
+<script src="./assets/scripts/utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  jQuery(document).ready(function ($) {
+    setTimeout(function () {
+      // $('#formWithdraw [name="txtBank"]').change();
+    }, 1000);
+
+    $('.tab-control li').on('click', function () {
+      $('.tab-control li').removeClass('active');
+      $(this).addClass('active');
+    });
+  });
+</script>

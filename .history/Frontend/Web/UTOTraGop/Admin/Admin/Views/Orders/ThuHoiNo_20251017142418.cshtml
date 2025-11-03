@@ -1,0 +1,243 @@
+﻿@{
+    ViewBag.Title = "Quản lý thu hồi nợ";
+}
+
+<div class="debt-collection-container">
+    
+    <!-- Filter Section -->
+    <div class="debt-filter-section">
+        <div class="filter-row-debt">
+            <div class="filter-field">
+                <input type="text" class="form-input" id="filterKeywordDebt" placeholder="Tìm khóa" />
+            </div>
+            <div class="filter-field">
+                <select class="form-input" id="filterOfficeDebt">
+                    <option value="">Văn phòng</option>
+                    <option value="VP A">VP A</option>
+                    <option value="VP B">VP B</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <select class="form-input" id="filterAllOfficeDebt">
+                    <option value="">Trả cả văn phòng</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <select class="form-input" id="filterPaymentStatusDebt">
+                    <option value="">Trạng thái thanh toán</option>
+                    <option value="chua-thanh-toan">Chưa thanh toán</option>
+                    <option value="tre-han">Trễ hạn</option>
+                    <option value="da-thanh-toan">Đã thanh toán</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <select class="form-input" id="filterDateDebt">
+                    <option value="">Tìm theo ngày/tháng</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <input type="text" class="form-input" id="filterPeriodDebt" placeholder="Kỳ thanh toán" />
+            </div>
+            <button class="btn-search-debt"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-download-debt"><i class="fas fa-download"></i> Tải file</button>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="debt-table-wrapper">
+        <table class="debt-table">
+            <thead>
+                <tr>
+                    <th>Tên khách hàng</th>
+                    <th>Văn phòng</th>
+                    <th>Mã hợp đồng</th>
+                    <th>Số tiền cần thu</th>
+                    <th>Hạn thanh toán</th>
+                    <th>Trạng thái thanh toán</th>
+                    <th>Trạng thái giao nhắc</th>
+                    <th>Lần nhắc nhở gần nhất</th>
+                    <th>Ghi chú VP</th>
+                    <th>Xem lịch sử</th>
+                </tr>
+            </thead>
+            <tbody id="debtTableBody">
+                <tr>
+                    <td>Nguyễn Văn A</td>
+                    <td>VP A</td>
+                    <td>HD001</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-not-paid">Chưa thanh toán</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>08/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD001', 'Nguyễn Văn A')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn B</td>
+                    <td>VP B</td>
+                    <td>HD002</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD002', 'Nguyễn Văn B')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn C</td>
+                    <td>VP A</td>
+                    <td>HD003</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD003', 'Nguyễn Văn C')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn D</td>
+                    <td>VP B</td>
+                    <td>HD004</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-overdue">Trễ hạn</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td>Khách hẹn nộp trễ 2 ngày</td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD004', 'Nguyễn Văn D')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn E</td>
+                    <td>VP B</td>
+                    <td>HD005</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-overdue">Trễ hạn</span></td>
+                    <td><span class="status-badge status-late">Chưa</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD005', 'Nguyễn Văn E')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn F</td>
+                    <td>VP A</td>
+                    <td>HD006</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD006', 'Nguyễn Văn F')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn G</td>
+                    <td>VP B</td>
+                    <td>HD007</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD007', 'Nguyễn Văn G')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn H</td>
+                    <td>VP A</td>
+                    <td>HD008</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD008', 'Nguyễn Văn H')">Xem lịch sử</button></td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Văn I</td>
+                    <td>VP A</td>
+                    <td>HD009</td>
+                    <td>1.000.000</td>
+                    <td>10/09/2025</td>
+                    <td><span class="status-badge status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-badge status-done">Cọc</span></td>
+                    <td>07/09/2025</td>
+                    <td></td>
+                    <td><button class="btn-view-history" onclick="viewReminderHistory('HD009', 'Nguyễn Văn I')">Xem lịch sử</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="pagination-info">
+            <label>Hiển thị:</label>
+            <select class="page-size-select" id="pageSize" onchange="changePageSize()">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span id="paginationInfo">Hiển thị 0 - 0 của 0 hợp đồng</span>
+        </div>
+        <div class="pagination-controls">
+            <button class="page-btn" id="prevPage" onclick="goToPrevPage()">&lt;</button>
+            <div id="pageNumbers" class="page-numbers"></div>
+            <button class="page-btn" id="nextPage" onclick="goToNextPage()">&gt;</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Reminder History Modal -->
+<div id="reminderHistoryModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container reminder-history-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-bell"></i> Lịch sử nhắc nợ</h3>
+            <button class="modal-close" onclick="closeReminderHistoryModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="customer-info-section">
+                <p><strong>Mã hợp đồng:</strong> <span id="modalContractCode"></span></p>
+                <p><strong>Khách hàng:</strong> <span id="modalCustomerName"></span></p>
+            </div>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Lần</th>
+                            <th>Thời gian</th>
+                            <th>Người nhắc</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Sample data - will be replaced with dynamic data -->
+                        <tr>
+                            <td>1</td>
+                            <td>10/09/2025 09:30</td>
+                            <td>Nguyễn Văn A</td>
+                            <td>Gọi điện nhắc nợ</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>12/09/2025 15:00</td>
+                            <td>Lê Thị B</td>
+                            <td>SMS nhắc lần 2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-close" onclick="closeReminderHistoryModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/thuhoino.js"></script>

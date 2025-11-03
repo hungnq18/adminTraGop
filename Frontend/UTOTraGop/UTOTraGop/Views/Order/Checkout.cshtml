@@ -1,0 +1,1268 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title ?? "Thanh toán";
+    string checkoutType = ViewBag.CheckoutType ?? "checkout";
+    var product = ViewBag.Product as dynamic;
+    int productId = ViewBag.ProductId ?? 0;
+    var selectedOption = ViewBag.SelectedOption as dynamic;
+    int selectedDownPaymentPercent = ViewBag.SelectedDownPaymentPercent ?? 0;
+    var installmentOptions = ViewBag.InstallmentOptions as dynamic;
+    
+    // For cart checkout (doidiem only - HỆ THỐNG KHÔNG CÓ GIÁ SỈ)
+    var cartItems = ViewBag.CartItems as IEnumerable<dynamic> ?? new List<dynamic>();
+    int totalQuantity = ViewBag.TotalQuantity ?? 0;
+    decimal subTotal = ViewBag.SubTotal ?? 0;
+    decimal shippingFee = ViewBag.ShippingFee ?? 0;
+    decimal discount = ViewBag.Discount ?? 0;
+    decimal totalAmount = ViewBag.TotalAmount ?? 0;
+}
+
+@if (checkoutType == "tragop")
+{
+    <!-- =============== CHECKOUT TRẢ GÓP =============== -->
+    <div class="main-content hiden-scroll-bar" style="padding-top: 50px;">
+        <div class="checkout">
+            <div class="container">
+                <!-- Breadcrumb -->
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <div class="breadcrumb-custom primary-block">
+                            <div class="container">
+                                <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                                    <ol class="breadcrumb mb-0">
+                                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
+                                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Product", new { type = "tragop" })">Sản phẩm trả góp</a></li>
+                                        @if (productId > 0)
+                                        {
+                                            <li class="breadcrumb-item"><a href="@Url.Action("Details", "Product", new { id = productId, type = "tragop" })">@(product?.productName?.ToString() ?? "Sản phẩm")</a></li>
+                                        }
+                                        <li class="breadcrumb-item active" aria-current="page">Hợp đồng trả góp</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Page Title -->
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h2 class="text-center" style="color: var(--primary-color); font-weight: 700; margin-bottom: 20px;">
+                            HỢP ĐỒNG TRẢ GÓP
+                        </h2>
+                    </div>
+                </div>
+                
+                @* Error Message Alert *@
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert" style="border-radius: 10px; border-left: 4px solid #dc3545;">
+                                <i class="fa fa-exclamation-triangle"></i> <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+                <form class="row" id="formCheckout" method="post" action="@Url.Action("ProcessCheckout", "Order")" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ProductId" value="@productId" />
+                    <input type="hidden" name="DownPaymentPercent" value="@selectedDownPaymentPercent" />
+                    <input type="hidden" name="CheckoutType" value="@checkoutType" />
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-7">
+                        <div class="primary-block mb-3">
+                            <div class="row px-2 mt-2">
+                                <div class="checkout-primary-title col-12">
+                                    Thông tin thanh toán
+                                </div>
+                                <div class="form-group col-12">
+                                        <div class="checkout-title">
+                                        Họ và tên<span class="primary-text">*</span>
+                                        </div>
+                                    <input class="form-control" placeholder="Nhập họ và tên đầy đủ" name="FullName" autocomplete="off" value="@ViewBag.FullName" required>
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Tỉnh/Thành phố<span class="primary-text">*</span></div>
+                                    <select class="form-control" id="selectProvince" required>
+                                        <option value="">Đang tải...</option>
+                                    </select>
+                                    <input type="hidden" name="City" id="inputCity" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Quận/Huyện<span class="primary-text">*</span></div>
+                                    <select class="form-control" id="selectDistrict" required disabled>
+                                        <option value="">Chọn Quận/Huyện</option>
+                                    </select>
+                                    <input type="hidden" name="District" id="inputDistrict" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Phường/Xã<span class="primary-text">*</span></div>
+                                    <select class="form-control" id="selectWard" required disabled>
+                                        <option value="">Chọn Phường/Xã</option>
+                                    </select>
+                                    <input type="hidden" name="Ward" id="inputWard" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Địa chỉ chi tiết<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Nhập số nhà, tên đường..." name="Address" autocomplete="off" value="" required>
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Số điện thoại<span class="primary-text">*</span></div>
+                                    <input class="form-control" 
+                                           placeholder="Nhập số điện thoại" 
+                                           name="PhoneNumber" 
+                                           type="tel" 
+                                           autocomplete="off" 
+                                           value="" 
+                                           required
+                                           pattern="[0-9]{10}"
+                                           maxlength="10"
+                                           inputmode="numeric"
+                                           title="Vui lòng nhập đúng 10 chữ số">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Địa chỉ email<span class="primary-text">*</span></div>
+                                    <input class="form-control" 
+                                           placeholder="Nhập địa chỉ email" 
+                                           name="Email" 
+                                           type="email" 
+                                           autocomplete="off" 
+                                           value="@ViewBag.Email"
+                                           required
+                                           title="Vui lòng nhập đúng định dạng email">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Số CMND / CCCD<span class="primary-text">*</span></div>
+                                    <input class="form-control" 
+                                           placeholder="Nhập số CMND/CCCD" 
+                                           name="IdentityNumber" 
+                                           autocomplete="off" 
+                                           value="" 
+                                           required
+                                           pattern="[0-9]{12}"
+                                           maxlength="12"
+                                           inputmode="numeric"
+                                           title="Vui lòng nhập đúng 12 chữ số">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Nơi cấp<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Nơi cấp" name="IdentityPlace" autocomplete="off" value="">
+                                </div>
+                            </div>
+
+                            <div class="row px-2">
+                                <div class="checkout-title">
+                                    Ngày cấp<span class="primary-text">*</span>
+                                </div>
+                                <div class="col-3">
+                                    <select class="form-control" name="IdentityDay">
+                                        @for (int i = 1; i <= 31; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-1">
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <span>/</span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <select class="form-control" name="IdentityMonth">
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-1">
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <span>/</span>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" name="IdentityYear">
+                                        @for (int i = DateTime.Now.Year; i >= 1950; i--)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row px-2">
+                                <div class="checkout-title">
+                                    Ngày sinh<span class="primary-text">*</span>
+                                </div>
+                                <div class="col-3">
+                                    <select class="form-control" name="BirthDay">
+                                        @for (int i = 1; i <= 31; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-1">
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <span>/</span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <select class="form-control" name="BirthMonth">
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-1">
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <span>/</span>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <select class="form-control" name="BirthYear">
+                                        @for (int i = DateTime.Now.Year - 18; i >= 1950; i--)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row px-2">
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Giới tính</div>
+                                    <select class="form-control" name="Gender">
+                                        <option value="Nam">Nam</option>
+                                        <option value="Nữ">Nữ</option>
+                                        <option value="Khác">Khác</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="checkout-note mt-2" style="font-style: italic; color: #000000ac;">
+                                        <p class="text-sm">Vui lòng tải lên bất kì tài liệu cá nhân nào sau đây</p>
+
+                                        <p class="text-sm">Để tránh sự chậm trễ khi xác minh tài khoản, hãy đảm bải như sau:</p>
+                                        <ul style="margin-left: 20px; list-style-type: circle;">
+                                            <li class="text-sm">Thông tin đăng nhập đã chọn không được hết hạn</li>
+                                            <li class="text-sm">Tài liệu phải ở tình trạng tốt và có thể nhìn thấy rõ ràng</li>
+                                            <li class="text-sm">Đảm bảo rằng không có ánh sáng chói trên thẻ</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Mặt trước CMND -->
+                                <div class="col-lg-4">
+                                    <div class="checkout-title">
+                                        Ảnh CCCD/GPLX mặt trước<span class="primary-text">*</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 mt-2">
+                                    <div class="d-flex">
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-upload-file" type="button" data-target="FrontImage">
+                                                <i class="fa fa-image"></i> <p style="margin-left: 5px;">Chọn ảnh</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden inputImage" name="FrontImage" id="FrontImage" accept="image/*" />
+                                        </div>
+
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-open-camera" type="button" data-target="FrontImageCamera" data-camera-type="environment">
+                                                <i class="fa fa-camera"></i> <p style="margin-left: 5px;">Mở camera</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden" name="FrontImageCamera" id="FrontImageCamera" accept="image/*" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mặt sau CMND -->
+                                <div class="col-lg-4">
+                                    <div class="checkout-title">
+                                        Ảnh CCCD/GPLX mặt sau<span class="primary-text">*</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 mt-2">
+                                    <div class="d-flex">
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-upload-file" type="button" data-target="BackImage">
+                                                <i class="fa fa-image"></i> <p style="margin-left: 5px;">Chọn ảnh</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden inputImage" name="BackImage" id="BackImage" accept="image/*" />
+                                        </div>
+
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-open-camera" type="button" data-target="BackImageCamera" data-camera-type="environment">
+                                                <i class="fa fa-camera"></i> <p style="margin-left: 5px;">Mở camera</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden" name="BackImageCamera" id="BackImageCamera" accept="image/*" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chân dung -->
+                                <div class="col-lg-4">
+                                    <div class="checkout-title">
+                                        Ảnh chân dung<span class="primary-text">*</span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-8 mt-2">
+                                    <div class="d-flex">
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-upload-file" type="button" data-target="PortraitImage">
+                                                <i class="fa fa-image"></i> <p style="margin-left: 5px;">Chọn ảnh</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden inputImage" name="PortraitImage" id="PortraitImage" accept="image/*" />
+                                        </div>
+
+                                        <div class="upload-box">
+                                            <button class="btn img1 primary-button-flat btn-open-camera" type="button" data-target="PortraitImageCamera" data-camera-type="user">
+                                                <i class="fa fa-camera"></i> <p style="margin-left: 5px;">Mở camera</p>
+                                            </button>
+                                            <input type="file" class="form-control hidden" name="PortraitImageCamera" id="PortraitImageCamera" accept="image/*" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Note -->
+                            <div class="row px-2 mt-4">
+                                <div class="checkout-primary-title col-12">
+                                    Thông tin thanh toán
+                                </div>
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">
+                                        Ghi chú đơn hàng (tuỳ chọn)
+                                    </div>
+                                    <textarea class="form-control" placeholder="Ghi chú về đơn hàng. VD: thời gian hay địa chỉ giao hàng chi tiết hơn." name="Note" rows="4"></textarea>
+                                </div>
+                                
+                                <!-- Điều khoản hợp đồng -->
+                                <div class="form-group col-12 mt-3">
+                                    <div class="checkout-title">
+                                        Điều khoản hợp đồng trả góp
+                                    </div>
+                                    <p style="font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
+                                        Vui lòng xem kỹ <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#modalTermsConditions" style="color: var(--primary-color); font-weight: 600; text-decoration: underline; cursor: pointer;">điều khoản hợp đồng</a> trước khi đăng ký trả góp
+                                    </p>
+                                    <div class="form-check d-flex align-items-start">
+                                        <input class="form-check-input me-2" type="checkbox" value="on" id="checkAgree" name="AgreeTerms" required style="margin-top: 4px; cursor: pointer;">
+                                        <label class="form-check-label" for="checkAgree" style="font-size: 14px; line-height: 1.6; cursor: pointer;">
+                                            Tôi đồng ý với <span style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">điều khoản hợp đồng</span> <span style="color: var(--primary-color);">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                        <div class="primary-block">
+                            <div>
+                                <div class="PayRequired">
+                                    <div class="checkout-primary-title col-12">
+                                        Thông tin thanh toán
+                                    </div>
+
+                                    <div class="checkout-product">
+                                        <div class="checkout-product-header d-flex justify-content-between">
+                                            <p>SẢN PHẨM</p>
+                                            <p>TẠM TÍNH</p>
+                                        </div>
+                                        <div class="checkout-product-values mt-2 d-flex justify-content-between">
+                                            <p class="checkout-product-name">
+                                                @(product?.productName?.ToString() ?? "Sản phẩm")
+                                            </p>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @{
+                                // Convert JValue to decimal/int safely
+                                decimal productPrice = 0;
+                                try {
+                                    var salePriceValue = product?.salePrice;
+                                    var priceValue = product?.price;
+                                    if (salePriceValue != null) {
+                                        productPrice = Convert.ToDecimal(salePriceValue);
+                                    } else if (priceValue != null) {
+                                        productPrice = Convert.ToDecimal(priceValue);
+                                    }
+                                } catch { }
+
+                                decimal downPayment = 0;
+                                try {
+                                    var downPaymentValue = selectedOption?.downPayment;
+                                    if (downPaymentValue != null) {
+                                        downPayment = Convert.ToDecimal(downPaymentValue);
+                                    }
+                                } catch { }
+
+                                decimal monthlyPayment = 0;
+                                try {
+                                    var monthlyPaymentValue = selectedOption?.monthlyPayment;
+                                    if (monthlyPaymentValue != null) {
+                                        monthlyPayment = Convert.ToDecimal(monthlyPaymentValue);
+                                    }
+                                } catch { }
+
+                                int installmentMonths = 12;
+                                try {
+                                    var installmentMonthsValue = installmentOptions?.installmentMonths;
+                                    if (installmentMonthsValue != null) {
+                                        installmentMonths = Convert.ToInt32(installmentMonthsValue);
+                                    }
+                                } catch { }
+                            }
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text">Giá trị sản phẩm</div>
+                                <div class="cart-total-price">@productPrice.ToString("N0")đ</div>
+                            </div>
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text">Tiền trả trước (@selectedDownPaymentPercent%)</div>
+                                <div class="cart-total-ship cart-total-price">@downPayment.ToString("N0")đ</div>
+                            </div>
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text">Trả góp @installmentMonths tháng</div>
+                                <div class="cart-total-ship cart-total-price">@monthlyPayment.ToString("N0")đ / tháng</div>
+                            </div>
+                            <div class="checkout-product-line"></div>
+                            
+                            <!-- Checkbox điều khoản website -->
+                            <div class="form-check d-flex justify-content-start mb-3 mt-4" style="font-weight: 600;">
+                                <input class="form-check-input me-2" type="checkbox" value="" id="checkWebsiteTerms" required style="margin-top: 4px; cursor: pointer;">
+                                <label class="form-check-label text-xs" for="checkWebsiteTerms" style="cursor: pointer;">
+                                    Tôi đã đọc và đồng ý với
+                                    <a class="main-login-link" style="color: var(--primary-color); text-decoration: underline;" href="javascript:void(0);">điều khoản và điều kiện</a>
+                                    của website <span style="color: var(--primary-color);">*</span>
+                                </label>
+                            </div>
+                            
+                            <div class="centering justify-content-end mt-2">
+                                <button type="submit" class="detail-buy-button primary-button" style="border: none; cursor: pointer;">
+                                    <i class="fa fa-check-circle"></i> ĐĂNG KÝ TRẢ GÓP
+                                </button>
+                            </div>
+
+                            <div class="d-flex justify-content-start mb-2 mt-3">
+                                <label class="form-check-label text-xs" for="form2Example3" style="">
+                                    Dữ liệu cá nhân của bạn sẽ được sử dụng để xứ lý đơn hàng, hỗ trợ trải nghiệm của bạn trên toàn bộ trang web, và cho các mục đích khác được mô tả tại
+                                    <a class="main-login-link" style="color: var(--primary-color); font-weight: 600;" href="@Url.Action("Index", "Home")">chính sách bảo mật thông tin</a>
+                                    của chúng tôi.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modal: Camera -->
+        <div class="modal fade" id="modalCamera" tabindex="-1" aria-labelledby="modalCameraLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: var(--primary-color); color: white;">
+                        <h5 class="modal-title" id="modalCameraLabel" style="font-weight: 700; font-size: 18px;">
+                            <i class="fa fa-camera"></i> CHỤP ẢNH
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="btnCloseCamera"></button>
+                    </div>
+                    <div class="modal-body" style="padding: 20px; text-align: center;">
+                        <video id="cameraVideo" autoplay playsinline style="width: 100%; max-width: 640px; border-radius: 10px; background: #000;"></video>
+                        <canvas id="cameraCanvas" style="display: none;"></canvas>
+                        <div id="cameraPreview" style="display: none; margin-top: 20px;">
+                            <img id="capturedImage" style="width: 100%; max-width: 640px; border-radius: 10px;" />
+                        </div>
+                        <div id="cameraError" style="display: none; color: red; margin-top: 10px; font-weight: 600;">
+                            <i class="fa fa-exclamation-triangle"></i> <span id="cameraErrorText"></span>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 2px solid #f0f0f0; padding: 20px; justify-content: center;">
+                        <button type="button" class="btn btn-secondary" id="btnCancelCamera" style="min-width: 120px; padding: 10px 20px;">
+                            <i class="fa fa-times"></i> Huỷ
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btnCapturePhoto" style="min-width: 120px; padding: 10px 20px; background-color: var(--primary-color); border-color: var(--primary-color);">
+                            <i class="fa fa-camera"></i> Chụp ảnh
+                        </button>
+                        <button type="button" class="btn btn-success" id="btnConfirmPhoto" style="display: none; min-width: 120px; padding: 10px 20px;">
+                            <i class="fa fa-check"></i> Xác nhận
+                        </button>
+                        <button type="button" class="btn btn-warning" id="btnRetakePhoto" style="display: none; min-width: 120px; padding: 10px 20px;">
+                            <i class="fa fa-redo"></i> Chụp lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal: Điều khoản hợp đồng trả góp -->
+        <div class="modal fade" id="modalTermsConditions" tabindex="-1" aria-labelledby="modalTermsConditionsLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: var(--primary-color); color: white;">
+                        <h5 class="modal-title" id="modalTermsConditionsLabel" style="font-weight: 700; font-size: 18px;">ĐIỀU KHOẢN HỢP ĐỒNG TRẢ GÓP</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="padding: 30px; line-height: 1.8;">
+                        @{
+                            string productName = product?.productName?.ToString() ?? "Sản phẩm";
+                            int quantity = 1;
+                            string paymentDay = "10";
+                        }
+                        
+                        <p style="margin-bottom: 20px;">
+                            <strong>Điều 1:</strong> Bên A đồng ý bán trả góp cho Bên B:<br/>
+                            <strong style="text-transform: uppercase; color: var(--primary-color);">@productName</strong>
+                        </p>
+                        
+                        <p style="margin-bottom: 15px; padding-left: 20px;">
+                            <strong>Số lượng:</strong> @quantity
+                        </p>
+                        
+                        <p style="margin-bottom: 20px; padding-left: 20px;">
+                            <strong>Giá trị:</strong> <span style="color: var(--primary-color); font-weight: 700;">@productPrice.ToString("N0")đ</span>
+                        </p>
+                        
+                        <p style="margin-bottom: 20px;">
+                            <strong>Điều 2:</strong> Bên B trả trước cho Bên A số tiền là: 
+                            <strong style="color: var(--primary-color);">@downPayment.ToString("N0")đ</strong>, 
+                            số tiền còn lại là: <strong style="color: var(--primary-color);">@((productPrice - downPayment).ToString("N0"))đ</strong> 
+                            Bên B sẽ thanh toán trong <strong>@installmentMonths tháng</strong>, 
+                            mỗi tháng trả là: <strong style="color: var(--primary-color);">@monthlyPayment.ToString("N0")đ</strong>, 
+                            vào ngày <strong>@paymentDay</strong> mỗi tháng.
+                        </p>
+                        
+                        <p style="margin-bottom: 20px;">
+                            <strong>Điều 3:</strong> Mọi tranh chấp, vi phạm hợp đồng xảy ra giữa hai bên sẽ được giải quyết bằng phương thức hòa giải, thương lượng, nếu không hòa giải được sẽ do tòa án có thẩm quyền giải quyết.
+                        </p>
+                    </div>
+                    <div class="modal-footer" style="border-top: 2px solid #f0f0f0; padding: 20px;">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="min-width: 100px; padding: 10px 20px;">
+                            <i class="fa fa-times"></i> Huỷ
+                        </button>
+                        <button type="button" class="btn btn-danger" id="btnAgreeTerms" style="min-width: 100px; padding: 10px 20px; background-color: var(--primary-color); border-color: var(--primary-color);">
+                            <i class="fa fa-check"></i> Đồng ý
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (checkoutType == "doidiem")
+{
+    <!-- =============== CHECKOUT ĐỔI ĐIỂM =============== -->
+    <div class="main-content hiden-scroll-bar" style="padding-top: 50px;">
+        <div class="checkout">
+            <div class="container">
+                <!-- Breadcrumb -->
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <div class="breadcrumb-custom primary-block">
+                            <div class="container">
+                                <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                                    <ol class="breadcrumb mb-0">
+                                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang Chủ</a></li>
+                                        <li class="breadcrumb-item"><a href="@Url.Action("Index", "Product", new { type = "doidiem" })">Sản phẩm đổi điểm</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">Thanh toán</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Page Title -->
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <h2 class="text-center" style="color: var(--primary-color); font-weight: 700; margin-bottom: 20px;">
+                            THANH TOÁN ĐỔI ĐIỂM
+                        </h2>
+                    </div>
+                </div>
+                <form class="row" id="formCheckout" method="post" action="@Url.Action("ProcessCheckout", "Order")" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-7">
+                        <div class="primary-block mb-3">
+                            <div class="row px-2 mt-2">
+                                <div class="checkout-primary-title col-12">
+                                    Hình thức giao hàng<span class="primary-text">*</span>
+                                </div>
+                                <div class="form-group col-12">
+                                    <select name="DeliveryMethod" class="form-control">
+                                        <option value="0" balance="0">Giao hàng tận nơi</option>
+                                        <option value="1" balance="0">Nhận hàng tại công ty</option>
+                                    </select>
+                                </div>
+
+                                <div class="checkout-primary-title col-12 mt-2">
+                                    Thông tin thanh toán:
+                                    <select name="PaymentMethod" class="form-control" disabled>
+                                        <option value="0" balance="0">Ví mua hàng</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <div class="checkout-title">
+                                            Tên<span class="primary-text">*</span>
+                                        </div>
+                                        <input class="form-control" placeholder="Tên" name="FirstName" autocomplete="off" value="">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <div class="checkout-title">
+                                            Họ<span class="primary-text">*</span>
+                                        </div>
+                                        <input class="form-control" placeholder="Họ" name="LastName" autocomplete="off" value="">
+                                    </div>
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Địa chỉ<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Địa chỉ" name="Address" autocomplete="off" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Phường/xã<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Phường/xã" name="Ward" autocomplete="off" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Thị trấn / Thành phố<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Thị trấn / Thành phố" name="City" autocomplete="off" value="">
+                                </div>
+
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">Số điện thoại<span class="primary-text">*</span></div>
+                                    <input class="form-control" placeholder="Số điện thoại" name="PhoneNumber" autocomplete="off" value="">
+                                </div>
+                            </div>
+
+                            <!-- Note -->
+                            <div class="row px-2 mt-3">
+                                <div class="checkout-primary-title col-12">
+                                    Thông tin bổ sung
+                                </div>
+                                <div class="form-group col-12">
+                                    <div class="checkout-title">
+                                        Ghi chú đơn hàng (tuỳ chọn)
+                                    </div>
+                                    <textarea class="form-control" placeholder="Ghi chú về đơn hàng. VD: thời gian hay địa chỉ giao hàng chi tiết hơn." name="Note"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+                        <div class="primary-block">
+                            <div>
+                                <div class="PayRequired">
+                                    <div class="checkout-primary-title col-12">
+                                        Đơn hàng của bạn
+                                    </div>
+
+                                    <div class="checkout-product">
+                                        <div class="checkout-product-header d-flex justify-content-between">
+                                            <p>SẢN PHẨM</p>
+                                            <p>TẠM TÍNH</p>
+                                        </div>
+                                        @foreach (var item in cartItems)
+                                        {
+                                            decimal itemPrice = item.price ?? 0;
+                                            int itemQuantity = item.quantity ?? 1;
+                                            decimal itemTotalPrice = item.totalPrice ?? 0;
+                                            
+                                            <div class="checkout-product-values mt-2 d-flex justify-content-between">
+                                                <p class="checkout-product-name">
+                                                    @item.productName <span style="color: #999;">x @itemQuantity</span>
+                                                </p>
+                                                <p class="checkout-product-price" style="color: #a20401; font-weight: 600;">
+                                                    @itemTotalPrice.ToString("N0") UP
+                                                </p>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cart-total-item mt-2">
+                                <div class="cart-total-text">Tạm tính</div>
+                                <div class="cart-total-price" style="color: #a20401;">@subTotal.ToString("N0") UP</div>
+                            </div>
+                            @if (shippingFee > 0)
+                            {
+                                <div class="cart-total-item mt-2">
+                                    <div class="d-flex flex-column">
+                                        <div class="cart-total-text">Phí vận chuyển</div>
+                                        <span class="text-xs" style="color: gray; font-style: italic;">(Thanh toán bằng ví điểm tiêu dùng)</span>
+                                    </div>
+                                    <div class="cart-total-price">@shippingFee.ToString("N0")đ</div>
+                                </div>
+                            }
+                            @if (discount > 0)
+                            {
+                                <div class="cart-total-item mt-2">
+                                    <div class="cart-total-text">Giảm giá</div>
+                                    <div class="cart-total-price" style="color: #28a745;">-@discount.ToString("N0")đ</div>
+                                </div>
+                            }
+                            <div class="cart-total-item mt-3">
+                                <div class="cart-total-text" style="font-weight: 600;">Tổng thanh toán</div>
+                                <div class="cart-total-price primary-text font-bold2 text-lg">@totalAmount.ToString("N0") UP</div>
+                            </div>
+
+                            <div class="checkout-product-line"></div>
+
+                            <div class="form-check d-flex justify-content-start mb-2 mt-4" style="font-weight: 600;">
+                                <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3c">
+                                <label class="form-check-label text-xs" for="form2Example3" style="">
+                                    Tôi đã đọc và đồng ý với
+                                    <a class="main-login-link" style="color: var(--primary-color);" href="@Url.Action("Index", "Home")">điều khoản và điều kiện</a>
+                                    của website*
+                                </label>
+                            </div>
+                            <div class="centering justify-content-end mt-2">
+                                <button type="button" id="btnCheckoutDoiDiem" class="detail-buy-button primary-button">
+                                    THANH TOÁN
+                                </button>
+                            </div>
+
+                            <div class="d-flex justify-content-start mb-2 mt-3">
+                                <label class="form-check-label text-xs" for="form2Example3" style="">
+                                    Dữ liệu cá nhân của bạn sẽ được sử dụng để xứ lý đơn hàng, hỗ trợ trải nghiệm của bạn trên toàn bộ trang web, và cho các mục đích khác được mô tả tại
+                                    <a class="main-login-link" style="color: var(--primary-color); font-weight: 600;" href="@Url.Action("Index", "Home")">chính sách bảo mật thông tin</a>
+                                    của chúng tôi.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Không đủ điểm -->
+    <div class="modal fade" id="modalInsufficientBalance" tabindex="-1" aria-labelledby="modalInsufficientBalanceLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+            <div class="modal-content" style="border-radius: 12px; border: none;">
+                <div class="modal-body text-center" style="padding: 30px 20px;">
+                    <!-- Icon cảnh báo -->
+                    <div style="margin-bottom: 20px;">
+                        <i class="fa fa-exclamation-triangle" style="font-size: 48px; color: #f44336;"></i>
+                    </div>
+                    
+                    <!-- Thông báo -->
+                    <p style="font-size: 16px; font-weight: 600; color: #333; margin-bottom: 25px;">
+                        Điểm mua sắm không đủ để thanh toán
+                    </p>
+                    
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-center gap-3" style="gap: 15px;">
+                        <a href="@Url.Action("Deposit", "Account")" class="detail-buy-button primary-button" style="min-width: 140px; padding: 12px 20px; text-decoration: none;">
+                            Nạp điểm UP
+                        </a>
+                        <button type="button" class="detail-buy-button second-button" data-bs-dismiss="modal" style="min-width: 100px; padding: 12px 20px;">
+                            Thoát
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript xử lý checkout đổi điểm -->
+    <script>
+        $(document).ready(function() {
+            $('#btnCheckoutDoiDiem').on('click', function(e) {
+                e.preventDefault();
+                
+                // Validate checkbox điều khoản
+                if (!$('#form2Example3c').is(':checked')) {
+                    alert('Vui lòng đồng ý với điều khoản và điều kiện!');
+                    return;
+                }
+                
+                // Disable button to prevent double click
+                const btn = $(this);
+                btn.prop('disabled', true).text('Đang xử lý...');
+                
+                // Get form data
+                const formData = $('#formCheckout').serialize();
+                
+                // Submit via AJAX
+                $.ajax({
+                    url: '@Url.Action("ProcessCheckoutDoiDiem", "Order")',
+                    type: 'POST',
+                    data: formData,
+                    success: function(response) {
+                        if (response.success) {
+                            // Redirect to success page
+                            window.location.href = response.redirectUrl;
+                        } else if (response.insufficientBalance) {
+                            // Show insufficient balance modal
+                            $('#modalInsufficientBalance').modal('show');
+                            btn.prop('disabled', false).text('THANH TOÁN');
+                        } else {
+                            // Show error message
+                            alert(response.message || 'Có lỗi xảy ra. Vui lòng thử lại!');
+                            btn.prop('disabled', false).text('THANH TOÁN');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Checkout error:', error);
+                        alert('Có lỗi xảy ra. Vui lòng thử lại!');
+                        btn.prop('disabled', false).text('THANH TOÁN');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Modal 1: Thanh toán (QR Code) - Không dùng nữa cho doidiem -->
+    <div class="modal fade payment-modal" id="modalDoiDiemPayment" tabindex="-1" aria-labelledby="modalDoiDiemPaymentLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-dialog-centered" style="width: fit-content; max-width: fit-content;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thanh toán</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container p-0">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; height: 168px;">
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <th colspan="2" class="text-center">
+                                                    <h4 style="font-size: 18px;">Thông tin chuyển tiền</h4>
+                                                </th>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td><div class="mt-2"></div></td>
+                                                <td><div class=""></div></td>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td>Ngân hàng:</td>
+                                                <td class="d-flex justify-content-end copy-text" data-text="SACOMBANK">SACOMBANK &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td>Chi nhánh:</td>
+                                                <td class="d-flex justify-content-end copy-text" data-text="Ho Chi Minh">Ho Chi Minh &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td>Chủ tài khoản:</td>
+                                                <td class="d-flex justify-content-end copy-text" data-text="DAM TO UYEN">DAM TO UYEN &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td>Số tài khoản:</td>
+                                                <td class="d-flex justify-content-end">
+                                                    <b class="copy-text" data-text="060242421291">060242421291 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></b>
+                                                </td>
+                                            </tr>
+                                            <tr class="text-sm">
+                                                <td>Ghi chú:</td>
+                                                <td class="d-flex justify-content-end">
+                                                    <b style="color: #f74e4e;" class="copy-text" data-text="UN23700494">UN23700494 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></b>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 checkout-qr">
+                                <div class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2" style="text-align: center;">
+                                    <img src="~/Content/images/qr.png" style="width: 125px; max-width: 100%; margin-bottom: 10px; margin: auto; margin-bottom: 0; margin-top: 0;">
+                                    <div><b style="border-bottom: unset; font-size: 12px;">QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; height: 168px;">
+                                    <h3 class="title-name text-center text-lg">
+                                        <i class="fa fa-exclamation-triangle" style="color: orange;"></i>
+                                        <b>Lưu ý</b>
+                                    </h3>
+                                    <div class="gaps-1x"></div>
+                                    <ul class="content-note text-xs font-bold">
+                                        <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                                        <li><span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span></li>
+                                        <li><span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span></li>
+                                        <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                                        <li><span>- Số tiền hoàn của bạn sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                                        <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="@Url.Action("Confirm", "Order", new { type = "doidiem" })" type="button" class="detail-buy-button primary-button" style="max-width: 300px;">
+                        Tiếp tục&emsp;
+                        <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script src="~/Content/js/checkout-address.js"></script>
+<script>
+    $(document).ready(function() {
+        // ═══════════════════════════════════════════════════════════════
+        // CUSTOM VALIDATION MESSAGES IN VIETNAMESE
+        // ═══════════════════════════════════════════════════════════════
+        
+        // Custom validation message cho tất cả các input fields
+        var form = document.getElementById('formCheckout');
+        if (form) {
+            var inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            
+            inputs.forEach(function(input) {
+                input.addEventListener('invalid', function(e) {
+                    e.preventDefault();
+                    
+                    // Custom message cho từng loại validation
+                    if (input.validity.valueMissing) {
+                        input.setCustomValidity('Vui lòng nhập trường này');
+                    } else if (input.validity.typeMismatch) {
+                        if (input.type === 'email') {
+                            input.setCustomValidity('Vui lòng nhập đúng định dạng email');
+                        } else {
+                            input.setCustomValidity('Vui lòng nhập đúng định dạng');
+                        }
+                    } else if (input.validity.patternMismatch) {
+                        // Sử dụng title attribute làm message
+                        var customMsg = input.getAttribute('title');
+                        if (customMsg) {
+                            input.setCustomValidity(customMsg);
+                        } else {
+                            input.setCustomValidity('Vui lòng nhập đúng định dạng');
+                        }
+                    } else if (input.validity.tooShort) {
+                        input.setCustomValidity('Giá trị quá ngắn');
+                    } else if (input.validity.tooLong) {
+                        input.setCustomValidity('Giá trị quá dài');
+                    } else {
+                        input.setCustomValidity('Vui lòng kiểm tra lại thông tin');
+                    }
+                });
+                
+                // Reset custom validity khi user bắt đầu nhập
+                input.addEventListener('input', function() {
+                    input.setCustomValidity('');
+                });
+            });
+        }
+        
+        // ═══════════════════════════════════════════════════════════════
+        // NUMERIC INPUT VALIDATION (CHỈ CHO PHÉP NHẬP SỐ)
+        // ═══════════════════════════════════════════════════════════════
+        
+        // Chỉ cho phép nhập số cho trường SĐT và CCCD
+        $('input[name="PhoneNumber"], input[name="IdentityNumber"]').on('keypress', function(e) {
+            // Chỉ cho phép nhập số (0-9)
+            var charCode = (e.which) ? e.which : e.keyCode;
+            
+            // Allow: backspace, delete, tab, escape, enter
+            if (charCode == 46 || charCode == 8 || charCode == 9 || charCode == 27 || charCode == 13) {
+                return true;
+            }
+            
+            // Chặn tất cả ký tự không phải số (0-9)
+            if (charCode < 48 || charCode > 57) {
+                e.preventDefault();
+                return false;
+            }
+            
+            return true;
+        });
+        
+        // Chặn paste nội dung không phải số
+        $('input[name="PhoneNumber"], input[name="IdentityNumber"]').on('paste', function(e) {
+            var pastedData = e.originalEvent.clipboardData.getData('text');
+            
+            // Kiểm tra nếu paste không phải số
+            if (!/^\d+$/.test(pastedData)) {
+                e.preventDefault();
+                alert('Vui lòng chỉ nhập số');
+                return false;
+            }
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // IMAGE UPLOAD & CAMERA HANDLING
+        // ═══════════════════════════════════════════════════════════════
+        
+        let currentStream = null;
+        let currentTargetInput = null;
+        
+        // Button "Chọn ảnh" - Trigger file input
+        $('.btn-upload-file').on('click', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('target');
+            $('#' + targetId).click();
+        });
+        
+        // Button "Mở camera" - Open camera modal
+        $('.btn-open-camera').on('click', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('target');
+            var cameraType = $(this).data('camera-type'); // 'user' or 'environment'
+            
+            currentTargetInput = targetId;
+            openCamera(cameraType);
+        });
+        
+        // Handle file selection and preview
+        $('.inputImage').on('change', function() {
+            var file = this.files[0];
+            if (!file) return;
+            
+            // Validate file type
+            var allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Chỉ chấp nhận file ảnh (.jpg, .jpeg, .png, .gif)');
+                $(this).val('');
+                return;
+            }
+            
+            // Validate file size (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Kích thước file không được vượt quá 5MB');
+                $(this).val('');
+                return;
+            }
+            
+            // Show preview on button
+            var $button = $('button[data-target="' + $(this).attr('id') + '"]');
+            $button.css({
+                'background-color': '#d4edda',
+                'border-color': '#28a745'
+            });
+            $button.html('<i class="fa fa-check-circle" style="color: green;"></i> <p style="margin-left: 5px;">Đã chọn ảnh</p>');
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // CAMERA FUNCTIONS
+        // ═══════════════════════════════════════════════════════════════
+        
+        function openCamera(facingMode) {
+            // Reset UI
+            $('#cameraVideo').show();
+            $('#cameraPreview').hide();
+            $('#cameraError').hide();
+            $('#btnCapturePhoto').show();
+            $('#btnConfirmPhoto').hide();
+            $('#btnRetakePhoto').hide();
+            
+            // Open modal
+            $('#modalCamera').modal('show');
+            
+            // Access camera
+            var constraints = {
+                video: {
+                    facingMode: facingMode, // 'user' (front) or 'environment' (back)
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                }
+            };
+            
+            navigator.mediaDevices.getUserMedia(constraints)
+                .then(function(stream) {
+                    currentStream = stream;
+                    var video = document.getElementById('cameraVideo');
+                    video.srcObject = stream;
+                })
+                .catch(function(err) {
+                    console.error('Camera error:', err);
+                    $('#cameraError').show();
+                    $('#cameraErrorText').text('Không thể truy cập camera. Vui lòng cho phép quyền truy cập camera trong trình duyệt.');
+                    $('#btnCapturePhoto').hide();
+                });
+        }
+        
+        function stopCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+        }
+        
+        // Capture photo
+        $('#btnCapturePhoto').on('click', function() {
+            var video = document.getElementById('cameraVideo');
+            var canvas = document.getElementById('cameraCanvas');
+            var context = canvas.getContext('2d');
+            
+            // Set canvas size to video size
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // Draw video frame to canvas
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // Get image data
+            var imageDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            
+            // Show preview
+            $('#capturedImage').attr('src', imageDataUrl);
+            $('#cameraVideo').hide();
+            $('#cameraPreview').show();
+            
+            // Update buttons
+            $('#btnCapturePhoto').hide();
+            $('#btnConfirmPhoto').show();
+            $('#btnRetakePhoto').show();
+        });
+        
+        // Retake photo
+        $('#btnRetakePhoto').on('click', function() {
+            $('#cameraVideo').show();
+            $('#cameraPreview').hide();
+            $('#btnCapturePhoto').show();
+            $('#btnConfirmPhoto').hide();
+            $('#btnRetakePhoto').hide();
+        });
+        
+        // Confirm photo
+        $('#btnConfirmPhoto').on('click', function() {
+            var canvas = document.getElementById('cameraCanvas');
+            
+            // Convert canvas to Blob
+            canvas.toBlob(function(blob) {
+                // Create File object from Blob
+                var file = new File([blob], 'camera_' + Date.now() + '.jpg', { type: 'image/jpeg' });
+                
+                // Create DataTransfer to set file input
+                var dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                
+                // Set file to input
+                var input = document.getElementById(currentTargetInput);
+                input.files = dataTransfer.files;
+                
+                // Trigger change event
+                $(input).trigger('change');
+                
+                // Stop camera and close modal
+                stopCamera();
+                $('#modalCamera').modal('hide');
+            }, 'image/jpeg', 0.9);
+        });
+        
+        // Cancel camera
+        $('#btnCancelCamera, #btnCloseCamera').on('click', function() {
+            stopCamera();
+            $('#modalCamera').modal('hide');
+        });
+        
+        // Clean up when modal is hidden
+        $('#modalCamera').on('hidden.bs.modal', function() {
+            stopCamera();
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // EXISTING CODE
+        // ═══════════════════════════════════════════════════════════════
+        // Copy text functionality for modal
+        $('.copy-text').on('click', function() {
+            var textToCopy = $(this).attr('data-text');
+            
+            // Create temporary input
+            var $temp = $('<input>');
+            $('body').append($temp);
+            $temp.val(textToCopy).select();
+            document.execCommand('copy');
+            $temp.remove();
+            
+            // Show feedback
+            var originalHtml = $(this).html();
+            $(this).html('<i class="fa fa-check" style="color: green;"></i> Đã copy!');
+            
+            var self = this;
+            setTimeout(function() {
+                $(self).html(originalHtml);
+            }, 2000);
+        });
+        
+        // ═══════════════════════════════════════════════════════════════
+        // CHECKBOX "Tôi đồng ý với điều khoản hợp đồng" - CHỈ CHECK KHI NHẤN ĐỒNG Ý TRONG MODAL
+        // ═══════════════════════════════════════════════════════════════
+        
+        var isAgreedViaModal = false; // Flag để track xem đã nhấn "Đồng ý" trong modal chưa
+        
+        // Ngăn checkbox được tích trực tiếp - BẮT BUỘC phải mở modal
+        $('#checkAgree').on('click', function(e) {
+            var isChecked = $(this).prop('checked');
+            
+            // Nếu checkbox ĐANG được tích (từ unchecked → checked)
+            if (isChecked && !isAgreedViaModal) {
+                // Ngăn không cho tích
+                e.preventDefault();
+                $(this).prop('checked', false);
+                
+                // Bắt buộc mở modal
+                $('#modalTermsConditions').modal('show');
+                
+                return false;
+            }
+            
+            // Nếu checkbox ĐANG được bỏ tích (từ checked → unchecked) → cho phép và reset flag
+            if (!isChecked) {
+                isAgreedViaModal = false;
+            }
+        });
+        
+        // Khi click vào label cũng hiển thị modal (thay vì tích checkbox)
+        $('label[for="checkAgree"]').on('click', function(e) {
+            // Nếu checkbox chưa được tích
+            if (!$('#checkAgree').prop('checked')) {
+                e.preventDefault(); // Ngăn label tích checkbox
+                
+                // Hiển thị modal
+                $('#modalTermsConditions').modal('show');
+                
+                return false;
+            }
+        });
+        
+        // Chỉ khi nhấn nút "Đồng ý" trong modal thì mới cho phép tích checkbox
+        $('#btnAgreeTerms').on('click', function() {
+            // Đánh dấu đã đồng ý qua modal
+            isAgreedViaModal = true;
+            
+            // Tích checkbox
+            $('#checkAgree').prop('checked', true);
+            
+            // Đóng modal
+            $('#modalTermsConditions').modal('hide');
+            
+            // Scroll đến checkbox để user thấy đã tích
+            $('html, body').animate({
+                scrollTop: $('#checkAgree').offset().top - 150
+            }, 500);
+            
+            // Highlight checkbox để user chú ý
+            $('#checkAgree').parent().css('background-color', '#d4edda');
+            setTimeout(function() {
+                $('#checkAgree').parent().css('background-color', '');
+            }, 2000);
+        });
+    });
+</script>
+}

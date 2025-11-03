@@ -1,0 +1,185 @@
+﻿@{
+    ViewBag.Title = ViewBag.Title ?? "Sản phẩm";
+    string productType = ViewBag.ProductType ?? "tragop";
+    var products = ViewBag.Products as IEnumerable<dynamic> ?? new List<dynamic>();
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalProducts = ViewBag.TotalProducts ?? 0;
+}
+
+    <div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="breadcrumb-custom mb-2 mb-0-m" style="padding: 10px 12px;">
+                <div class="primary-block">
+                    <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    @if (productType == "tragop")
+                                    {
+                                        <text>Sản phẩm trả góp</text>
+                                    }
+                                    else if (productType == "doidiem")
+                                    {
+                                        <text>Sản phẩm đổi điểm</text>
+                                    }
+                                </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+                @Html.Partial("_CategoryFilterSidebar")
+
+            <!-- PRODUCTS LIST -->
+                <div class="col-lg-9">
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+                }
+
+                @if (products.Any())
+                {
+                    if (productType == "tragop")
+                    {
+                        <!-- TRẢ GÓP LAYOUT -->
+                    <div class="product-list-5">
+                            @foreach (var product in products)
+                            {
+                                decimal monthlyPayment = 0;
+                                decimal? salePrice = product.salePrice;
+                                decimal? regularPrice = product.price;
+                                
+                                // ✅ SỬ DỤNG monthlyPayment ĐÃ ĐƯỢC TÍNH SẴN TỪ BACKEND
+                                if (product.monthlyPayment != null && product.monthlyPayment > 0)
+                                {
+                                    monthlyPayment = Convert.ToDecimal(product.monthlyPayment);
+                                }
+                                else
+                                {
+                                    // ❌ Fallback: Tính toán tự động (nếu backend chưa tính)
+                                    bool isInstallment = product.isInstallment == true;
+                                    int? installmentMonths = product.installmentMonths;
+                                    
+                                    if (isInstallment && installmentMonths.HasValue && installmentMonths.Value > 0)
+                                    {
+                                        int minPercent = product.minDownPaymentPercent ?? 40;
+                                        decimal productPrice = salePrice ?? regularPrice ?? 0;
+                                        decimal downPayment = productPrice * minPercent / 100;
+                                        decimal remainingAmount = productPrice - downPayment;
+                                        monthlyPayment = remainingAmount / installmentMonths.Value;
+                                    }
+                                }
+
+                                <a href="@Url.Action("Details", "Product", new { id = product.productId, type = "tragop" })" class="product">
+                            <div class="product-img centering">
+                                        <img src="@(product.mainImage ?? "/Content/images/no-image.png")" alt="@product.productName" />
+                            </div>
+                            <div class="product-infor">
+                                        <div class="product-name">@product.productName</div>
+                                        <div class="product-price">
+                                            Trị giá: @((salePrice ?? regularPrice ?? 0).ToString("N0"))đ
+                                        </div>
+                                        @if (monthlyPayment > 0)
+                                        {
+                                <div class="product-title">Trả góp chỉ từ</div>
+                                <div class="product-price-ticket">
+                                                <span class="price">@monthlyPayment.ToString("N0")đ/tháng</span>
+                                </div>
+                                        }
+                                    <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                                </div>
+                            </a>
+                        }
+        </div>
+                    }
+                    else if (productType == "doidiem")
+                    {
+                        <!-- ĐỔI ĐIỂM LAYOUT -->
+                    <div class="product-list-doi-diem product-list-5">
+                            @foreach (var product in products)
+                            {
+                                // Use CORRECT camelCase to match Backend API
+                                int pointsPrice = product.pointsPrice ?? 0;                  // Backend: PointsPrice
+                                string productName = product.productName ?? "Sản phẩm";
+                                string shortDescription = product.shortDescription ?? "";
+                                string mainImage = product.mainImage ?? "/Content/images/no-image.png";
+                                int productId = product.productId ?? 0;
+
+                                <a href="@Url.Action("Details", "Product", new { id = productId, type = "doidiem" })" class="product">
+                            <div class="product-img centering">
+                                        <img src="@mainImage" alt="@productName" />
+                            </div>
+                            <div class="product-infor">
+                                <div class="product-stars d-flex justify-content-center my-3" style="gap: 4px; font-size: 20px;">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                    <i style="color: #ffcf06;" class="fa fa-star" aria-hidden="true"></i>
+                                            }
+                                </div>
+                                        <div class="product-name">@productName</div>
+                                <div class="product-name text-xs d-md-none" style="min-height: 30px !important;">
+                                            @shortDescription
+                                </div>
+                                <div class="product-price-ticket">
+                                            <span class="price" style="font-size: 18px;">@pointsPrice.ToString("N0") UP</span>
+                                    </div>
+                                    <div class="product-buy" style="border-color: gray; border-radius: 10px;">ĐỔI NGAY</div>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                }
+
+                    <!-- PAGINATION -->
+                    if (totalProducts > 20)
+                    {
+                        int totalPages = (int)Math.Ceiling((double)totalProducts / 20);
+                        
+                    <ul class="pagination">
+                            <li class="@(currentPage == 1 ? "disabled" : "")">
+                                <a href="@Url.Action("Index", new { type = productType, page = currentPage - 1 })" aria-label="Previous">
+                                    <span aria-hidden="true">«</span>
+                                </a>
+                        </li>
+                            
+                            @for (int i = 1; i <= totalPages; i++)
+                            {
+                                <li class="@(i == currentPage ? "active" : "")">
+                                    <a href="@Url.Action("Index", new { type = productType, page = i })">
+                                        @i @(i == currentPage ? Html.Raw("<span class=\"sr-only\">(current)</span>") : null)
+                                    </a>
+                        </li>
+                            }
+                            
+                            <li class="@(currentPage == totalPages ? "disabled" : "")">
+                                <a href="@Url.Action("Index", new { type = productType, page = currentPage + 1 })" aria-label="Next">
+                                    <span aria-hidden="true">»</span>
+                                </a>
+                        </li>
+                    </ul>
+                    }
+                }
+                
+                @if (!products.Any())
+                {
+                    <div class="primary-block p-5 text-center">
+                        <i class="fas fa-box-open fa-5x text-muted mb-3"></i>
+                        <h4>Chưa có sản phẩm</h4>
+                        <p class="text-muted">Không tìm thấy sản phẩm phù hợp</p>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">
+                            <i class="fas fa-home"></i> Về trang chủ
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Content/js/api-client.js"></script>
+    <script src="~/Content/js/product.js"></script>
+}

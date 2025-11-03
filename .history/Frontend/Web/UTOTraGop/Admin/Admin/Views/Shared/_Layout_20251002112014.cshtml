@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>@ViewBag.Title - Admin UTOTraGop</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- FontAwesome 6.1 -->
+    <link href="~/Content/css/fontawesome-6.1/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Animation Libraries -->
+    <link href="~/Content/css/animate.css" rel="stylesheet" />
+    
+    <!-- Custom Styles -->
+    <link href="~/Content/css/base.css" rel="stylesheet" />
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    <link href="~/Content/css/Site.css" rel="stylesheet" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="~/Content/images/unimarkfav.png">
+    
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <!-- Main Content -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+    
+    <!-- Scripts -->
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="~/Content/js/utils.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

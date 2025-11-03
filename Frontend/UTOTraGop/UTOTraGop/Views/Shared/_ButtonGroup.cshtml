@@ -1,0 +1,39 @@
+﻿<div id="button-group">
+    <button class="primary">
+        <i class="fa-solid fa-headset"></i>
+    </button>
+    <button class="button-group-item zalo" onclick="window.open('https://zalo.me/0123456789', '_blank')">
+        <img src="~/assets/images/icons/ic-zl.png" alt="Zalo" style="width: 30px; height: 30px; border-radius: 50%;">
+        <div class="button-group-item-info">
+            Nhắn tin Zalo
+        </div>
+    </button>
+    <button class="button-group-item phone" onclick="window.location.href='tel:0123456789'">
+        <i class="fa-solid fa-phone"></i>
+        <div class="button-group-item-info">
+            Gọi Hotline
+        </div>
+    </button>
+</div>
+
+<script>
+    // Toggle button group
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttonGroup = document.getElementById('button-group');
+        const primaryBtn = buttonGroup?.querySelector('button.primary');
+        
+        if (primaryBtn && buttonGroup) {
+            primaryBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                buttonGroup.classList.toggle('active');
+            });
+            
+            // Close on outside click
+            document.addEventListener('click', function(e) {
+                if (!buttonGroup.contains(e.target)) {
+                    buttonGroup.classList.remove('active');
+                }
+            });
+        }
+    });
+</script>

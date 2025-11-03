@@ -1,0 +1,764 @@
+﻿@{
+    ViewBag.Title = "Thông tin trả góp";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 mb-3 mb-m-0">
+                <div class="breadcrumb-custom primary-block">
+                    <div class="container">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item"><a href="">Thông tin trả góp</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-12">
+                <div class="primary-title tragop-title" style="color: black;">
+                    Thông tin trả góp
+                </div>
+            </div>
+            
+            @{
+                int? selectedInvoiceId = ViewBag.SelectedInvoiceId as int?;
+                dynamic invoice = ViewBag.Invoice;
+                var installmentsList = ViewBag.Installments as IEnumerable<dynamic>;
+                var invoiceGroups = ViewBag.InvoiceGroups as IEnumerable<dynamic>;
+                var firstGroup = invoiceGroups?.FirstOrDefault();
+                
+                // If specific invoice is selected, use its data
+                if (selectedInvoiceId.HasValue && invoice != null)
+                {
+                    // Data already loaded in ViewBag.Installments
+                }
+            }
+            
+            @if (selectedInvoiceId.HasValue)
+            {
+                <!-- Invoice đã được chọn từ Orders.cshtml -->
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        @{
+                            string invoiceCode = "";
+                            try
+                            {
+                                // Handle dynamic object from API
+                                if (invoice != null)
+                                {
+                                    // Try both camelCase and PascalCase
+                                    invoiceCode = invoice.invoiceCode ?? invoice.InvoiceCode ?? "N/A";
+                                }
+                            }
+                            catch
+                            {
+                                invoiceCode = "N/A";
+                            }
+                        }
+                        <strong>Đang thanh toán cho hóa đơn:</strong> @invoiceCode
+                    </div>
+                </div>
+            }
+            else
+            {
+                <!-- Chọn invoice từ danh sách -->
+            <div class="col-12">
+                <div class="form-group tragop-select">
+                    <div class="checkout-title">
+                        <i class="fa-solid fa-money-bill"></i>
+                        Chọn mã đơn hàng để trả góp
+                    </div>
+                        <select name="txtWallet" class="form-control" id="invoiceSelect" onchange="if(this.value) window.location.href='@Url.Action("InstallmentInfo", "Account")?invoiceId=' + this.value">
+                        <option value="">Chọn Mã đơn hàng</option>
+                        @if (invoiceGroups != null)
+                        {
+                            foreach (var group in invoiceGroups)
+                            {
+                                <option value="@group.InvoiceId" 
+                                        data-total="@group.TotalInstallments" 
+                                        data-monthly="@group.MonthlyPayment">
+                                    Invoice #@group.InvoiceId
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            }
+            
+            <div class="col-12">
+                <div class="primary-block my-3 m-m-0 p-2">
+                    <div class="primary-title tragop-title sub d-flex justify-content-center px-2">
+                        <p style="max-width: 850px;">
+                            Thông tin trả góp: <br> MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN
+                        </p>
+                    </div>
+                    
+                    <!-- SO KY TRA GOP -->
+                    <div class="col-12 mt-3">
+                        <div class="primary-text" style="padding-left: 10px; font-weight: 600;">
+                            Số kỳ trả góp:
+                        </div>
+                        <div class="alert alert-info mt-2" style="font-size: 13px;">
+                            <i class="fa-solid fa-info-circle"></i> 
+                            <strong>Hướng dẫn:</strong> Click vào các ô tháng để chọn số kỳ muốn thanh toán.
+                            <span style="color: #dc3545;">●</span> Đỏ = Đã thanh toán |
+                            <span style="color: #ffc107;">●</span> Vàng = Chờ thanh toán |
+                            <span style="color: #f8f9fa; text-shadow: 0 0 1px #000;">●</span> Trắng = Quá hạn |
+                            <span style="color: #28a745;">●</span> Xanh = Đã chọn
+                        </div>
+                    </div>
+                    
+                    <div class="phase-wrapper">
+                        <div class="row" id="installmentPhases">
+                            @if (selectedInvoiceId.HasValue && installmentsList != null)
+                            {
+                                // Hiển thị từ data của invoice cụ thể
+                                int phaseIndex = 0;
+                                foreach (var installment in installmentsList)
+                                {
+                                    phaseIndex++;
+                                    string phaseClass = "phase";
+                                    string dataStatus = "";
+                                    int installmentId = 0;
+                                    int installmentNumber = phaseIndex;
+                                    
+                                    try
+                                    {
+                                        installmentId = (int)(installment.installmentId ?? installment.InstallmentId ?? 0);
+                                        installmentNumber = (int)(installment.installmentNumber ?? installment.InstallmentNumber ?? phaseIndex);
+                                        string status = (installment.status ?? installment.Status ?? "").ToString().ToLower();
+                                        
+                                        if (status == "paid" || status == "1")
+                                        {
+                                            phaseClass += " done"; // Đỏ - Đã thanh toán
+                                            dataStatus = "paid";
+                                        }
+                                        else if (status == "overdue" || status == "2")
+                                        {
+                                            phaseClass += " over"; // Trắng - Quá hạn
+                                            dataStatus = "overdue";
+                                        }
+                                        else
+                                        {
+                                            phaseClass += " selected"; // Vàng - Chờ thanh toán
+                                            dataStatus = "pending";
+                                        }
+                                    }
+                                    catch { }
+                                    
+                                    <div class="col-lg-1 col-3">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="@phaseClass phase-item" 
+                                                 data-installment-id="@installmentId" 
+                                                 data-status="@dataStatus"
+                                                 data-number="@installmentNumber"
+                                                 style="cursor: @(dataStatus == "paid" ? "not-allowed" : "pointer")">
+                                                @installmentNumber.ToString("D2")
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else if (firstGroup != null && firstGroup.Installments != null)
+                            {
+                                foreach (var installment in firstGroup.Installments)
+                                {
+                                    string phaseClass = "phase";
+                                    string dataStatus = "";
+                                    
+                                    if (installment.Status == "Paid")
+                                    {
+                                        phaseClass += " done";
+                                        dataStatus = "paid";
+                                    }
+                                    else if (installment.Status == "Overdue")
+                                    {
+                                        phaseClass += " over";
+                                        dataStatus = "overdue";
+                                    }
+                                    else if (installment.Status == "Pending")
+                                    {
+                                        phaseClass += " selected";
+                                        dataStatus = "pending";
+                                    }
+                                    
+                                    <div class="col-lg-1 col-3">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="@phaseClass phase-item" 
+                                                 data-installment-id="@installment.InstallmentId" 
+                                                 data-status="@dataStatus"
+                                                 data-number="@installment.InstallmentNumber"
+                                                 style="cursor: @(dataStatus == "paid" ? "not-allowed" : "pointer")">
+                                                @installment.InstallmentNumber.ToString("D2")
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                for (int i = 1; i <= 12; i++)
+                                {
+                                    <div class="col-lg-1 col-3">
+                                        <div class="d-flex justify-content-center">
+                                            <div class="phase">@i.ToString("D2")</div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <!-- FORM -->
+                    @{
+                        decimal totalRemaining = 0;
+                        decimal monthlyPayment = 0;
+                        int pendingCount = 0;
+                        DateTime? nextDueDate = null;
+                        
+                        // Use selectedInvoiceId data if available
+                        if (selectedInvoiceId.HasValue && installmentsList != null)
+                        {
+                            foreach (var inst in installmentsList)
+                            {
+                                // Get status - handle dynamic type carefully
+                                string status = "";
+                                try { status = inst.status?.ToString() ?? ""; } catch { }
+                                
+                                if (status == "Pending" || status == "Overdue" || status == "0")
+                                {
+                                    decimal amount = 0;
+                                    try { amount = (decimal)(inst.amount ?? 0); } catch { }
+                                    
+                                    totalRemaining += amount;
+                                    monthlyPayment = amount; // Assuming same amount per installment
+                                    pendingCount++;
+                                    
+                                    if (nextDueDate == null)
+                                    {
+                                        try { nextDueDate = inst.dueDate; } catch { }
+                                    }
+                                }
+                            }
+                        }
+                        else if (firstGroup != null && firstGroup.Installments != null)
+                        {
+                            var installments = firstGroup.Installments as IEnumerable<dynamic>;
+                            monthlyPayment = firstGroup.MonthlyPayment;
+                            
+                            foreach (var inst in installments)
+                            {
+                                if (inst.Status == "Pending" || inst.Status == "Overdue")
+                                {
+                                    totalRemaining += inst.Amount ?? 0;
+                                    pendingCount++;
+                                    
+                                    if (nextDueDate == null && inst.DueDate != null)
+                                    {
+                                        nextDueDate = inst.DueDate;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
+                    <div class="row mx-4 m-m-2">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="checkout-title">
+                                    TỔNG TIỀN TRẢ SAU<span class="primary-text">*</span>
+                                </div>
+                                <input class="form-control" placeholder="TỔNG TIỀN TRẢ SAU" name="FullName" autocomplete="off" value="@totalRemaining.ToString("N0")" readonly>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="checkout-title">
+                                    SỐ TIỀN CẦN THANH TOÁN MỖI KỲ<span class="primary-text">*</span>
+                    </div>
+                                <input class="form-control" placeholder="SỐ TIỀN CẦN THANH TOÁN MỖI KỲ" name="FullName" autocomplete="off" value="@monthlyPayment.ToString("N0")" readonly>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="checkout-title">
+                                    SỐ LƯỢNG KỲ THANH TOÁN<span class="primary-text">*</span>
+                                </div>
+                                <div class="d-flex relative">
+                                    <input class="form-control" id="quantity-input" placeholder="SỐ LƯỢNG KỲ THANH TOÁN" name="InstallmentCount" type="number" step="1" value="1" min="1" max="@pendingCount">
+                                    <div class="input-arrows-wrapper d-flex flex-column">
+                                        <div class="input-arrows-icon align-items-start" id="increase-button">▲</div>
+                                        <div class="input-arrows-icon align-items-end" id="decrease-button">▼</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="checkout-title">
+                                    TỔNG TIỀN THANH TOÁN<span class="primary-text">*</span>
+                                </div>
+                                <input class="form-control" id="total-payment" placeholder="TỔNG TIỀN THANH TOÁN" name="TotalPayment" autocomplete="off" value="@monthlyPayment.ToString("N0")" readonly>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <div class="checkout-title">
+                                    NGÀY HẠN THANH TOÁN<span class="primary-text">*</span>
+                                </div>
+                                <input class="form-control" placeholder="NGÀY HẠN THANH TOÁN" name="DueDate" autocomplete="off" value="@(nextDueDate?.ToString("dd/MM/yyyy") ?? "")" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="col-12">
+                        <p class="primary-title mt-3">
+                            <span class="tragop-total-sub">TỔNG TIỀN CẦN THANH TOÁN:</span>
+                            <span class="tragop-total-value primary-text" id="display-total">@monthlyPayment.ToString("N0")đ</span>
+                        </p>
+
+                        <div class="form-check d-flex justify-content-center mb-2 mt-2">
+                            <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3c">
+                            <label class="form-check-label" for="form2Example3">
+                                Tôi đồng ý với tất cả <a class="main-login-link" href="">các điều khoản</a>.
+                            </label>
+                        </div>
+
+                        <div class="d-flex justify-content-center mb-3 mt-2">
+                            <button id="btn-pay-installment" class="detail-buy-button primary-button text-md" style="max-width: 400px;">
+                                Thanh toán
+                        </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Payment - Chuyển tiền -->
+<div class="modal quan-ly-don-hang-modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="width: fit-content; max-width: fit-content">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thông tin chuyển tiền</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <strong>Số dư không đủ!</strong><br>
+                    Số dư hiện tại: <span id="modal-current-balance">0đ</span><br>
+                    Số tiền cần: <span id="modal-required-amount">0đ</span><br>
+                    Thiếu: <span id="modal-shortfall">0đ</span>
+                </div>
+                <div class="container p-0">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; min-height: 168px">
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <th colspan="2" class="text-center">
+                                                <h4 style="font-size: 18px">Thông tin chuyển tiền</h4>
+                                            </th>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td><div class="mt-2"></div></td>
+                                            <td><div class=""></div></td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Ngân hàng:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="SACOMBANK">
+                                                <span id="modal-bank-name">SACOMBANK</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Chi nhánh:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="Ho Chi Minh">
+                                                <span id="modal-branch">Ho Chi Minh</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Chủ tài khoản:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="DAM TO UYEN">
+                                                <span id="modal-account-holder">DAM TO UYEN</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Số tài khoản:</td>
+                                            <td class="d-flex justify-content-end">
+                                                <b class="copy" data-text="060242421291">
+                                                    <span id="modal-account-number">060242421291</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Ghi chú:</td>
+                                            <td class="d-flex justify-content-end">
+                                                <b style="color: #f74e4e" class="copy" data-text="">
+                                                    <span id="modal-transfer-note">UN_INVOICE</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 checkout-qr">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2" style="text-align: center">
+                                <img src="~/Content/images/qr.png" style="width: 125px; max-width: 100%; margin-bottom: 10px; margin: auto; margin-bottom: 0; margin-top: 0;" />
+                                <div>
+                                    <b style="border-bottom: unset; font-size: 12px">QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; min-height: 168px">
+                                <h3 class="title-name text-center text-lg">
+                                    <i class="fa fa-exclamation-triangle" style="color: orange"></i>
+                                    <b>Lưu ý</b>
+                                </h3>
+                                <div class="gaps-1x"></div>
+                                <ul class="content-note text-xs font-bold">
+                                    <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                                    <li><span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span></li>
+                                    <li><span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span></li>
+                                    <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                                    <li><span>- Số tiền sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                                    <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <a href="@Url.Action("Finance", "Account")" class="btn btn-primary">
+                    Đi đến ví của tôi <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        /* CSS cho phase selection */
+        .phase-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .phase-item.selected-for-payment {
+            background: #28a745 !important; /* Xanh lá - Đã chọn để thanh toán */
+            color: white !important;
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4);
+        }
+        
+        .phase-item.done {
+            opacity: 0.6;
+        }
+        
+        .phase-item:not(.done):hover {
+            transform: scale(1.05);
+        }
+    </style>
+    
+    <script>
+        const monthlyPayment = @monthlyPayment;
+        const selectedInvoiceId = @(selectedInvoiceId.HasValue ? selectedInvoiceId.Value : 0);
+        let selectedPhases = []; // Danh sách số thứ tự các phase đã chọn
+
+        $(document).ready(function() {
+            // Copy functionality
+            $(document).on('click', '.copy', function() {
+                var text = $(this).attr('data-text');
+                if (!text) {
+                    text = $(this).find('span').text();
+                }
+                navigator.clipboard.writeText(text).then(function() {
+                    alert('Đã copy: ' + text);
+                }).catch(function(err) {
+                    console.error('Copy failed', err);
+                });
+            });
+
+            // Handle click on phase items
+            $('.phase-item').on('click', handlePhaseClick);
+            
+            // Update total payment when quantity changes
+            $('#quantity-input').on('input change', updateTotalPayment);
+
+            // Pay installment button click handler
+            $('#btn-pay-installment').on('click', handlePayInstallment);
+        });
+        
+        // Handle click on phase (month selection)
+        function handlePhaseClick(e) {
+            const $phase = $(e.currentTarget);
+            const status = $phase.data('status');
+            const number = parseInt($phase.data('number'));
+            
+            // Không cho phép click vào phase đã thanh toán
+            if (status === 'paid') {
+                return;
+            }
+            
+            // Toggle selection
+            if ($phase.hasClass('selected-for-payment')) {
+                // Bỏ chọn: xóa phase này và tất cả phase sau nó
+                removePhaseSelection(number);
+            } else {
+                // Chọn: chọn từ phase đầu tiên chưa thanh toán đến phase này
+                addPhaseSelection(number);
+            }
+            
+            updateSelectionUI();
+            updateQuantityFromSelection();
+        }
+        
+        // Thêm selection từ phase đầu tiên chưa thanh toán đến phase được click
+        function addPhaseSelection(clickedNumber) {
+            selectedPhases = [];
+            
+            // Tìm phase đầu tiên chưa thanh toán
+            let firstUnpaid = null;
+            $('.phase-item').each(function() {
+                const status = $(this).data('status');
+                const number = parseInt($(this).data('number'));
+                if (status !== 'paid' && (firstUnpaid === null || number < firstUnpaid)) {
+                    firstUnpaid = number;
+                }
+            });
+            
+            if (firstUnpaid === null) return;
+            
+            // Chọn tất cả phase từ firstUnpaid đến clickedNumber
+            $('.phase-item').each(function() {
+                const status = $(this).data('status');
+                const number = parseInt($(this).data('number'));
+                
+                if (status !== 'paid' && number >= firstUnpaid && number <= clickedNumber) {
+                    selectedPhases.push(number);
+                }
+            });
+            
+            selectedPhases.sort((a, b) => a - b);
+        }
+        
+        // Xóa selection từ phase được click trở đi
+        function removePhaseSelection(clickedNumber) {
+            selectedPhases = selectedPhases.filter(num => num < clickedNumber);
+        }
+        
+        // Cập nhật UI hiển thị selection
+        function updateSelectionUI() {
+            $('.phase-item').removeClass('selected-for-payment');
+            
+            selectedPhases.forEach(number => {
+                $(`.phase-item[data-number="${number}"]`).addClass('selected-for-payment');
+            });
+        }
+        
+        // Cập nhật số lượng trong input từ selection
+        function updateQuantityFromSelection() {
+            const count = selectedPhases.length;
+            $('#quantity-input').val(count || 1);
+            updateTotalPayment();
+        }
+
+        // Get the input element and the buttons
+        const input = document.getElementById('quantity-input');
+        const increaseButton = document.getElementById('increase-button');
+        const decreaseButton = document.getElementById('decrease-button');
+
+        // Function to increase the value
+        function increaseValue() {
+            const step = parseInt(input.getAttribute('step'), 10) || 1;
+            const max = parseInt(input.getAttribute('max'), 10) || 12;
+            const currentValue = parseInt(input.value, 10);
+            const newValue = Math.min(max, currentValue + step);
+            
+            // Update selection based on new value
+            updateSelectionFromQuantity(newValue);
+        }
+
+        // Function to decrease the value
+        function decreaseValue() {
+            const step = parseInt(input.getAttribute('step'), 10) || 1;
+            const currentValue = parseInt(input.value, 10);
+            const newValue = Math.max(1, currentValue - step);
+            
+            // Update selection based on new value
+            updateSelectionFromQuantity(newValue);
+        }
+        
+        // Update phase selection khi thay đổi số lượng bằng buttons/input
+        function updateSelectionFromQuantity(quantity) {
+            selectedPhases = [];
+            
+            // Lấy tất cả unpaid phases theo thứ tự
+            const unpaidPhases = [];
+            $('.phase-item').each(function() {
+                const status = $(this).data('status');
+                const number = parseInt($(this).data('number'));
+                if (status !== 'paid') {
+                    unpaidPhases.push(number);
+                }
+            });
+            
+            unpaidPhases.sort((a, b) => a - b);
+            
+            // Chọn N phase đầu tiên
+            selectedPhases = unpaidPhases.slice(0, quantity);
+            
+            updateSelectionUI();
+            $('#quantity-input').val(quantity);
+            updateTotalPayment();
+        }
+
+        // Add event listeners to the buttons
+        if (increaseButton) increaseButton.addEventListener('click', increaseValue);
+        if (decreaseButton) decreaseButton.addEventListener('click', decreaseValue);
+        
+        // Sync phase selection when input changes manually
+        $('#quantity-input').on('change', function() {
+            const quantity = parseInt($(this).val()) || 1;
+            updateSelectionFromQuantity(quantity);
+        });
+
+        // Update total payment display
+        function updateTotalPayment() {
+            const quantity = parseInt($('#quantity-input').val(), 10) || 1;
+            const total = monthlyPayment * quantity;
+            $('#total-payment').val(total.toLocaleString('vi-VN'));
+            $('#display-total').text(total.toLocaleString('vi-VN') + 'đ');
+        }
+
+        // Handle thanh toán trả sau (installment payment)
+        async function handlePayInstallment() {
+            if (!selectedInvoiceId) {
+                alert('Vui lòng chọn hóa đơn cần thanh toán.');
+                return;
+            }
+
+            const numberOfInstallments = parseInt($('#quantity-input').val(), 10) || 1;
+            const totalAmount = monthlyPayment * numberOfInstallments;
+
+            // Confirm
+            if (!confirm(`Bạn có chắc muốn thanh toán ${numberOfInstallments} kỳ trả góp?\n\nTổng số tiền: ${totalAmount.toLocaleString('vi-VN')}đ\n\nSố tiền sẽ được trừ từ ví của bạn.`)) {
+                return;
+            }
+
+            // Disable button
+            const $btn = $('#btn-pay-installment');
+            $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...');
+
+            try {
+                // Get token from localStorage
+                const token = localStorage.getItem('authToken');
+                if (!token) {
+                    alert('Vui lòng đăng nhập lại.');
+                    window.location.href = '@Url.Action("Login", "Account")';
+                    return;
+                }
+
+                const apiBaseUrl = 'http://localhost:32078';
+                const apiUrl = apiBaseUrl + '/Installment/PayMultiple';
+
+                console.log('===== PAY INSTALLMENT DEBUG =====');
+                console.log('Full API URL:', apiUrl);
+                console.log('Invoice ID:', selectedInvoiceId);
+                console.log('Number of Installments:', numberOfInstallments);
+
+                // Call API
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        InvoiceId: selectedInvoiceId,
+                        NumberOfInstallments: numberOfInstallments,
+                        WalletType: 0  // 0 = Ví tiền mặt
+                    })
+                });
+
+                console.log('Response Status:', response.status);
+                console.log('Response OK:', response.ok);
+
+                const data = await response.json();
+                console.log('Response Data:', data);
+                
+                // Hỗ trợ cả PascalCase (code mới) và lowercase (server cũ)
+                const status = data.Status ?? data.status;
+                const message = data.Message ?? data.message;
+                const result = data.Result ?? data.result;
+                
+                console.log('Parsed Status:', status);
+                console.log('Parsed Message:', message);
+
+                if (status === true) {
+                    alert(message);
+                    // Redirect to success page or reload
+                    window.location.href = '@Url.Action("InstallmentSuccess", "Account")';
+                } else if (message === 'INSUFFICIENT_BALANCE' && result) {
+                    // Số dư không đủ → Hiển thị modal chuyển tiền
+                    
+                    // Update modal content (hỗ trợ cả 2 format)
+                    const currentBalance = result.CurrentBalance ?? result.currentBalance ?? 0;
+                    const requiredAmount = result.RequiredAmount ?? result.requiredAmount ?? 0;
+                    const shortfall = result.Shortfall ?? result.shortfall ?? 0;
+                    const bankInfo = result.BankInfo ?? result.bankInfo;
+                    
+                    $('#modal-current-balance').text(currentBalance.toLocaleString('vi-VN') + 'đ');
+                    $('#modal-required-amount').text(requiredAmount.toLocaleString('vi-VN') + 'đ');
+                    $('#modal-shortfall').text(shortfall.toLocaleString('vi-VN') + 'đ');
+                    
+                    if (bankInfo) {
+                        $('#modal-bank-name').text(bankInfo.BankName ?? bankInfo.bankName ?? '');
+                        $('#modal-branch').text(bankInfo.Branch ?? bankInfo.branch ?? '');
+                        $('#modal-account-holder').text(bankInfo.AccountHolder ?? bankInfo.accountHolder ?? '');
+                        $('#modal-account-number').text(bankInfo.AccountNumber ?? bankInfo.accountNumber ?? '');
+                        $('#modal-transfer-note').text(bankInfo.TransferNote ?? bankInfo.transferNote ?? '');
+                        
+                        // Update data-text for copy functionality
+                        $('.copy[data-text]').each(function() {
+                            const text = $(this).find('span').text();
+                            $(this).attr('data-text', text);
+                        });
+                    }
+                    
+                    // Show modal
+                    $('#paymentModal').modal('show');
+                    
+                    // Re-enable button
+                    $btn.prop('disabled', false).html('Thanh toán');
+                } else {
+                    alert(message || 'Có lỗi xảy ra');
+                    // Re-enable button
+                    $btn.prop('disabled', false).html('Thanh toán');
+                }
+            } catch (error) {
+                console.error('===== LỖI THANH TOÁN TRẢ SAU =====');
+                console.error('Error Type:', error.name);
+                console.error('Error Message:', error.message);
+                console.error('Full Error:', error);
+                
+                alert('Có lỗi xảy ra khi thanh toán: ' + error.message);
+                // Re-enable button
+                $btn.prop('disabled', false).html('Thanh toán');
+            }
+        }
+    </script>
+}
+

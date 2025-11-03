@@ -1,0 +1,357 @@
+﻿@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-start align-items-start h-100">
+                    <div class="main-login-wrapper col-12 col-md-9 col-lg-6 col-xl-5" style="margin-top: 100px;">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center">
+                                <img src="~/Content/images/logo-white.png" class="img-fluid w-50 my-3" alt="">
+                                
+                                @* Error/Success messages from Controller *@
+                                @if (ViewBag.Error != null)
+                                {
+                                    <div class="alert alert-danger">@ViewBag.Error</div>
+                                }
+                                @if (TempData["SuccessMessage"] != null)
+                                {
+                                    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                                }
+                                
+                                @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "mx-1 mx-md-4 login", @id = "formRegister" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="text" 
+                                                   name="FullName" 
+                                                   id="FullName"
+                                                   class="form-control text-start" 
+                                                   placeholder="Họ và Tên" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   minlength="3"
+                                                   data-msg-required="Vui lòng nhập họ và tên"
+                                                   data-msg-minlength="Họ và tên phải có ít nhất 3 ký tự" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="text" 
+                                                   name="UserName" 
+                                                   id="UserName"
+                                                   class="form-control text-start" 
+                                                   placeholder="Tên đăng nhập" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   minlength="4"
+                                                   data-msg-required="Vui lòng nhập tên đăng nhập"
+                                                   data-msg-minlength="Tên đăng nhập phải có ít nhất 4 ký tự" />
+                                            <span class="text-danger field-validation-error" data-valmsg-for="UserName"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="password" 
+                                                   name="Password" 
+                                                   id="Password"
+                                                   class="form-control text-start" 
+                                                   placeholder="Mật khẩu" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   minlength="6"
+                                                   data-msg-required="Vui lòng nhập mật khẩu"
+                                                   data-msg-minlength="Mật khẩu phải có ít nhất 6 ký tự" />
+                                            <span class="text-danger field-validation-error" data-valmsg-for="Password"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-key fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="password" 
+                                                   name="ConfirmPassword" 
+                                                   id="ConfirmPassword"
+                                                   class="form-control text-start" 
+                                                   placeholder="Xác nhận mật khẩu" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   data-msg-required="Vui lòng xác nhận mật khẩu"
+                                                   data-msg-equalto="Mật khẩu xác nhận không khớp" />
+                                            <span class="text-danger field-validation-error" data-valmsg-for="ConfirmPassword"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-envelope fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="email" 
+                                                   name="Email" 
+                                                   id="Email"
+                                                   class="form-control text-start" 
+                                                   placeholder="Email" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   data-msg-required="Vui lòng nhập email"
+                                                   data-msg-email="Email không đúng định dạng" />
+                                            <span class="text-danger field-validation-error" data-valmsg-for="Email"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-phone fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="tel" 
+                                                   name="PhoneNumber" 
+                                                   id="PhoneNumber"
+                                                   class="form-control text-start" 
+                                                   placeholder="Số điện thoại" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   required 
+                                                   minlength="10"
+                                                   maxlength="10"
+                                                   data-msg-required="Vui lòng nhập số điện thoại"
+                                                   data-msg-minlength="Số điện thoại phải có 10 số"
+                                                   data-msg-maxlength="Số điện thoại phải có 10 số" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="text" 
+                                                   name="Sponsor" 
+                                                   id="Sponsor"
+                                                   class="form-control text-start" 
+                                                   placeholder="Người giới thiệu (tùy chọn)" 
+                                                   style="text-align: left !important; padding-left: 15px !important;" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-check d-flex justify-content-start align-items-start mb-3" style="text-align: left;">
+                                        <input class="form-check-input me-2" 
+                                               type="checkbox" 
+                                               id="AgreeTerms" 
+                                               name="AgreeTerms"
+                                               required
+                                               style="margin-top: 4px;"
+                                               data-msg-required="Bạn phải đồng ý với điều khoản để tiếp tục">
+                                        <label class="form-check-label" for="AgreeTerms" style="text-align: left; line-height: 1.5;">
+                                            Đồng ý với <a class="main-login-link" href="@Url.Action("Policy", "Home")" target="_blank">Điều khoản sử dụng và chính sách bảo mật</a>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-center mb-3">
+                                        <label class="form-check-label">
+                                            Đã có tài khoản? <a class="main-login-link" href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+                                        <button type="submit" class="btn btn-gradient-modal-login w-100">ĐĂNG KÝ</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Styles {
+    <style>
+        /* NGĂN FOOTER ĐÈ LÊN FORM */
+        .main-login {
+            padding-bottom: 220px;
+            min-height: 100vh;
+        }
+        
+        .main-login .container {
+            padding-bottom: 80px;
+        }
+        
+        /* TĂNG KHOẢNG CÁCH giữa icon và input */
+        .main-login .form-input-custom .fa {
+            margin-right: 15px !important;
+        }
+        
+        /* CĂN LỀ TRÁI cho tất cả input - QUAN TRỌNG */
+        .main-login .form-input-custom input.form-control,
+        .main-login input.form-control,
+        .card-bg-form input.form-control {
+            text-align: left !important;
+            padding-left: 15px !important;
+            direction: ltr !important;
+        }
+        
+        /* Placeholder căn trái */
+        .main-login .form-input-custom input.form-control::placeholder,
+        .main-login input.form-control::placeholder,
+        .card-bg-form input.form-control::placeholder {
+            text-align: left !important;
+        }
+        
+        /* Validation error message căn trái */
+        .field-validation-error,
+        .text-danger.small,
+        .error {
+            text-align: left !important;
+            display: block !important;
+            width: 100% !important;
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+        }
+        
+        /* Checkbox label căn trái */
+        .form-check {
+            text-align: left !important;
+        }
+        
+        .form-check-label {
+            text-align: left !important;
+            padding-left: 5px !important;
+        }
+        
+        /* Form outline căn trái */
+        .form-outline {
+            text-align: left !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/Content/js/jquery.validate.min.js"></script>
+    <script src="~/Content/js/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Custom validation method for Vietnamese phone number
+            $.validator.addMethod("vnphone", function(value, element) {
+                return this.optional(element) || /^(0[3|5|7|8|9])+([0-9]{8})$/.test(value);
+            }, "Số điện thoại không hợp lệ (10 số, bắt đầu bằng 03, 05, 07, 08, 09)");
+
+            // Custom validation messages in Vietnamese
+            $.validator.messages = {
+                required: "Vui lòng nhập thông tin này",
+                email: "Email không đúng định dạng",
+                minlength: $.validator.format("Vui lòng nhập ít nhất {0} ký tự"),
+                maxlength: $.validator.format("Vui lòng nhập tối đa {0} ký tự"),
+                equalTo: "Mật khẩu xác nhận không khớp"
+            };
+
+            // Custom validation method for username
+            $.validator.addMethod("username", function(value, element) {
+                return this.optional(element) || /^[a-zA-Z0-9_]+$/.test(value);
+            }, "Tên đăng nhập chỉ được chứa chữ, số và dấu gạch dưới");
+
+            // Initialize validation
+            $("#formRegister").validate({
+                rules: {
+                    FullName: {
+                        required: true,
+                        minlength: 3
+                    },
+                    UserName: {
+                        required: true,
+                        minlength: 4,
+                        username: true
+                    },
+                    Password: {
+                        required: true,
+                        minlength: 6
+                    },
+                    ConfirmPassword: {
+                        required: true,
+                        equalTo: "#Password"
+                    },
+                    Email: {
+                        required: true,
+                        email: true
+                    },
+                    PhoneNumber: {
+                        required: true,
+                        vnphone: true,
+                        minlength: 10,
+                        maxlength: 10
+                    },
+                    AgreeTerms: {
+                        required: true
+                    }
+                },
+                messages: {
+                    FullName: {
+                        required: "Vui lòng nhập họ và tên",
+                        minlength: "Họ và tên phải có ít nhất 3 ký tự"
+                    },
+                    UserName: {
+                        required: "Vui lòng nhập tên đăng nhập",
+                        minlength: "Tên đăng nhập phải có ít nhất 4 ký tự",
+                        username: "Tên đăng nhập chỉ được chứa chữ, số và dấu gạch dưới"
+                    },
+                    Password: {
+                        required: "Vui lòng nhập mật khẩu",
+                        minlength: "Mật khẩu phải có ít nhất 6 ký tự"
+                    },
+                    ConfirmPassword: {
+                        required: "Vui lòng xác nhận mật khẩu",
+                        equalTo: "Mật khẩu xác nhận không khớp"
+                    },
+                    Email: {
+                        required: "Vui lòng nhập email",
+                        email: "Email không đúng định dạng"
+                    },
+                    PhoneNumber: {
+                        required: "Vui lòng nhập số điện thoại",
+                        vnphone: "Số điện thoại không hợp lệ (10 số, bắt đầu bằng 03, 05, 07, 08, 09)",
+                        minlength: "Số điện thoại phải có 10 số",
+                        maxlength: "Số điện thoại phải có 10 số"
+                    },
+                    AgreeTerms: {
+                        required: "Bạn phải đồng ý với điều khoản để tiếp tục"
+                    }
+                },
+                errorPlacement: function(error, element) {
+                    // Display error below the input field
+                    error.addClass('text-danger small d-block text-start mt-1');
+                    error.insertAfter(element);
+                },
+                highlight: function(element) {
+                    $(element).addClass('is-invalid');
+                },
+                unhighlight: function(element) {
+                    $(element).removeClass('is-invalid');
+                },
+                submitHandler: function(form) {
+                    // Add loading state to button
+                    var $btn = $(form).find('button[type="submit"]');
+                    var originalText = $btn.html();
+                    $btn.html('<i class="fas fa-spinner fa-spin"></i> Đang xử lý...').prop('disabled', true);
+                    
+                    // Submit the form
+                    form.submit();
+                }
+            });
+
+            // Real-time validation for password match
+            $('#ConfirmPassword').on('keyup', function() {
+                if ($(this).val() !== $('#Password').val()) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+        });
+    </script>
+}

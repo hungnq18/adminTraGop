@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/scripts/jquery-3.1.1.min.js"></script>
+
+    <link rel="stylesheet" href="./assets/styles/tailwind-base.css" />
+    <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/styles/base.css" />
+    <link rel="stylesheet" href="./assets/styles/main.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <link rel="icon" href="./assets/images/unimarkfav.png" />
+
+    <title>Uni Mark</title>
+  </head>
+  <body>
+    <header id="header" class="header hidden-m-t"></header>
+    <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+
+    <div id="button-group"></div>
+
+<div id="loading">
+      <div style="width: 100px; height: 100px; position: absolute; top: calc(50% - 50px); left: calc(50% - 50px)">
+        <img class="loading-logo" src="./assets/images/logo-white-min-2.png" alt="" />
+      </div>
+    </div>
+
+    <div class="main-content hiden-scroll-bar">
+      <div class="checkout">
+        <div class="container">
+          <form class="row" id="formCheckout" method="post">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-7">
+              <div class="primary-block mb-3">
+                <div class="checkout-title"><i class="fa-solid fa-truck-fast"></i> Đơn vị vận chuyển</div>
+                <div class="form-group">
+                  <select
+                    class="form-control"
+                    name="Logistic"
+                    onchange="window.location.href = '/invoice/checkout/?logistic=' + $(this).val()"
+                  >
+                    <option value="">Chọn đơn vị vận chuyển</option>
+                    <option value="best_express">BEST Express</option>
+                    <option value="ninja_van">Ninja Van Express</option>
+                  </select>
+                </div>
+                <div class="checkout-title"><i class="fa-solid fa-user"></i> Thông tin người nhận</div>
+                <div class="form-group">
+                  <input
+                    class="form-control"
+                    placeholder="Họ tên"
+                    name="FullName"
+                    autocomplete="off"
+                    value="Phạm Bảo Hưng"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <div class="checkout-title mt-2"><i class="fa-solid fa-phone"></i> Số điện thoại</div>
+                  <input
+                    class="form-control"
+                    placeholder="Số điện thoại"
+                    name="PhoneNumber"
+                    autocomplete="off"
+                    value="0585806595"
+                  />
+                </div>
+                <div class="checkout-title"><i class="fa-solid fa-house"></i> Địa chỉ nhận hàng</div>
+                <div class="listReceiveAddress">
+                  <ul style="list-style: none; padding: 0; margin: 8px 0">
+                    <li style="padding-left: 10px" class="itemReceiveaddress" city="Thành phố Hồ Chí Minh">
+                      96 duong 11, Phường Cát Lái, Quận 2, Thành phố Hồ Chí Minh
+                      <div>
+                        <a
+                          class="price"
+                          data-bs-toggle="modal"
+                          data-bs-target="#changeAddress"
+                          style="cursor: pointer; margin-top: 10px"
+                          >Thay đổi địa chỉ</a
+                        >
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="form-group">
+                  <textarea class="form-control" placeholder="Ghi chú" name="Note"></textarea>
+                </div>
+
+                <div class="checkout-title"><i class="fa-solid fa-box-archive"></i> Phương thức nhận hàng</div>
+                <div class="form-group">
+                  <select name="txtDeliveryMethod" class="form-control" onchange="changeDeliveryMethod($(this).val())">
+                    <option value="0" selected="">Giao hàng tận nơi</option>
+                    <option value="1">Nhận hàng tại công ty</option>
+                  </select>
+                </div>
+                <div class="checkout-title"><i class="fa-solid fa-barcode"></i>Thông tin thanh toán</div>
+                <div class="form-group">
+                  <select name="txtPaymentMethod" class="form-control">
+                    <option value="0">Thanh toán qua ví</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+              <div class="primary-block">
+                <div>
+                  <div class="PayRequired">
+                    <div class="form-group">
+                      <div class="checkout-title"><i class="fa-solid fa-wallet"></i>Chọn ví</div>
+
+                      <select name="txtWallet" class="form-control">
+                        <option value="">Chọn ví thanh toán</option>
+                        <option value="0" balance="0">UPAY</option>
+                        <option value="1" balance="0">Mua hàng</option>
+                      </select>
+                    </div>
+                    <div class="detail-ticket-item detail-ticket-item--amount align-items-center mt-4">
+                      <div class="detail-ticket-title" style="flex: 1">
+                        <div class="checkout-title"><i class="fa-solid fa-money-bill"></i>Số dư</div>
+                      </div>
+                      <div class="detail-ticket-price price">110,000,000đ</div>
+                      <div class="d-flex justify-content-end">
+                        <button
+                          style="padding: 2px 10px"
+                          class="primary-button btn-xs"
+                          data-bs-toggle="modal"
+                          data-bs-target="#modalDeposit"
+                          type="button"
+                        >
+                          Nạp tiền
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="form-group mt-2">
+                      <div class="detail-ticket-item mt-2">
+                        <div class="checkout-title"><i class="fa-solid fa-lock"></i>Mật khẩu cấp 2</div>
+                        <a target="_blank" href=" /account/security" langkey="setting">
+                          <span class="price"> Setting </span>
+                        </a>
+                      </div>
+
+                      <input class="form-control" name="txtPass2" type="password" />
+                    </div>
+                  </div>
+                </div>
+                <div class="checkout-title"><i class="fa-solid fa-money-check-dollar"></i>Tổng tiền</div>
+                <div class="cart-total-item">
+                  <div class="cart-total-text">Tạm tính</div>
+                  <div class="cart-total-price">95,500,000đ</div>
+                </div>
+                <div class="cart-total-item">
+                  <div class="cart-total-text">Phí vận chuyển</div>
+                  <div class="cart-total-ship cart-total-price">28,000đ</div>
+                </div>
+                <div class="cart-total-item">
+                  <div class="cart-total-text">Tạm tính</div>
+                  <div class="cart-total-ship price cart-total-price">95,528,000đ</div>
+                </div>
+                <div class="cart-total-voucher">
+                  <div style="border: 1px solid red; padding: 5px; border-radius: 5px; text-align: center">
+                    Giảm
+                    <b>
+                      <span class="price"> 1,000,000 đ </span>
+                    </b>
+                    trừ vào ví <b>VOUCHER</b>
+                  </div>
+                </div>
+                <div class="cart-total-item cart-total-item--final">
+                  <div class="cart-total-final">Tổng Thanh toán</div>
+                  <div class="cart-total-final-price price cart-total-price">94,528,000 đ</div>
+                </div>
+                <div class="centering justify-content-end mt-2">
+                  <a href="/invoice/checkout?area=voucher" class="detail-buy-button primary-button"> THANH TOÁN </a>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/scripts/utils.js"></script>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+﻿@{
+    ViewBag.Title = "Quản lý tài chính";
+}
+
+<div class="main-content hiden-scroll-bar" style="padding-top: 40px;">
+    <div class="container quanlytaichinh pb-4" style="min-height: 49vh;">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-custom mb-2 mb-0-m" style="padding: 10px 12px;">
+                    <div class="primary-block">
+                        <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                                <li class="breadcrumb-item"><a href="">Quản lý tài chính</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            
+            @{
+                var balances = ViewBag.Balance as System.Collections.IEnumerable;
+                
+                decimal cashBalance = 0;
+                decimal pointsBalance = 0;
+                decimal commissionBalance = 0;
+                
+                if (balances != null)
+                {
+                    foreach (dynamic bal in balances)
+                    {
+                        // Backend Enum_WalletType: 0=ViTienMat, 1=ViMuaHang, 2=ViDiem
+                        // Backend trả về property "id" chứ không phải "walletType"
+                        if (bal.id == 0)  // Ví tiền mặt (VNĐ)
+                        {
+                            cashBalance = bal.balance ?? 0;
+                        }
+                        else if (bal.id == 1)  // Ví mua hàng (UP - Points)
+                        {
+                            pointsBalance = bal.balance ?? 0;
+                        }
+                        else if (bal.id == 2)  // Ví điểm (Commission)
+                        {
+                            commissionBalance = bal.balance ?? 0;
+                        }
+                    }
+                }
+            }
+            
+            <div class="col-12">
+                <div class="product-list-doi-diem product-list-5 product-list-m-1">
+                    <div class="card card-block card-stretch card-height rtl-mode" style="border-color: rgba(128, 128, 128, 0.193); border-radius: 10px;">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1" style="font-size: 14px !important;">
+                                <div class="card-icon sm">
+                                    <i class="fa-solid fa-money-bill-wave primary-text" style="font-size: 12px !important;"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase; font-size: 16px !important;">ĐIỂM TIÊU DÙNG</h3>
+                            </div>
+                            <h4 class="card-value">@cashBalance.ToString("N0")đ</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-block card-stretch card-height rtl-mode" style="border-color: rgba(128, 128, 128, 0.193); border-radius: 10px;">
+                        <div class="card-body">
+                            <div class="top-block d-flex align-items-center justify-content-start mb-3 gap-1" style="font-size: 14px !important;">
+                                <div class="card-icon sm">
+                                    <i class="fa-solid fa-wallet primary-text" style="font-size: 12px !important;"></i>
+                                </div>
+                                <h3 class="card-title primary-text mb-0" style="text-transform: uppercase; font-size: 16px !important;">ĐIỂM MUA SẮM</h3>
+                            </div>
+                            <h4 class="card-value">@pointsBalance.ToString("N0") UP</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <!-- MENU -->
+                <ul class="reverse-cc block-control display-flex justify-space-between mt-2 m-m-0" style="padding: 0; list-style: none; margin: 0;">
+                    <li class="history-mobi">
+                        <ul class="tab-wallet nav nav-tabs tab-control" style="border: 2px solid var(--color1); border-radius: 5px 5px 0 0; border-bottom: 0; background: #fff;">
+                            <li class="">
+                                <a href="#menu1" data-bs-toggle="tab" class="w-100 text-center"><i class="las la-history"></i> <span>Lịch sử giao dịch</span></a>
+                            </li>
+                            <li class="active">
+                                <a href="#menu2" data-bs-toggle="tab" class="deposit-tab w-100 text-center active"><i class="las la-download"></i> <span>Nạp tiền từ ngân hàng</span></a>
+                            </li>
+                            <li class="">
+                                <a href="#menu3" data-bs-toggle="tab" class="w-100 text-center"><i class="las la-upload"></i> <span>Rút tiền</span></a>
+                            </li>
+                            <li>
+                                <a href="#menu4" data-bs-toggle="tab" class="w-100 text-center"><i class="la la-exchange"></i> <span>Chuyển đổi điểm mua sắm</span></a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="box-search-table-transaction">
+                        <form style="display: flex;">
+                            <input class="form-control" name="key" placeholder="Tìm kiếm" autocomplete="off" />
+                            <button class="btn primary-bg button" type="submit"><i class="fa fa-search text-white"></i></button>
+                        </form>
+                    </li>
+                </ul>
+                
+                <!-- CONTENT -->
+                <div class="tab-content" style="border: 2px solid var(--color1); border-radius: 0 0 5px 5px; background: #fff;">
+                    <!-- HISTORY -->
+                    <div class="tab-pane fade" id="menu1">
+                        <div class="card" style="overflow-x: auto;">
+                            <table class="table history-table">
+                                <thead>
+                                    <tr class="data-item data-head">
+                                        <th class="data-col">Thời gian</th>
+                                        <th class="data-col">Mã</th>
+                                        <th class="data-col">Người gửi / Người nhận</th>
+                                        <th class="data-col text-right"><span>Số tiền</span> &nbsp;</th>
+                                        <th class="data-col">Ví</th>
+                                        <th class="data-col text-center">Trạng thái</th>
+                                        <th class="data-col">Loại</th>
+                                        <th class="data-col">Chi tiết</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var transactions = ViewBag.Transactions as IEnumerable<dynamic>;
+                                        
+                                        if (transactions != null && transactions.Any())
+                                        {
+                                            foreach (var trans in transactions)
+                                            {
+                                                <tr>
+                                                    <td>@(trans.DateCreate?.ToString("dd/MM/yyyy HH:mm") ?? "")</td>
+                                                    <td>@(trans.Code ?? "")</td>
+                                                    <td>@(trans.UserIdIncurred ?? "")</td>
+                                                    <td class="text-right">@((trans.Amount ?? 0).ToString("N0")) đ</td>
+                                                    <td>@(trans.WalletType == 0 ? "Điểm tiêu dùng" : trans.WalletType == 1 ? "Điểm mua sắm" : "Khác")</td>
+                                                    <td class="text-center">
+                                                        <span class="badge @(trans.Status == true ? "bg-success" : "bg-warning")">
+                                                            @(trans.Status == true ? "Thành công" : "Chờ duyệt")
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        @if (trans.TransactionType == 0)
+                                                        {
+                                                            <text>Nạp tiền</text>
+                                                        }
+                                                        else if (trans.TransactionType == 1)
+                                                        {
+                                                            <text>Rút tiền</text>
+                                                        }
+                                                        else if (trans.TransactionType == 2)
+                                                        {
+                                                            <text>Chuyển tiền</text>
+                                                        }
+                                                        else
+                                                        {
+                                                            <text>Khác</text>
+                                                        }
+                                                    </td>
+                                                    <td>@(trans.Note ?? "")</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="10" class="text-center">Chưa có dữ liệu</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div></div>
+                    </div>
+
+                    <!-- DEPOSIT -->
+                    <div class="tab-pane fade active show" id="menu2">
+                        <div class="tab-content" style="border: 2px solid var(--color1); border-radius: 0 0 5px 5px;">
+                            <div class="tab-pane fade active show mt-2" id="bankingDeposit">
+                                <div class="row">
+                                    <div class="col-lg-4">
+                                        <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto;">
+                                            <table>
+                                                <tbody>
+                                                    <tr>
+                                                        <th colspan="2" class="text-center">
+                                                            <h4 style="font-size: 18px;">Thông tin chuyển tiền</h4>
+                                                        </th>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td><div class="mt-2"></div></td>
+                                                        <td><div class=""></div></td>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td>Ngân hàng:</td>
+                                                        <td class="d-flex justify-content-end copy" text="SACOMBANK">SACOMBANK &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td>Chi nhánh:</td>
+                                                        <td class="d-flex justify-content-end copy" text="Ho Chi Minh">Ho Chi Minh &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td>Chủ tài khoản:</td>
+                                                        <td class="d-flex justify-content-end copy" text="DAM TO UYEN">DAM TO UYEN &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></td>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td>Số tài khoản:</td>
+                                                        <td class="d-flex justify-content-end">
+                                                            <b class="copy" text="060242421291">060242421291 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></b>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="text-sm">
+                                                        <td>Ghi chú:</td>
+                                                        <td class="d-flex justify-content-end">
+                                                            <b style="color: #f74e4e;" class="copy" text="UN23700494">UN23700494 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i></b>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 checkout-qr">
+                                        <div class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2" style="text-align: center;">
+                                            <img src="~/Content/images/qr.png" style="width: 125px; max-width: 100%; margin-bottom: 10px; margin: auto; margin-bottom: 0; margin-top: 0;">
+                                            <div><b style="border-bottom: unset; font-size: 12px;">QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto;">
+                                            <h3 class="title-name text-center text-lg">
+                                                <i class="fa fa-exclamation-triangle" style="color: orange;"></i>
+                                                <b>Lưu ý</b>
+                                            </h3>
+                                            <div class="gaps-1x"></div>
+                                            <ul class="content-note text-xs font-bold">
+                                                <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                                                <li><span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span></li>
+                                                <li><span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span></li>
+                                                <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                                                <li><span>- Số tiền hoàn của bạn sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                                                <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WITHDRAW -->
+                    <div class="tab-pane fade" id="menu3">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4 mt-2">
+                                <form method="post" id="formWithdraw">
+                                    @Html.AntiForgeryToken()
+                                    <div class="form-group col-12">
+                                        <div class="d-flex justify-content-between text-xs">
+                                            <div class="checkout-title mt-0">Chọn ngân hàng:<span class="primary-text">*</span></div>
+                                            <div class="d-flex align-items-center gap-1" style="color: #084298;">
+                                                <i class="fa-solid fa-plus"></i>
+                                                Thêm ngân hàng
+                                            </div>
+                                        </div>
+                                        <select class="form-control" name="BankName">
+                                            <option value="">SACOMBANK &nbsp;</option>
+                                            <option value="MB BANK">MB BANK</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <div class="checkout-title">Chi nhánh<span class="primary-text">*</span></div>
+                                        <input class="form-control" placeholder="Chi nhánh" name="BranchName" autocomplete="off" value="">
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <div class="checkout-title">Tên chủ tài khoản<span class="primary-text">*</span></div>
+                                        <input class="form-control" placeholder="Tên chủ tài khoản" name="AccountHolder" autocomplete="off" value="">
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <div class="checkout-title">Số tài khoản<span class="primary-text">*</span></div>
+                                        <input class="form-control" placeholder="Số tài khoản" name="AccountNumber" autocomplete="off" value="">
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <div class="checkout-title">Số tiền<span class="primary-text">*</span></div>
+                                        <input class="form-control" placeholder="Số tiền" name="Amount" autocomplete="off" value="">
+                                    </div>
+
+                                    <div class="gaps-1x"></div>
+                                    <div class="form-group">
+                                        <div style="background: #fff3cd; border: 1px solid #ffecb5; padding: 10px; border-radius: 5px; margin: 10px 0 20px;">
+                                            <a href="@Url.Action("Security", "Account")">
+                                                <i style="color: #967300bd; font-size: 12px;" class="fa-solid fa-circle-info"></i>
+                                                <span style="color: #967300; font-size: 14px;">Vui lòng cài đặt bảo mật để sử dụng tính năng này</span><br />
+                                            </a>
+                                        </div>
+                                        <button class="detail-buy-button primary-button" type="submit" style="width: 100%;">RÚT TIỀN</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-xs-12 col-sm-8">
+                                <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto;">
+                                    <h3 class="title-name" style="font-size: 18px;">
+                                        <i class="fa fa-exclamation-triangle" style="color: orange;"></i>
+                                        <b>Chú ý</b>
+                                    </h3>
+                                    <div class="gaps-1x"></div>
+                                    <ul class="content-note text-sm" style="padding-left: 10px;">
+                                        <li class="mb-1"><i style="font-size: 6px; transform: translateY(-2px); margin-right: 6px;" class="fa-solid fa-circle-dot"></i><span>Thêm tài khoản trước khi rút.</li>
+                                        <li class="mb-1"><i style="font-size: 6px; transform: translateY(-2px); margin-right: 6px;" class="fa-solid fa-circle-dot"></i><span>Số tiền rút tối thiểu</span> <b>100,000đ</b>.</li>
+                                        <li class="mb-1"><i style="font-size: 6px; transform: translateY(-2px); margin-right: 6px;" class="fa-solid fa-circle-dot"></i><span>Phí rút là</span> <b>2%</b>.</li>
+                                        <li class="mb-1"><i style="font-size: 6px; transform: translateY(-2px); margin-right: 6px;" class="fa-solid fa-circle-dot"></i><span>Yêu cầu chuyển tiền sẽ được xác nhận trong <strong>72 giờ</strong></span>.</li>
+                                        <li class="mb-1"><i style="font-size: 6px; transform: translateY(-2px); margin-right: 6px;" class="fa-solid fa-circle-dot"></i><span>Bạn chỉ được rút tiền <strong>1</strong> lần / ngày</span>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRANSFER -->
+                    <div class="tab-pane fade" id="menu4">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-4">
+                                <form method="post" id="formTransfer">
+                                    @Html.AntiForgeryToken()
+                                    <div class="form-group col-12">
+                                        <div class="checkout-title">Số UP chuyển đổi<span class="primary-text">*</span></div>
+                                        <input class="form-control" placeholder="Số UP chuyển đổi" name="PointAmount" autocomplete="off" value="">
+                                    </div>
+                                    <div class="form-group col-12">
+                                        <div class="d-flex justify-content-between text-xs">
+                                            <div class="checkout-title mt-2">Chọn nền tảng:<span class="primary-text">*</span></div>
+                                        </div>
+                                        <select class="form-control" name="Platform">
+                                            <option value="">UNIMART.VN</option>
+                                            <option value="ninja_van">TIEUDUNGTHONGMINH.ONLINE</option>
+                                            <option value="ninja_van">SANPHAMTIEUDUNG</option>
+                                            <option value="ninja_van">SIEUMUA24/7</option>
+                                        </select>
+                                    </div>
+                                    <div class="gaps-1x"></div>
+                                    <div class="form-group pb-2">
+                                        <div style="background: #fff3cd; border: 1px solid #ffecb5; padding: 10px; border-radius: 5px; margin: 10px 0 20px;">
+                                            <a href="@Url.Action("Security", "Account")">
+                                                <i style="color: #967300bd; font-size: 12px;" class="fa-solid fa-circle-info"></i>
+                                                <span style="color: #967300; font-size: 14px;">Vui lòng cài đặt bảo mật để sử dụng tính năng này</span><br />
+                                            </a>
+                                        </div>
+                                        <button class="detail-buy-button primary-button" type="submit" style="width: 100%;">Xác nhận</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-xs-12 col-sm-8">
+                                <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto;">
+                                    <h3 class="title-name" style="font-size: 18px; font-weight: bold;">
+                                        Chú ý
+                                    </h3>
+                                    <div class="gaps-1x"></div>
+                                    <ul class="content-note text-sm" style="padding-left: 20px; list-style: disc;">
+                                        <li class="mb-1">Giá trị chuyển đổi: 1000đ = 1UP</li>
+                                        <li class="mb-1">Số UP chuyển đổi tối thiểu 100,000UP</li>
+                                        <li class="mb-1">Kiểm tra kỹ thông tin trước khi chuyển đổi</li>
+                                        <li class="mb-1">Số UP đã chuyển đổi không thể thu hồi hoặc hủy bỏ</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        jQuery(document).ready(function ($) {
+            setTimeout(function () {
+                // $('#formWithdraw [name="txtBank"]').change();
+            }, 1000);
+
+            $(".tab-control li").on("click", function () {
+                $(".tab-control li").removeClass("active");
+                $(this).addClass("active");
+            });
+        });
+    </script>
+}

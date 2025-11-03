@@ -1,0 +1,528 @@
+@{
+    ViewBag.Title = "Danh sách thành viên";
+}
+
+<div class="tragop-page-container">
+    
+    <!-- Filter Section -->
+    <div class="tragop-filter-bar">
+        <div class="filter-inputs">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="filter-input" placeholder="Từ khóa" />
+            </div>
+            <div class="filter-item">
+                <label>Vai trò</label>
+                <select class="filter-input">
+                    <option>Tất cả vai trò</option>
+                    <option>Văn phòng</option>
+                    <option>Khách hàng</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Trạng thái</label>
+                <select class="filter-input">
+                    <option>Tất cả</option>
+                    <option>Đang hoạt động</option>
+                    <option>Đã khóa</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-actions">
+            <button class="btn-filter btn-search"><i class="fas fa-search"></i> Tìm kiếm</button>
+            <button class="btn-filter btn-clear"><i class="fas fa-times"></i> Xóa lọc</button>
+            <button class="btn-action btn-primary" onclick="openCreateModal()"><i class="fas fa-plus"></i> Tạo tài khoản văn phòng</button>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="tragop-table-wrapper">
+        <table class="tragop-data-table">
+            <thead>
+                <tr>
+                    <th width="50">
+                        <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th width="150">Ngày đăng ký</th>
+                    <th width="100">ID</th>
+                    <th width="180">Họ tên</th>
+                    <th width="200">Email</th>
+                    <th width="130">Số điện thoại</th>
+                    <th width="120">Vai trò</th>
+                    <th width="120">Trạng thái</th>
+                    <th width="100">Thu nhập</th>
+                    <th width="100">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Văn phòng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Văn phòng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Khách hàng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Văn phòng</td>
+                    <td><span class="badge badge-rejected">Đã khóa</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="unlockMember('ABC')">Mở khóa</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Khách hàng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Khách hàng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Văn phòng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/09/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Khách hàng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>12/07/2025 16:32</td>
+                    <td>ABC</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>abc@gmail.com</td>
+                    <td>0123456789</td>
+                    <td>Văn phòng</td>
+                    <td><span class="badge badge-approved">Đang hoạt động</span></td>
+                    <td class="text-right">0.00</td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewMemberDetail('ABC')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="lockMember('ABC')">Khóa tài khoản</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-wrapper">
+        <button class="page-btn page-active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+    </div>
+
+    <!-- Create Office Account Modal -->
+    <div id="createAccountModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Tạo tài khoản văn phòng</h3>
+                <button class="modal-close" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tên văn phòng <span class="required">*</span></label>
+                        <input type="text" id="officeName" class="form-control" placeholder="Tên văn phòng" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Khu vực quản lý <span class="required">*</span></label>
+                        <select id="region" class="form-control">
+                            <option value="">-- Chọn khu vực --</option>
+                            <option value="north">Miền Bắc</option>
+                            <option value="central">Miền Trung</option>
+                            <option value="south">Miền Nam</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Số điện thoại <span class="required">*</span></label>
+                        <input type="text" id="phoneNumber" class="form-control" placeholder="Số điện thoại" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Địa chỉ văn phòng</label>
+                        <textarea id="address" class="form-control" rows="3" placeholder="Nhập địa chỉ văn phòng"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" id="email" class="form-control" placeholder="email@example.com" />
+                    </div>
+                    <div class="form-group half-width">
+                        <label>Mật khẩu <span class="required">*</span></label>
+                        <input type="password" id="password" class="form-control" placeholder="Mật khẩu" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ghi chú</label>
+                        <textarea id="note" class="form-control" rows="2" placeholder="Ghi chú thêm (nếu có)"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeCreateModal()">Hủy</button>
+                <button class="btn-primary" onclick="createOfficeAccount()">Lưu & Tạo tài khoản</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Member Detail Modal -->
+    <div id="memberDetailModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Chi tiết tài khoản</h3>
+                <button class="modal-close" onclick="closeMemberDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <div class="detail-label">Tên:</div>
+                    <div class="detail-value" id="detailName">Nguyễn Văn A</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email:</div>
+                    <div class="detail-value" id="detailEmail">nguyenvana@example.com</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">SDT:</div>
+                    <div class="detail-value" id="detailPhone">0123 123 456</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Last login date:</div>
+                    <div class="detail-value" id="detailLastLogin">01/01/2020</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Trạng thái:</div>
+                    <div class="detail-value" id="detailStatus">Hoạt động</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Ngày tạo:</div>
+                    <div class="detail-value" id="detailCreatedDate">01/01/2020</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeMemberDetailModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Select all checkbox
+        $('#selectAll').on('change', function() {
+            $('.row-checkbox').prop('checked', this.checked);
+        });
+
+        // Individual checkbox
+        $('.row-checkbox').on('change', function() {
+            if ($('.row-checkbox:checked').length === $('.row-checkbox').length) {
+                $('#selectAll').prop('checked', true);
+            } else {
+                $('#selectAll').prop('checked', false);
+            }
+        });
+
+        // Pagination
+        $('.page-btn').on('click', function() {
+            $('.page-btn').removeClass('page-active');
+            $(this).addClass('page-active');
+        });
+
+        // Action dropdown toggle
+        $('.btn-action-toggle').on('click', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            
+            var menu = $(this).siblings('.action-menu');
+            
+            console.log('Button clicked!', menu.length); // Debug log
+            
+            // Close all other dropdowns
+            $('.action-menu').not(menu).removeClass('show');
+            
+            // Toggle current dropdown
+            menu.toggleClass('show');
+        });
+
+        // Close dropdown when clicking outside
+        $(document).on('click', function() {
+            $('.action-menu').removeClass('show');
+        });
+
+        // Prevent closing when clicking inside the menu
+        $('.action-menu').on('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Close modal when clicking outside
+        $('#createAccountModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal-overlay')) {
+                closeCreateModal();
+            }
+        });
+
+        // Close member detail modal when clicking outside
+        $('#memberDetailModal').on('click', function(e) {
+            if ($(e.target).hasClass('modal-overlay')) {
+                closeMemberDetailModal();
+            }
+        });
+    });
+
+    // Modal functions
+    function openCreateModal() {
+        $('#createAccountModal').fadeIn(300);
+    }
+
+    function closeCreateModal() {
+        $('#createAccountModal').fadeOut(300);
+        // Clear form
+        $('#officeName').val('');
+        $('#region').val('');
+        $('#phoneNumber').val('');
+        $('#address').val('');
+        $('#email').val('');
+        $('#password').val('');
+        $('#note').val('');
+    }
+
+    function createOfficeAccount() {
+        // Get form values
+        var officeName = $('#officeName').val();
+        var region = $('#region').val();
+        var phoneNumber = $('#phoneNumber').val();
+        var address = $('#address').val();
+        var email = $('#email').val();
+        var password = $('#password').val();
+        var note = $('#note').val();
+
+        // Validate required fields
+        if (!officeName || !region || !phoneNumber || !email || !password) {
+            alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
+            return;
+        }
+
+        // TODO: Call API to create office account
+        console.log('Creating office account:', {
+            officeName: officeName,
+            region: region,
+            phoneNumber: phoneNumber,
+            address: address,
+            email: email,
+            password: password,
+            note: note
+        });
+
+        alert('Đã tạo tài khoản văn phòng thành công!');
+        closeCreateModal();
+        
+        // TODO: Reload table data
+    }
+
+    // Action functions
+    function viewMemberDetail(memberId) {
+        // TODO: Load actual member data from API
+        $('#detailName').text('Nguyễn Văn A');
+        $('#detailEmail').text('nguyenvana@example.com');
+        $('#detailPhone').text('0123 123 456');
+        $('#detailLastLogin').text('01/01/2020');
+        $('#detailStatus').text('Hoạt động');
+        $('#detailCreatedDate').text('01/01/2020');
+        
+        $('#memberDetailModal').fadeIn(300);
+    }
+
+    function closeMemberDetailModal() {
+        $('#memberDetailModal').fadeOut(300);
+    }
+
+    function editMember(memberId) {
+        console.log('Edit member:', memberId);
+        window.location.href = '/Members/Edit?id=' + memberId;
+    }
+
+    function lockMember(memberId) {
+        if (confirm('Bạn có chắc chắn muốn khóa tài khoản này?')) {
+            // Find the row containing this member
+            var $button = $('a[onclick*="lockMember(\'' + memberId + '\')"]');
+            var $row = $button.closest('tr');
+            var $statusBadge = $row.find('.badge');
+            var $actionMenu = $row.find('.action-menu');
+            
+            // Update status badge
+            $statusBadge.removeClass('badge-approved').addClass('badge-rejected');
+            $statusBadge.text('Đã khóa');
+            
+            // Update action menu - change "Khóa tài khoản" to "Mở khóa"
+            $button.attr('onclick', 'unlockMember(\'' + memberId + '\')');
+            $button.text('Mở khóa');
+            
+            console.log('Locked member:', memberId);
+            // TODO: Call API to lock member
+        }
+    }
+
+    function unlockMember(memberId) {
+        if (confirm('Bạn có chắc chắn muốn mở khóa tài khoản này?')) {
+            // Find the row containing this member
+            var $button = $('a[onclick*="unlockMember(\'' + memberId + '\')"]');
+            var $row = $button.closest('tr');
+            var $statusBadge = $row.find('.badge');
+            var $actionMenu = $row.find('.action-menu');
+            
+            // Update status badge
+            $statusBadge.removeClass('badge-rejected').addClass('badge-approved');
+            $statusBadge.text('Đang hoạt động');
+            
+            // Update action menu - change "Mở khóa" to "Khóa tài khoản"
+            $button.attr('onclick', 'lockMember(\'' + memberId + '\')');
+            $button.text('Khóa tài khoản');
+            
+            console.log('Unlocked member:', memberId);
+            // TODO: Call API to unlock member
+        }
+    }
+</script>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+   <!--  -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- swiper -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+   <!-- styles -->
+   <!-- <link rel="stylesheet" href="./assets/styles/tailwind-base.css"> -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+   <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css">
+   <link rel="stylesheet" href="./assets/styles/base.css">
+   <link rel="stylesheet" href="./assets/styles/main.css">
+
+   <link rel="icon" href="./assets/images/unimarkfav.png">
+   
+   <title>Uni Mark</title>
+</head>
+<body>
+   <header id="header" class="header hidden-m-t "></header>
+   <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+   
+   <div id="button-group"></div>
+
+<div id="loading"></div>
+
+   <div class="main-content hiden-scroll-bar">
+      <div class="container">
+         <div class="row">
+          <div class="col-12">
+            <div class="breadcrumb-custom mb-2 mb-0-m" style="padding: 10px 12px;">
+              <div class="primary-block">
+                <nav style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+                  <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="./index.html">Trang Chủ</a></li>
+                    <li class="breadcrumb-item"><a href="/home/luckybuy">Sản phẩm trả góp</a></li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIDE BAR AND BANNERS -->
+          <div class="col-lg-3">
+             <div class="primary-block mb-2 mb-0-m">
+               <div class="product-category-dropdown dropdown">
+                 <a
+                   class="w-100 btn dropdown-toggle"
+                   href="#"
+                   role="button"
+                   id="dropdownMenuLink"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false"
+                 >
+                   Lọc Theo Danh Mục
+                 </a>
+
+                 <ul class="w-100 dropdown-menu p-0" aria-labelledby="dropdownMenuLink">
+                   <li class="list-group-item">
+                     <a class="text-center d-block" href="/home/luckybuy"> Tất cả </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=56b518b8-5031-4337-a29c-f85de2174d53" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D5878667A4D595531433474714472654A5051674E795A457173754B6E77785A3839743447384D777251743542"
+                       />
+                       <span>Đồ Gia Dụng - Điện Tử</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=98024633-0447-4433-b074-73f2b5ec555a" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D536A624141736562784A62704577344E785466546269414258587150466869636A58415048596F613258444C"
+                       />
+                       <span>Điện Thoại</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=0f3d5e2a-772a-4fd1-8ee4-c414828c997c" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D5A694537594779676550415546484D697736533635364C3862747A733368424D35696576544473596F657879"
+                       />
+                       <span>Máy Tính - Laptop </span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=4a52f4d0-0853-45fd-b558-f60e7e055263" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D5639446B4352736E374B4646536F6E337A396B707A5134453963326363526E36637548664A50613850413972"
+                       />
+                       <span>Thời Trang - Đồng Hồ</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=502e5b85-3ddc-42fc-b3ad-fceab813fdab" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D514A45365738635A794B3576426570624779356347685943556D7876657A55536E5165676970366239676236"
+                       />
+                       <span>Linh Kiện - Phụ Kiện</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=597db308-6d99-43cf-acca-7c3e0b7a7014" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D4E516E467552367168717962357A57464777367A7872434D546268313433637672753832523179416B457779"
+                       />
+                       <span>Sức Khoẻ - Làm Đẹp</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=9841df5b-e82e-4007-b1be-340da3cb8ab2" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D6565374A4E706F726272436433593239485A4161507231437662557951593753364B50586378315166463646"
+                       />
+                       <span>Ô Tô - Xe Máy</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=28b380f1-5b1d-4b78-bad7-38e3f11118d2" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D5975584A66644E677636543243586538424B584C784D51374579326137526257645A42364A544E6B64394156"
+                       />
+                       <span>Sim Số Đẹp</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=9731dc4f-37ce-437c-b784-51ca03855783" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D63324A65357A4D48796372566B506E6A66526179685769526F76587963316775503548797037466676624B38"
+                       />
+                       <span>Bất Động Sản</span>
+                     </a>
+                   </li>
+                   <li class="list-group-item">
+                     <a class="d-flex" href="/home/luckybuy?cateId=bb313e1e-83f7-4ca5-a346-076d0eb4580d" style="">
+                       <img
+                         src="https://file.uto.vn/image/516D5270644B385373554D464843477473446A724D444769374C644E5633716A63385871616738793455424B516F"
+                       />
+                       <span>Trang Sức</span>
+                     </a>
+                   </li>
+                 </ul>
+               </div>
+             </div>
+             <a href="#" class="banner-category hidden-m-t">
+               <img src="/assets/images/banner/banner_1.jpg" class="img-fluid" />
+             </a>
+             <a href="#" class="banner-category hidden-m-t">
+               <img src="/assets/images/banner/banner_2.jpg" class="img-fluid" />
+             </a>
+           </div>
+
+           <!-- PRODUCTS -->
+           <div class="col-lg-9">
+            <div class="product-list-5">
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+              <a href="./detail.html" class="product">
+                <div class="product-img centering">
+                  <img
+                    src="./assets/images/product.png"
+                    alt="dau-goi-chanh-sa-bo-ket"
+                  />
+                </div>
+                <div class="product-infor">
+                  <div class="product-name">MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN</div>
+                  <div class="product-price">Trị giá : 25,500,000đ</div>
+
+                  <div class="product-title">Trả góp chỉ từ</div>
+                  <div class="product-price-ticket">
+                    <span class="price">850.000đ/tháng</span>
+                  </div>
+                  <div class="product-buy">ĐĂNG KÝ NGAY</div>
+                </div>
+              </a>
+            </div>
+
+             <!-- PAGINATION -->
+             <ul class="pagination">
+               <li class="disabled">
+                 <a href="#" aria-label="Previous"><span aria-hidden="true">«</span></a>
+               </li>
+               <li class="active">
+                 <a href="#">1 <span class="sr-only">(current)</span></a>
+               </li>
+               <li class="disabled">
+                 <a href="#" aria-label="Previous"><span aria-hidden="true">»</span></a>
+               </li>
+             </ul>
+           </div>
+         </div>
+       </div>
+   </div>
+   
+   <nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc"></nav>
+   <footer id="footer" class="footer hidden-m-t"></footer>
+</body>
+</html>
+
+<script src="./assets/scripts/utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+   const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+      loop: true,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false
+      },
+   });
+
+   const swiperContentBanner = new Swiper('.swiper-content-banner', {
+      loop: true,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false
+      },
+   });
+</script>

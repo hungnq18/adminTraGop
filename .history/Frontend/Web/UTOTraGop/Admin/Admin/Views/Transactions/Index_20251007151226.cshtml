@@ -1,0 +1,296 @@
+@{
+    ViewBag.Title = "Quản lý giao dịch";
+}
+
+<div class="transactions-container">
+    <!-- Filter Section -->
+    <div class="transactions-filter">
+        <div class="filter-row">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="Tìm kiếm..." />
+            </div>
+            
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-11-09" />
+            </div>
+            
+            <div class="filter-item">
+                <label>Loại giao dịch</label>
+                <select class="form-control" id="filterTransactionType">
+                    <option value="">Tất cả</option>
+                    <option value="mua_sam">Mua sắm hàng hóa</option>
+                    <option value="hoa_hong">Hoa hồng</option>
+                    <option value="admin_chuyen">Admin chuyển</option>
+                    <option value="doan_so">Doanh số nhóm</option>
+                </select>
+            </div>
+            
+            <div class="filter-item">
+                <label>Loại ví</label>
+                <select class="form-control" id="filterWalletType">
+                    <option value="">Tất cả</option>
+                    <option value="vi_tieu_dung">Ví tiêu dùng</option>
+                    <option value="vi_thuong">Ví thưởng</option>
+                    <option value="vi_truoc">Ví trước</option>
+                </select>
+            </div>
+            
+            <div class="filter-item">
+                <label>Loại hoa hồng</label>
+                <select class="form-control" id="filterCommissionType">
+                    <option value="">Tất cả</option>
+                    <option value="thanh_cong">Thành công</option>
+                    <option value="dang_xu_ly">Đang xử lý</option>
+                    <option value="that_bai">Thất bại</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filter-actions">
+            <button type="button" class="btn btn-info" onclick="searchTransactions()">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
+            <button type="button" class="btn btn-warning" onclick="clearFilters()">
+                <i class="fas fa-times"></i> Xóa lọc
+            </button>
+            <button type="button" class="btn btn-primary" onclick="exportTransactions()">
+                <i class="fas fa-file-download"></i> Xuất Excel
+            </button>
+        </div>
+    </div>
+    
+    <!-- Bulk Actions Bar -->
+    <div class="bulk-actions-bar" id="bulkActionsBar" style="display: none; background: #f0f8ff; border: 1px solid #4a90e2; border-radius: 4px; padding: 12px 20px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-weight: 500; color: #2c5aa0;">
+                <i class="fas fa-check-square"></i> Đã chọn: <strong id="selectedCount">0</strong> giao dịch
+            </span>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-success" onclick="bulkExportSelected()">
+                <i class="fas fa-file-excel"></i> Xuất đã chọn
+            </button>
+        </div>
+    </div>
+    
+    <!-- Transactions Table with Horizontal Scroll -->
+    <div class="transactions-table-wrapper">
+        <div class="transactions-table-container">
+            <table class="table table-bordered table-hover" id="transactionsTable">
+                <thead>
+                    <tr>
+                        <th width="50"><input type="checkbox" id="selectAllCheckbox" /></th>
+                        <th>Thời gian</th>
+                        <th>Thành viên hưởng</th>
+                        <th>Thành viên phát sinh</th>
+                        <th>Mã giao dịch</th>
+                        <th>Số tiền</th>
+                        <th>Loại giao dịch</th>
+                        <th>Ví</th>
+                        <th>Loại hoa hồng</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                        <th>Tùy chọn</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTableBody">
+                    <!-- Sample Data -->
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>LEHUONGYP</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-danger">-400,000</td>
+                        <td>Mua sắm hàng hóa</td>
+                        <td>Ví tiêu dùng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(1)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>PHUNGANHYP</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">20,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(2)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>NGUYENNGOCVP</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">40,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(3)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>LETHANHYP</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">40,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(4)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>HUONGQUEEN</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">20,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(5)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>DOTUYETYP</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">40,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Hàng chính tích chất khấu</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(6)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>VITALLIFE</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">8,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Doanh số nhóm</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(7)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:32</td>
+                        <td>HUONGQUEEN</td>
+                        <td>LEHUONGYP</td>
+                        <td>KH100925163268</td>
+                        <td class="text-success">24,000</td>
+                        <td>Hoa hồng</td>
+                        <td>Ví thưởng</td>
+                        <td>Doanh số nhóm</td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td></td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(8)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10-09-2025 16:20</td>
+                        <td>LEHUONGYP</td>
+                        <td>LEHUONGYP</td>
+                        <td>CT37848402</td>
+                        <td class="text-success">40,000</td>
+                        <td>Admin chuyển</td>
+                        <td>Ví tiêu dùng</td>
+                        <td></td>
+                        <td><span class="badge badge-success">Thành công</span></td>
+                        <td>Nhận viện admin nạp</td>
+                        <td>
+                            <button class="btn-action-sm btn-view" onclick="viewTransaction(9)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pagination Controls -->
+    <div class="transactions-pagination" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 15px 20px; background: #f8f9fa; border-radius: 4px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <label style="font-weight: 500;">Hiển thị:</label>
+            <select id="pageSize" onchange="changePageSize()" style="padding: 6px 12px; border: 1px solid #ddd; border-radius: 4px; background: white;">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span style="color: #666;">giao dịch/trang</span>
+        </div>
+        
+        <div id="paginationInfo" style="font-weight: 500; color: #333;">
+            Hiển thị 0 - 0 của 0 giao dịch
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button id="prevPage" onclick="goToPrevPage()" class="btn-page" style="padding: 6px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">
+                <i class="fas fa-chevron-left"></i> Trước
+            </button>
+            <div id="pageNumbers" style="display: flex; gap: 5px;">
+                <!-- Page numbers will be inserted here -->
+            </div>
+            <button id="nextPage" onclick="goToNextPage()" class="btn-page" style="padding: 6px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">
+                Sau <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/transactions.js"></script>
+}

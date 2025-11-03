@@ -1,0 +1,536 @@
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="orders-container">
+
+    <!-- Filter Section -->
+    <div class="orders-filter">
+        <div class="filter-row-main">
+            <div class="filter-item">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="Tìm theo mã đơn, khách hàng..." />
+            </div>
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-12-31" />
+            </div>
+            <div class="filter-item">
+                <label>VP phụ trách</label>
+                <select class="form-control" id="filterVPManager">
+                    <option value="">Tất cả</option>
+                    <option value="VIP A">VIP A</option>
+                    <option value="VIP B">VIP B</option>
+                    <option value="VIP C">VIP C</option>
+                    <option value="VIP D">VIP D</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Loại đơn</label>
+                <select class="form-control" id="filterOrderType">
+                    <option value="">Tất cả</option>
+                    <option value="Trả góp">Trả góp</option>
+                    <option value="Giá sỉ">Giá sỉ</option>
+                    <option value="Đổi điểm">Đổi điểm</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <label>Giao hàng</label>
+                <select class="form-control" id="filterDelivery">
+                    <option value="">Tất cả</option>
+                    <option value="pending">Chờ xác nhận</option>
+                    <option value="delivering">Đang giao hàng</option>
+                    <option value="delivered">Đã giao hàng</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filter-actions-row">
+            <button type="button" class="btn btn-search" onclick="searchOrders()">
+                <i class="fas fa-search"></i> Tìm kiếm
+            </button>
+            <button type="button" class="btn btn-clear" onclick="clearFilters()">
+                <i class="fas fa-times"></i> Xóa lọc
+            </button>
+            <button type="button" class="btn btn-export" onclick="exportOrders()">
+                <i class="fas fa-file-download"></i> Xuất file
+            </button>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Bar -->
+    <div id="bulkActionsBar" class="bulk-actions-bar" style="display: none;">
+        <span class="bulk-count">Đã chọn: <strong id="selectedCount">0</strong> đơn hàng</span>
+        <div class="bulk-buttons">
+            <button type="button" class="btn btn-primary" onclick="bulkPrintOrders()">
+                <i class="fas fa-print"></i> In đơn đã chọn
+            </button>
+            <button type="button" class="btn btn-info" onclick="bulkExportSelected()">
+                <i class="fas fa-file-export"></i> Xuất đã chọn
+            </button>
+            <button type="button" class="btn btn-danger" onclick="bulkCancelOrders()">
+                <i class="fas fa-times-circle"></i> Hủy đơn
+            </button>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="orders-table-container">
+        <table class="table table-bordered" id="ordersTable">
+            <thead>
+                <tr>
+                    <th width="50"><input type="checkbox" id="selectAllCheckbox" /></th>
+                    <th>Mã đơn hàng</th>
+                    <th>Thời gian đặt hàng</th>
+                    <th>Tên khách hàng</th>
+                    <th>Loại đơn</th>
+                    <th>Giá trị đơn</th>
+                    <th>VP phụ trách</th>
+                    <th>Thanh toán</th>
+                    <th>Giao hàng</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD001</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Trả góp</td>
+                    <td class="text-right">25,500,000</td>
+                    <td></td>
+                    <td><span class="status-installment">Trả góp</span></td>
+                    <td><span class="status-pending">Chờ xác nhận</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD001')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD001')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD001')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD002</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Đổi điểm</td>
+                    <td class="text-right">2,596,321</td>
+                    <td></td>
+                    <td><span class="status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-pending">Chờ xác nhận</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD002')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD002')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD002')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD003</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Trả góp</td>
+                    <td class="text-right">23,000,000</td>
+                    <td></td>
+                    <td><span class="status-installment">Trả góp</span></td>
+                    <td><span class="status-pending">Chờ xác nhận</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD003')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD003')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD003')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD004</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Giá sỉ</td>
+                    <td class="text-right">3,000,000</td>
+                    <td>VIP C</td>
+                    <td><span class="status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-delivering">Đang giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD004')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD004')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD004')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD005</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Đổi điểm</td>
+                    <td class="text-right">26,000,000</td>
+                    <td>VIP A</td>
+                    <td><span class="status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-delivering">Đang giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD005')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD005')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD005')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD006</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Trả góp</td>
+                    <td class="text-right">30,000,000</td>
+                    <td>VIP B</td>
+                    <td><span class="status-installment">Trả góp</span></td>
+                    <td><span class="status-delivered">Đã giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD006')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD006')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD006')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD007</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Đổi điểm</td>
+                    <td class="text-right">300,000</td>
+                    <td>VIP D</td>
+                    <td><span class="status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-delivered">Đã giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD007')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD007')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD007')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD008</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Giá sỉ</td>
+                    <td class="text-right">250,000</td>
+                    <td>VIP D</td>
+                    <td><span class="status-paid">Đã thanh toán</span></td>
+                    <td><span class="status-delivered">Đã giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD008')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD008')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD008')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="row-checkbox" /></td>
+                    <td>HD009</td>
+                    <td>12/09/2025 14:55</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Trả góp</td>
+                    <td class="text-right">12,000,000</td>
+                    <td>VIP A</td>
+                    <td><span class="status-installment">Trả góp</span></td>
+                    <td><span class="status-delivered">Đã giao hàng</span></td>
+                    <td>
+                        <div class="action-dropdown">
+                            <button class="btn-action-toggle">Hành động <i class="fas fa-chevron-down"></i></button>
+                            <div class="action-menu">
+                                <a href="javascript:void(0);" onclick="viewDetail('HD009')">Xem chi tiết</a>
+                                <a href="javascript:void(0);" onclick="viewVP('HD009')">Phân bổ VP</a>
+                                <a href="javascript:void(0);" onclick="cancelOrder('HD009')">Hủy đơn</a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Pagination -->
+        <div class="pagination-container">
+            <div class="pagination-info">
+                <label>Hiển thị:</label>
+                <select id="pageSizeSelect" class="page-size-select">
+                    <option value="10">10</option>
+                    <option value="25" selected>25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                <span id="paginationInfo">Hiển thị 1 - 9 của 9 đơn hàng</span>
+            </div>
+            <div class="pagination-controls">
+                <button class="page-btn" id="prevPageBtn">&lt;</button>
+                <div id="pageNumbers" class="page-numbers"></div>
+                <button class="page-btn" id="nextPageBtn">&gt;</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- VP Assignment Modal -->
+<div id="vpAssignModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3>Phân bổ VP cho đơn hàng</h3>
+            <button class="modal-close" onclick="closeVPModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="assignOrderId" />
+            
+            <div class="form-group">
+                <label>Mã đơn hàng:</label>
+                <input type="text" class="form-control" id="assignOrderCode" readonly />
+            </div>
+            
+            <div class="form-group">
+                <label>Chọn VP phụ trách: <span class="text-danger">*</span></label>
+                <select class="form-control" id="assignVPId">
+                    <option value="">-- Chọn VP --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Ghi chú:</label>
+                <textarea class="form-control" id="assignNote" rows="3" placeholder="Nhập ghi chú (không bắt buộc)"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeVPModal()">Hủy</button>
+            <button class="btn btn-primary" onclick="confirmAssignVP()">Xác nhận phân bổ</button>
+        </div>
+    </div>
+</div>
+
+<!-- Order Details Modal -->
+<div id="orderDetailModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container modal-large" style="max-width: 1000px; max-height: 90vh; overflow-y: auto;">
+        <div class="modal-header" style="background: #e74c3c; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <button class="btn btn-sm" style="background: white; color: #e74c3c; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer;" onclick="closeDetailModal()">
+                    ← Quay lại
+                </button>
+                <h3 style="margin: 0; font-size: 18px;">Chi tiết hồ sơ <span id="detailOrderCode"></span></h3>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-light btn-sm" onclick="viewCustomerProfile()" style="padding: 5px 15px; border-radius: 4px;">
+                    Xem chi tiết
+                </button>
+                <button class="btn btn-sm" id="approveBtn" onclick="approveOrder()" style="background: white; color: #27ae60; border: none; padding: 5px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    Duyệt
+                </button>
+                <button class="btn btn-sm" id="rejectBtn" onclick="rejectOrder()" style="background: white; color: #e74c3c; border: none; padding: 5px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    Từ chối
+                </button>
+            </div>
+        </div>
+        
+        <div class="modal-body" style="padding: 20px;">
+            <!-- Order Information Section -->
+            <div class="detail-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 class="section-title" style="color: #e74c3c; font-size: 16px; margin-bottom: 15px; font-weight: bold;">Thông tin đơn hàng</h4>
+                <div class="detail-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Mã đơn hàng</label>
+                        <div id="detailOrderId" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Khách hàng</label>
+                        <div id="detailCustomerName" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Ngày duyệt</label>
+                        <div id="detailApprovalDate" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Văn phòng phụ trách</label>
+                        <div id="detailVP" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Ngày tạo</label>
+                        <div id="detailOrderDate" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Information Section -->
+            <div class="detail-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 class="section-title" style="color: #e74c3c; font-size: 16px; margin-bottom: 15px; font-weight: bold;">Thông tin khách hàng</h4>
+                <div class="detail-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">SĐT</label>
+                        <div id="detailPhone" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">SĐT người thân</label>
+                        <div id="detailRelativePhone" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column: 1 / -1;">
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Địa chỉ</label>
+                        <div id="detailAddress" class="detail-value" style="font-weight: 600; color: #2c3e50;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment & Status Section -->
+            <div class="detail-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 class="section-title" style="color: #e74c3c; font-size: 16px; margin-bottom: 15px; font-weight: bold;">Hạp động & Thanh toán</h4>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center;">
+                    <div>
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Tổng giá trị hợp đồng</label>
+                        <div id="detailContractValue" style="font-weight: bold; color: #e74c3c; font-size: 16px;"></div>
+                    </div>
+                    <div>
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Trả trước</label>
+                        <div id="detailDownPayment" style="font-weight: bold; color: #2c3e50; font-size: 16px;"></div>
+                    </div>
+                    <div>
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Số kỳ đã trả</label>
+                        <div id="detailPaidInstallments" style="font-weight: bold; color: #2c3e50; font-size: 16px;"></div>
+                    </div>
+                    <div>
+                        <label style="color: #7f8c8d; font-size: 13px; display: block; margin-bottom: 5px;">Còn lại</label>
+                        <div id="detailRemainingAmount" style="font-weight: bold; color: #2c3e50; font-size: 16px;"></div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #dee2e6;">
+                    <p style="margin: 5px 0; font-size: 14px; color: #7f8c8d;">
+                        Tiền từ thanh toán: Lần thanh toán đầu tiên 
+                        <a href="#" onclick="viewPaymentHistory()" style="color: #e74c3c; text-decoration: underline;">Xem</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="detail-section" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 class="section-title" style="color: #e74c3c; font-size: 16px; margin-bottom: 15px; font-weight: bold;">Tài liệu đính kèm</h4>
+                <div id="documentsList" style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="document-row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: white; border-radius: 5px; border: 1px solid #dee2e6;">
+                        <span style="color: #7f8c8d; font-size: 14px;">Hợp đồng góc (PDF)</span>
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewDocument('contract')" style="padding: 5px 15px; border-radius: 4px;">Xem</button>
+                    </div>
+                    <div class="document-row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: white; border-radius: 5px; border: 1px solid #dee2e6;">
+                        <span style="color: #7f8c8d; font-size: 14px;">Ảnh CCCD</span>
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewDocument('cccd')" style="padding: 5px 15px; border-radius: 4px;">Xem</button>
+                    </div>
+                    <div class="document-row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: white; border-radius: 5px; border: 1px solid #dee2e6;">
+                        <span style="color: #7f8c8d; font-size: 14px;">Ảnh chân dung</span>
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewDocument('portrait')" style="padding: 5px 15px; border-radius: 4px;">Xem</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approval Status (Show when approved/rejected) -->
+            <div id="approvalStatusSection" class="detail-section" style="display: none; background: #d4edda; padding: 15px; border-radius: 8px; border: 1px solid #c3e6cb;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; font-size: 24px;"></i>
+                    <div>
+                        <div style="font-weight: bold; color: #155724; font-size: 16px;">Hồ sơ đã được duyệt</div>
+                        <div id="approvalNote" style="color: #155724; font-size: 14px; margin-top: 5px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rejectionStatusSection" class="detail-section" style="display: none; background: #f8d7da; padding: 15px; border-radius: 8px; border: 1px solid #f5c6cb;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-times-circle" style="color: #e74c3c; font-size: 24px;"></i>
+                    <div>
+                        <div style="font-weight: bold; color: #721c24; font-size: 16px;">Hồ sơ đã bị từ chối</div>
+                        <div id="rejectionNote" style="color: #721c24; font-size: 14px; margin-top: 5px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Confirmation Modal -->
+<div id="approveConfirmModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 500px;">
+        <div class="modal-header" style="background: #27ae60; color: white; padding: 15px 20px;">
+            <h3 style="margin: 0; font-size: 18px;">Xác nhận duyệt hồ sơ</h3>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+            <p style="font-size: 14px; color: #2c3e50; margin-bottom: 15px;">
+                Bạn có chắc chắn muốn <strong>duyệt</strong> hồ sơ này không?
+            </p>
+            <div class="form-group">
+                <label style="font-size: 14px; color: #7f8c8d; margin-bottom: 5px;">Ghi chú (tùy chọn):</label>
+                <textarea id="approveNote" class="form-control" rows="3" placeholder="Nhập ghi chú..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer" style="padding: 15px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #dee2e6;">
+            <button class="btn btn-secondary" onclick="closeApproveModal()" style="padding: 8px 20px; border-radius: 4px;">Hủy</button>
+            <button class="btn btn-success" onclick="confirmApprove()" style="padding: 8px 20px; border-radius: 4px; background: #27ae60; border: none; color: white;">Xác nhận duyệt</button>
+        </div>
+    </div>
+</div>
+
+<!-- Rejection Confirmation Modal -->
+<div id="rejectConfirmModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container" style="max-width: 500px;">
+        <div class="modal-header" style="background: #e74c3c; color: white; padding: 15px 20px;">
+            <h3 style="margin: 0; font-size: 18px;">Xác nhận từ chối hồ sơ</h3>
+        </div>
+        <div class="modal-body" style="padding: 20px;">
+            <p style="font-size: 14px; color: #2c3e50; margin-bottom: 15px;">
+                Bạn có chắc chắn muốn <strong>từ chối</strong> hồ sơ này không?
+            </p>
+            <div class="form-group">
+                <label style="font-size: 14px; color: #7f8c8d; margin-bottom: 5px;">Lý do từ chối <span style="color: #e74c3c;">*</span>:</label>
+                <textarea id="rejectReason" class="form-control" rows="3" placeholder="Nhập lý do từ chối..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;" required></textarea>
+            </div>
+        </div>
+        <div class="modal-footer" style="padding: 15px 20px; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #dee2e6;">
+            <button class="btn btn-secondary" onclick="closeRejectModal()" style="padding: 8px 20px; border-radius: 4px;">Hủy</button>
+            <button class="btn btn-danger" onclick="confirmReject()" style="padding: 8px 20px; border-radius: 4px; background: #e74c3c; border: none; color: white;">Xác nhận từ chối</button>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/Scripts/orders.js"></script>
+}

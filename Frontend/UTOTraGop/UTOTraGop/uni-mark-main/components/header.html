@@ -1,0 +1,166 @@
+<div class="container">
+    <div class="header-wrapper">
+        <a href="/" class="header-logo">
+            <img src="./assets/images/logo-white.png" alt="">
+        </a>
+        <div class="header-nav">
+            <a href="../index.html" class="header-nav-item hover-color-to-primary">
+                Trang chủ
+            </a>
+
+            <a href="../san-pham-tra-gop.html" class="header-nav-item hover-color-to-primary">
+                Sản phẩm trả góp
+            </a>
+
+            <a href="../san-pham-doi-diem.html" class="header-nav-item hover-color-to-primary">
+                Sản phẩm đổi điểm
+            </a>
+
+            <a href="../ve-chung-toi.html" class="header-nav-item hover-color-to-primary">
+                Về chúng tôi
+            </a>
+
+            <a href="../chinh-sach.html" class="header-nav-item hover-color-to-primary">
+                Chính sách
+            </a>
+
+        </div>
+
+        <div id="header-search-pc-icon" class="header-search hover-color-to-primary centering">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <a href="/notify" class="header-logo" style="font-size: 22px; position: relative; top: -2px; padding: 0 10px;">
+            <i class="fa fa-bell"></i>
+        </a>
+        <a href="/message" class="header-logo" style="font-size: 22px; position: relative; top: -2px; padding: 0 10px;">
+            <i class="fa fa-envelope"></i>
+        </a>
+
+        <div class="cartView">
+            <div class="header-cart centering">
+
+            <div class="header-cart-icon hover-color-to-primary" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <div class="header-cart-noti">
+            0+
+            </div>
+
+            <!-- Carts block -->
+            <div class="dropdown-menu cart-block" aria-labelledby="dropdownMenuButton">
+                <!-- Empty Cart -->
+                <div class="empty-cart">
+                    <img src="/assets/img/empty-cart.png" alt="">
+                    <div class="empty-cart-title text-center">
+                        Chưa có sản phẩm trong giỏ hàng.
+                    </div>
+                </div>
+            </div>
+            </div></div>
+        <!-- Infor user -->
+        <div id="showprofile" class="header-user dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="header-user-avt">
+                <img src="https://mdbcdn.b-cdn.net/img/new/avatars/1.webp" alt="">
+            </div>
+            <div class="header-user-name hover-color-to-primary">
+                kingofloan
+            </div>
+        </div>
+        <ul class="dropdown-menu profile-show avt-drop dropdown-menu-end" aria-labelledby="showprofile">
+            <li>
+                <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.418);">
+                    <h4 class="monney mb-2">
+                        0 UP  
+                        <!-- <a href="/user/deposit" class="right badge badge-danger">Nạp Ngay</a> -->
+                    </h4>
+                </div>
+            </li>
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-thongtin.png" alt=""> -->
+                <a class="dropdown-item" href="/thongtincanhan.html">Thông tin cá nhân</a>
+            </li>
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/affiliate.png" alt=""> -->
+                <a class="dropdown-item" href="/tongquantaikhoan.html">Tổng quan tài khoản</a>
+            </li>
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-donhangmayman.png" alt=""> -->
+                <a class="dropdown-item" href="../san-pham-gia-si.html">Sản phẩm giá sỉ</a>
+            </li>
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-donhangvoucher.png" alt=""> -->
+                <a class="dropdown-item" href="../thongtintragop.html">Thông tin trả góp</a>
+            </li>
+            
+            <!-- <li class="d-flex align-items-center">
+                <img src="/assets/img/ic-thongtin.png" alt="">
+                <a id="showmenu1" class="dropdown-item" href="#">
+                    Tài khoản <i class="fa-solid fa fa-angle-down float-end"></i>
+                </a>
+            </li> -->
+
+            <!-- <li class="menu1" style="display: none;">
+                <ul>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/quan-ly-tai-chinh.html"> <i class="fa-solid fa-circle"></i>  UniLucky</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/wallet/asset/11"> <i class="fa-solid fa-circle"></i>  UniLucky Voucher</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/wallet/asset/10"> <i class="fa-solid fa-circle"></i>  UniLucky Promotion</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/wallet/asset/12"> <i class="fa-solid fa-circle"></i>  UniLucky Point</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="d-flex align-items-center">
+                <img src="/assets/img/ic-lichsu.png" alt="">
+                <a id="showmenu" class="dropdown-item" href="#">
+                    Lịch sử <i class="fa-solid fa fa-angle-down float-end"></i>
+                </a>
+            </li>
+            <li class="menu" style="display: none;">
+                <ul>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/user/sessionhistory"> <i class="fa-solid fa-circle"></i>  Danh sách phiên quay</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/User/TicketHistory"><i class="fa-solid fa-circle"></i>  Lịch sử chuyển đổi mã dự thưởng</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/User/WinTicketHistory"><i class="fa-solid fa-circle"></i>  Lịch sử trúng thưởng</a>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <a class="dropdown-item" href="/user/transactionhistory"><i class="fa-solid fa-circle"></i>  Lịch sử giao dịch</a>
+                    </li>
+                </ul>
+            </li> -->
+
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-huongdanchoi.png" alt=""> -->
+                <a class="dropdown-item" href="../quan-ly-don-hang-admin.html">Quản lý Đơn hàng</a>
+            </li>
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-huongdanchoi.png" alt=""> -->
+                <a class="dropdown-item" href="../quan-ly-tai-chinh.html">Quản lý Tài chính</a>
+            </li>
+            <!-- <li class="d-flex align-items-center">
+                <img src="/assets/img/ic-lienhe.png" alt="">
+                <a class="dropdown-item" href="/home/contact">Liên hệ</a>
+            </li> -->
+            <li class="d-flex align-items-center">
+                <!-- <img src="/assets/img/ic-dangxuat.png" alt=""> -->
+                <a class="dropdown-item" href="/account/logoff">Đăng xuất</a>
+            </li>
+        </ul>
+        <!-- Popup Search -->
+        <form action="/product/search" enctype="multipart/form-data" method="get" id="header-search-pc-input" class="header-search-input">
+            <input type="text" placeholder="Tìm kiếm sản phẩm..." name="keyword">
+            <button type="submit" class="primary-button">
+                Tìm kiếm
+            </button>
+        </form>
+    </div>
+</div>

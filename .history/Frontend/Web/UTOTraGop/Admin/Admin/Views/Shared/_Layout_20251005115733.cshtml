@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>@ViewBag.Title - Admin UTOTraGop</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- FontAwesome 6.1 -->
+    <link href="~/Content/css/fontawesome-6.1/css/all.min.css" rel="stylesheet" />
+    
+    <!-- Animation Libraries -->
+    <link href="~/Content/css/animate.css" rel="stylesheet" />
+    
+    <!-- Custom Styles -->
+    <link href="~/Content/css/base.css?v=@DateTime.Now.Ticks" rel="stylesheet" />
+    <link href="~/Content/css/main.css" rel="stylesheet" />
+    <link href="~/Content/css/Site.css" rel="stylesheet" />
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="~/Content/images/unimarkfav.png">
+    
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <div class="admin-brand">
+                <div class="logo-wrapper">
+                    <svg class="uniontek-logo" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 5 L30 30 L55 45 Z" fill="white"/>
+                        <path d="M30 30 L5 15 L5 45 Z" fill="white" opacity="0.8"/>
+                        <circle cx="30" cy="30" r="5" fill="white"/>
+                    </svg>
+                </div>
+                <h5 class="brand-text">UNIONTEK</h5>
+                <small class="brand-tagline">MAKE YOUR LIFE SIMPLE</small>
+            </div>
+            
+            <nav class="admin-nav">
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Statistics")" class="active">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thống kê</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thống kê tài chính</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thống kê số dư</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span class="nav-text">Thống kê giao dịch</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="@Url.Action("Index", "Transfers")"><i class="fas fa-money-bill-transfer"></i> Chuyển tiền</a></li>
+                            <li><a href="#"><i class="fas fa-clipboard-list"></i> Quản lý nạp tiền</a></li>
+                            <li><a href="@Url.Action("Index", "Withdrawals")"><i class="fas fa-list-ul"></i> Danh sách rút tiền</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-box"></i>
+                            <span class="nav-text">Quản lý sản phẩm</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="@Url.Action("Index", "Products")"><i class="fas fa-list"></i> Danh sách sản phẩm</a></li>
+                            <li><a href="@Url.Action("Create", "Products")"><i class="fas fa-plus"></i> Thêm sản phẩm</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý kho chi nhánh</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Orders")">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="nav-text">Quản lý đơn hàng</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("TraGop", "Orders")">
+                            <i class="fas fa-file-invoice"></i>
+                            <span class="nav-text">Hồ sơ trả góp</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ThuHoiNo", "Orders")">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <span class="nav-text">Quản lý thu nội nợ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Transfers")">
+                            <i class="fas fa-money-bill-transfer"></i>
+                            <span class="nav-text">Quản lý trả góp</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span class="nav-text">Quản lý giao dịch</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="@Url.Action("Index", "Transactions")"><i class="fas fa-list"></i> Danh sách giao dịch</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-wallet"></i>
+                            <span class="nav-text">Quản lý nạp tiền</span>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="@Url.Action("Index", "Deposits")"><i class="fas fa-money-bill-wave"></i> Danh sách nạp tiền</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý tài khoản</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="menu-toggle">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Quản lý thống báo</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-circle"></i>
+                            <span class="nav-text">Thông tin quản trị</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1>@ViewBag.Title</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+            
+            <div class="admin-main">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/Content/js/jquery.min.js"></script>
+    <script src="~/Content/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sidebar menu functionality - simple inline expansion
+        $(document).ready(function() {
+            // Handle menu toggle
+            $('.admin-nav .menu-toggle').click(function(e) {
+                e.preventDefault();
+                var $item = $(this).parent('li');
+                
+                // Toggle current item
+                $item.toggleClass('expanded');
+            });
+            
+            // Handle main nav item clicks
+            $('.admin-nav a').not('.menu-toggle').click(function() {
+                $('.admin-nav a').removeClass('active');
+                $(this).addClass('active');
+            });
+        });
+    </script>
+    
+    @RenderSection("scripts", required: false)
+</body>
+</html>

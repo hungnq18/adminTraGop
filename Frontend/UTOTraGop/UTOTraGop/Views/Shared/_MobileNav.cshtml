@@ -1,0 +1,209 @@
+﻿<nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc">
+    <a href="@Url.Action("Index", "Cart")" class="navigation-tab-item show-name">
+        <span class="navigation-tab__icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </span>
+        <span class="navigation-tab__txt">Giỏ hàng</span>
+    </a>
+    <a href="@Url.Action("Index", "Product")" class="navigation-tab-item show-name">
+        <span class="navigation-tab__icon">
+            <i class="fa-solid fa-square-poll-horizontal"></i>
+        </span>
+        <span class="navigation-tab__txt">Sản phẩm</span>
+    </a>
+    <a href="@Url.Action("Index", "Home")" class="navigation-tab-item active">
+        <span class="navigation-tab__icon">
+            <img src="~/Content/images/UniMartfav.png" alt="Home">
+        </span>
+        <span class="navigation-tab__txt">Trang chủ</span>
+    </a>
+    <a href="@Url.Action("Dashboard", "Account")" class="navigation-tab-item show-name">
+        <span class="navigation-tab__icon">
+            <i class="fa-solid fa-wallet"></i>
+        </span>
+        <span class="navigation-tab__txt">Tổng quan</span>
+    </a>
+    <a href="javascript:void(0);" id="btnMobileProfile" class="navigation-tab-item show-name">
+        <span class="navigation-tab__icon">
+            <i class="fa-solid fa-user"></i>
+        </span>
+        <span class="navigation-tab__txt">Cá nhân</span>
+    </a>
+</nav>
+
+<!-- Mobile User Popup Menu -->
+<div class="mobile-nav-popup" id="mobileNavPopup" style="display: none;">
+    <div class="mobile-nav-popup-overlay" id="mobileNavPopupOverlay"></div>
+    <div class="mobile-nav-popup-content">
+        <!-- Header với số UP -->
+        <div class="mobile-nav-popup-header">
+            <span class="up-balance" id="upBalance">0 UP</span>
+        </div>
+        
+        <!-- Menu items -->
+        <ul class="mobile-nav-popup-menu">
+            <li>
+                <a href="@Url.Action("Profile", "Account")">
+                    Thông tin cá nhân
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("InstallmentInfo", "Account")">
+                    Thông tin trả góp
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("Orders", "Account")">
+                    Quản lý Đơn hàng
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("Wallet", "Account")">
+                    Quản lý Tài chính
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("Logout", "Account")">
+                    Đăng xuất
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- CSS cho popup -->
+<style>
+    .mobile-nav-popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+    }
+    
+    .mobile-nav-popup-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    
+    .mobile-nav-popup-content {
+        position: absolute;
+        bottom: 60px; /* Trên bottom nav */
+        left: 0;
+        right: 0;
+        background: white;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        animation: slideUp 0.3s ease;
+    }
+    
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .mobile-nav-popup-header {
+        background: #a20401;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 16px;
+    }
+    
+    .mobile-nav-popup-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .mobile-nav-popup-menu li {
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .mobile-nav-popup-menu li:last-child {
+        border-bottom: none;
+    }
+    
+    .mobile-nav-popup-menu li a {
+        display: block;
+        padding: 15px 20px;
+        color: #333;
+        text-decoration: none;
+        font-size: 15px;
+        transition: background 0.2s;
+    }
+    
+    .mobile-nav-popup-menu li a:hover,
+    .mobile-nav-popup-menu li a:active {
+        background: #f8f8f8;
+    }
+    
+    .mobile-nav-popup-menu li:last-child a {
+        color: #d32f2f;
+    }
+</style>
+
+<!-- JavaScript xử lý popup -->
+<script>
+    $(document).ready(function() {
+        var $btnProfile = $('#btnMobileProfile');
+        var $popup = $('#mobileNavPopup');
+        var $overlay = $('#mobileNavPopupOverlay');
+        
+        // Hiển thị popup khi click "Cá nhân"
+        $btnProfile.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            $popup.fadeIn(200);
+            $('body').css('overflow', 'hidden'); // Prevent scroll
+        });
+        
+        // Đóng popup khi click overlay
+        $overlay.on('click', function() {
+            $popup.fadeOut(200);
+            $('body').css('overflow', '');
+        });
+        
+        // Đóng popup khi click bên ngoài
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.mobile-nav-popup-content, #btnMobileProfile').length) {
+                $popup.fadeOut(200);
+                $('body').css('overflow', '');
+            }
+        });
+        
+        // Load số dư UP
+        $.ajax({
+            url: '@Url.Action("GetBalance", "Account")',
+            type: 'GET',
+            success: function(response) {
+                if (response && response.success && response.balances) {
+                    // Tìm ví UP (WalletType = 1)
+                    var upWallet = response.balances.find(function(b) { 
+                        return b.walletType === 1 || b.WalletType === 1; 
+                    });
+                    if (upWallet) {
+                        var balance = upWallet.balance || upWallet.Balance || 0;
+                        $('#upBalance').text(balance.toLocaleString('vi-VN') + ' UP');
+                    }
+                }
+            },
+            error: function() {
+                console.log('Không thể tải số dư UP');
+            }
+        });
+    });
+</script>

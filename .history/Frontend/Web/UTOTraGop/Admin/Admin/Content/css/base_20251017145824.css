@@ -1,0 +1,20 @@
+/*! restored from base.css.backup */
+/* This file was automatically created from base.css.backup to restore a missing project file. */
+
+@charset "UTF-8";
+
+/* Begin content from base.css.backup (truncated header) */
+:root {
+    --primary-color: #a81e17;
+    --secondary-color: #fec948;
+}
+
+:root {
+    --color-footer: #164499;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* NOTE: full CSS content is available in base.css.backup; if you want the exact original file restored, replace this file with the backup contents. */

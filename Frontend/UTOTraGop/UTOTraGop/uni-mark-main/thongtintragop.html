@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+   <!--  -->
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link href="https://getbootstrap.com/docs/5.2/assets/css/docs.css" rel="stylesheet">
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   <!-- swiper -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+   <!-- styles -->
+   <!-- <link rel="stylesheet" href="./assets/styles/tailwind-base.css"> -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+   <link rel="stylesheet" href="./assets/styles/fontawesome-6.1/css/all.min.css">
+   <link rel="stylesheet" href="./assets/styles/base.css">
+   <link rel="stylesheet" href="./assets/styles/main.css">
+
+   <link rel="icon" href="./assets/images/unimarkfav.png">
+   
+   <title>Uni Mark</title>
+</head>
+<body>
+   <header id="header" class="header hidden-m-t "></header>
+   <header id="header-mobile" class="header-mobile hide-on-pc hidden-low-pc"></header>
+   
+   <div id="button-group"></div>
+
+<div id="loading"></div>
+
+   <div class="main-content hiden-scroll-bar">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 mb-3 mb-m-0">
+            <div class="breadcrumb-custom primary-block">
+               <div class="container">
+                  <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                     <ol class="breadcrumb mb-0 ">
+                        <li class="breadcrumb-item"><a href="/">Trang Chủ</a></li>
+                        <li class="breadcrumb-item"><a href="">Thông tin trả góp</a></li>
+                     </ol>
+                  </nav>
+               </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="primary-title tragop-title" style="color: black;">
+              Thông tin trả góp
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-group tragop-select">
+              <div class="checkout-title">
+                <i class="fa-solid fa-money-bill"></i>
+                Chọn mã đơn hàng để trả góp
+              </div>
+
+              <select name="txtWallet" class="form-control">
+                <option value="">Chọn Mã đơn hàng</option>
+                <option value="0" balance="0">tgh12345678@@</option>
+                <option value="1" balance="0">vntgh147852369@@</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="primary-block my-3 m-m-0 p-2">
+              <div class="primary-title tragop-title sub d-flex justify-content-center px-2">
+                <p style="max-width: 850px;">
+                  Thông tin trả góp: <br> MÁY CÔNG NGHỆ VẬT LÝ TRỊ LIỆU LƯỢNG TỬ XUNG ĐIỆN TOÀN THÂN
+                </p>
+              </div>
+              <!-- SO KY TRA GOP -->
+              <div class="col-12 mt-3">
+                <div class="primary-text" style="padding-left: 10px; font-weight: 600;">
+                  Số kỳ trả góp:
+                </div>
+              </div>
+              <div class="phase-wrapper">
+                <div class="row">
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase done">
+                      01
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase over">
+                      02
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase selected">
+                      03
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase selected">
+                      04
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      05
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      06
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      07
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      08
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      09
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      10
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      11
+                    </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-1 col-3">
+                    <div class="d-flex justify-content-center">
+                      <div class="phase">
+                      12
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FORM -->
+              <div class="row mx-4 m-m-2">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <div class="checkout-title">
+                      TỔNG TIỀN TRẢ SAU<span class="primary-text">*</span>
+                    </div>
+                    <input class="form-control" placeholder="TỔNG TIỀN TRẢ SAU" name="FullName" autocomplete="off" value="10.200.000">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <div class="checkout-title">
+                      SỐ TIỀN CẦN THANH TOÁN MỖI KỲ<span class="primary-text">*</span>
+                    </div>
+                    <input class="form-control" placeholder="SỐ TIỀN CẦN THANH TOÁN MỖI KỲ" name="FullName" autocomplete="off" value="850.000">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <div class="checkout-title">
+                      SỐ LƯỢNG KỲ THANH TOÁN<span class="primary-text">*</span>
+                    </div>
+                    <div class="d-flex relative">
+                      <input class="form-control" id="quantity-input" placeholder="SỐ LƯỢNG KỲ THANH TOÁN" name="FullName" type="number" step="1" value="2">
+                      <div class="input-arrows-wrapper d-flex flex-column">
+                        <div class="input-arrows-icon align-items-start" id="increase-button">
+                          ▲
+                        </div>
+                        <div class="input-arrows-icon align-items-end" id="decrease-button">
+                          ▼
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <div class="checkout-title">
+                      TỔNG TIỀN THANH TOÁN<span class="primary-text">*</span>
+                    </div>
+                    <input class="form-control" placeholder="TỔNG TIỀN THANH TOÁN" name="FullName" autocomplete="off" value="1.700.000">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <div class="checkout-title">
+                      NGÀY HẠN THANH TOÁN<span class="primary-text">*</span>
+                    </div>
+                    <input class="form-control" placeholder="NGÀY HẠN THANH TOÁN" name="FullName" autocomplete="off" value="16/05/2025">
+                  </div>
+                </div>
+              </div>
+
+              <!-- TOTAL -->
+              <div class="col-12">
+                <p class="primary-title mt-3">
+                  <span class="tragop-total-sub">TỔNG TIỀN ĐƯỢC HOÀN :</span>
+                  <span class="tragop-total-value primary-text">1.700.000đ</span>
+                </p>
+
+                <div class="form-check d-flex justify-content-center mb-2 mt-2">
+                  <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3c">
+                  <label class="form-check-label" for="form2Example3">
+                    Tôi đồng ý với tất cả <a class="main-login-link" href="">các điều khoản</a>.
+                  </label>
+                </div>
+
+                <div class="d-flex justify-content-center mb-3 mt-2">
+                  <button data-bs-toggle="modal" data-bs-target="#paymentModal" class="detail-buy-button primary-button text-md" style="max-width: 400px;">
+                    Thanh toán
+                  </button>
+                </div>
+              </div>
+            </div>  
+          </div>
+        </div>
+      </div>
+   </div>
+   
+   <nav id="nav" class="navigation-tab hide-on-pc hidden-low-pc"></nav>
+   <footer id="footer" class="footer hidden-m-t"></footer>
+
+  <!-- Modal -->
+  <div class="modal quan-ly-don-hang-modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="width: fit-content; max-width: fit-content">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Thanh toán</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container p-0">
+            <div class="row">
+              <div class="col-lg-4">
+                <div
+                  class="info-deposit card card-block card-stretch card-height rtl-mode"
+                  style="padding: 10px; overflow-x: auto; height: 168px"
+                >
+                  <table>
+                    <tbody>
+                      <tr>
+                        <th colspan="2" class="text-center">
+                          <h4 langkey="transfer_information" style="font-size: 18px">Thông tin chuyển tiền</h4>
+                        </th>
+                      </tr>
+                      <tr class="text-sm">
+                        <td><div class="mt-2"></div></td>
+                        <td><div class=""></div></td>
+                      </tr>
+                      <tr class="text-sm">
+                        <td>Ngân hàng:</td>
+                        <td class="d-flex justify-content-end copy" text="SACOMBANK">
+                          SACOMBANK &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                        </td>
+                      </tr>
+                      <tr class="text-sm">
+                        <td>Chi nhánh:</td>
+                        <td class="d-flex justify-content-end copy" text="Ho Chi Minh">
+                          Ho Chi Minh &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                        </td>
+                      </tr>
+                      <tr class="text-sm">
+                        <td>Chủ tài khoản:</td>
+                        <td class="d-flex justify-content-end copy" text="DAM TO UYEN">
+                          DAM TO UYEN &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                        </td>
+                      </tr>
+                      <tr class="text-sm">
+                        <td>Số tài khoản:</td>
+                        <td class="d-flex justify-content-end">
+                          <b class="copy" text="060242421291"
+                            >060242421291 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i
+                          ></b>
+                        </td>
+                      </tr>
+                      <tr class="text-sm">
+                        <td>Ghi chú:</td>
+                        <td class="d-flex justify-content-end">
+                          <b style="color: #f74e4e" class="copy" text="UN23700494"
+                            >UN23700494 &nbsp; <i class="fa fa-clone" aria-hidden="true"></i
+                          ></b>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="col-lg-3 checkout-qr">
+                <div
+                  class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2"
+                  style="text-align: center"
+                >
+                  <img
+                    src="./assets/images/qr.png"
+                    style="
+                      width: 125px;
+                      max-width: 100%;
+                      margin-bottom: 10px;
+                      margin: auto;
+                      margin-bottom: 0;
+                      margin-top: 0;
+                    "
+                  />
+                  <div>
+                    <b style="border-bottom: unset; font-size: 12px" langkey="scan_qr_code_to_transfer_money"
+                      >QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div
+                  class="info-deposit card card-block card-stretch card-height rtl-mode"
+                  style="padding: 10px; overflow-x: auto; height: 168px"
+                >
+                  <h3 class="title-name text-center text-lg">
+                    <i class="fa fa-exclamation-triangle" style="color: orange"></i>
+                    <b langkey="caution">Lưu ý</b>
+                  </h3>
+                  <div class="gaps-1x"></div>
+                  <ul class="content-note text-xs font-bold">
+                    <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                    <li>
+                      <span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span>
+                    </li>
+                    <li>
+                      <span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span>
+                    </li>
+                    <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                    <li><span>- Số tiền hoàn của bạn sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                    <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <a
+            href="./success-tragop-hangthang.html"
+            type="button"
+            class="detail-buy-button primary-button"
+            style="max-width: 300px"
+          >
+            Tiếp tục&emsp;
+            <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+<script src="./assets/scripts/utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Get the input element and the buttons
+  const input = document.getElementById('quantity-input');
+  const increaseButton = document.getElementById('increase-button');
+  const decreaseButton = document.getElementById('decrease-button');
+
+  // Function to increase the value
+  function increaseValue() {
+    const step = parseInt(input.getAttribute('step'), 10) || 1;
+    const newValue = parseInt(input.value, 10) + step;
+    input.value = Math.min(12, newValue); // Ensure value doesn't go above 12
+  }
+
+  // Function to decrease the value
+  function decreaseValue() {
+    const step = parseInt(input.getAttribute('step'), 10) || 1;
+    const newValue = parseInt(input.value, 10) - step;
+    input.value = Math.max(1, newValue); // Ensure value doesn't go below 1
+  }
+
+  // Add event listeners to the buttons
+  increaseButton.addEventListener('click', increaseValue);
+  decreaseButton.addEventListener('click', decreaseValue);
+</script>

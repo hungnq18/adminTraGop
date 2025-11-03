@@ -1,0 +1,419 @@
+@{
+    ViewBag.Title = "Quản lý trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Filter Section -->
+<div class="filter-section">
+    <div class="filter-row">
+        <div class="filter-group">
+            <label>Từ khóa</label>
+            <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+        </div>
+        <div class="filter-group">
+            <label>Từ ngày</label>
+            <input type="date" class="form-control" id="filterFromDate" value="01/01/2020" />
+        </div>
+        <div class="filter-group">
+            <label>Đến ngày</label>
+            <input type="date" class="form-control" id="filterToDate" value="31/12/2025" />
+        </div>
+        <div class="filter-group">
+            <label>VP phụ trách</label>
+            <select class="form-control" id="filterVP">
+                <option value="">Tất cả</option>
+                <option value="VP A">VP A</option>
+                <option value="VP B">VP B</option>
+                <option value="VP C">VP C</option>
+                <option value="VP D">VP D</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Loại đơn</label>
+            <select class="form-control" id="filterOrderType">
+                <option value="">Tất cả</option>
+                <option value="Trả góp">Trả góp</option>
+                <option value="Đổi điểm">Đổi điểm</option>
+                <option value="Giá sỉ">Giá sỉ</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Giao hàng</label>
+            <select class="form-control" id="filterDelivery">
+                <option value="">Tất cả</option>
+                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                <option value="Đang giao hàng">Đang giao hàng</option>
+                <option value="Đã giao hàng">Đã giao hàng</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button type="button" class="btn btn-primary" onclick="searchOrders()">
+            <i class="fas fa-search"></i> Tìm kiếm
+        </button>
+        <button type="button" class="btn btn-warning" onclick="clearFilters()">
+            <i class="fas fa-times"></i> Xóa lọc
+        </button>
+        <button type="button" class="btn btn-success" onclick="exportData()">
+            <i class="fas fa-file-export"></i> Xuất file
+        </button>
+        <button type="button" class="btn btn-primary" onclick="printOrders()">
+            <i class="fas fa-print"></i> In đơn đã chọn
+        </button>
+        <button type="button" class="btn btn-info" onclick="printCurrent()">
+            <i class="fas fa-print"></i> In trang hiện tại
+        </button>
+    </div>
+</div>
+
+<!-- Orders Table -->
+<div class="orders-table-container">
+    <table class="table table-bordered table-hover" id="ordersTable">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll" /></th>
+                <th>Mã đơn hàng</th>
+                <th>Thời gian đặt hàng</th>
+                <th>Tên khách hàng</th>
+                <th>Loại đơn</th>
+                <th>Giá trị đơn</th>
+                <th>VP phụ trách</th>
+                <th>Thanh toán</th>
+                <th>Giao hàng</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD001</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>25,500,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD001')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD001')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD001')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD002</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>2,596,321</td>
+                <td></td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD002')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD002')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD002')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD003</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>23,000,000</td>
+                <td></td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Chờ xác nhận</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD003')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD003')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD003')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD004</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Giá sỉ</td>
+                <td>3,000,000</td>
+                <td>VP C</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đang giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD004')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD004')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD004')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD005</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>26,000,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đang giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD005')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD005')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD005')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD006</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>30,000,000</td>
+                <td>VP B</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD006')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD006')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD006')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD007</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Đổi điểm</td>
+                <td>300,000</td>
+                <td>VP D</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD007')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD007')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD007')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD008</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Giá sỉ</td>
+                <td>250,000</td>
+                <td>VP D</td>
+                <td><span class="badge badge-paid">Đã thanh toán</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD008')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD008')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD008')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="order-checkbox" /></td>
+                <td>HD009</td>
+                <td>12/09/2025 14:55</td>
+                <td>Nguyễn Văn A</td>
+                <td>Trả góp</td>
+                <td>12,000,000</td>
+                <td>VP A</td>
+                <td><span class="badge badge-unpaid">Trả góp</span></td>
+                <td>Đã giao hàng</td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-action dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            Hành động <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewDetails('HD009')"><i class="fas fa-eye"></i> Xem chi tiết</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="viewVP('HD009')"><i class="fas fa-user-tie"></i> Phân bổ VP</a></li>
+                            <li><a class="dropdown-item" href="javascript:void(0);" onclick="cancelOrder('HD009')"><i class="fas fa-times-circle"></i> Hủy đơn</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">›</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    // Search transfers
+    function searchTransfers() {
+        var keyword = $('#filterKeyword').val();
+        var fromDate = $('#filterFromDate').val();
+        var toDate = $('#filterToDate').val();
+        
+        $.ajax({
+            url: '@Url.Action("GetTransfers", "Transfers")',
+            type: 'GET',
+            data: {
+                keyword: keyword,
+                fromDate: fromDate,
+                toDate: toDate
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Update table with filtered data
+                    updateTransfersTable(response.data);
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi tìm kiếm');
+            }
+        });
+    }
+
+    // Clear filters
+    function clearFilters() {
+        $('#filterKeyword').val('');
+        $('#filterFromDate').val('2020-01-01');
+        $('#filterToDate').val('2025-11-09');
+        
+        $.ajax({
+            url: '@Url.Action("ClearFilter", "Transfers")',
+            type: 'POST',
+            success: function(response) {
+                if (response.success) {
+                    searchTransfers();
+                }
+            }
+        });
+    }
+
+    // Confirm transfer
+    function confirmTransfer() {
+        var walletType = $('#walletType').val();
+        var senderAccount = $('#senderAccount').val();
+        var receiverAccount = $('#receiverAccount').val();
+        var amount = $('#transferAmount').val();
+        var note = $('#transferNote').val();
+
+        if (!receiverAccount) {
+            alert('Vui lòng nhập tài khoản người nhận');
+            return;
+        }
+
+        if (!amount) {
+            alert('Vui lòng nhập số tiền chuyển');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ConfirmTransfer", "Transfers")',
+            type: 'POST',
+            data: {
+                walletType: walletType,
+                senderAccount: senderAccount,
+                receiverAccount: receiverAccount,
+                amount: amount,
+                note: note
+            },
+            success: function(response) {
+                if (response.success) {
+                    alert(response.message);
+                    // Clear form
+                    $('#transferForm')[0].reset();
+                    // Refresh table
+                    searchTransfers();
+                }
+            },
+            error: function() {
+                alert('Có lỗi xảy ra khi xác nhận chuyển tiền');
+            }
+        });
+    }
+
+    // Update transfers table
+    function updateTransfersTable(data) {
+        var tbody = $('#transfersTable tbody');
+        tbody.empty();
+        
+        $.each(data, function(index, item) {
+            var row = '<tr>' +
+                '<td>' + item.Time + '</td>' +
+                '<td class="text-primary">' + item.Sender + '</td>' +
+                '<td class="text-primary">' + item.Receiver + '</td>' +
+                '<td>' + item.TransactionCode + '</td>' +
+                '<td class="text-right">' + item.Amount + '</td>' +
+                '<td>' + item.Type + '</td>' +
+                '<td>' + item.Wallet + '</td>' +
+                '<td>' + item.Note + '</td>' +
+                '</tr>';
+            tbody.append(row);
+        });
+    }
+</script>
+}

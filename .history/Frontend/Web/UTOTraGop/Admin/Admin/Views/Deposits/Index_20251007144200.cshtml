@@ -1,0 +1,258 @@
+@{
+    ViewBag.Title = "Quản lý nạp tiền";
+}
+
+<div class="deposits-container">
+    <!-- Filter Section -->
+    <div class="deposits-filter">
+        <div class="filter-row-compact">
+            <div class="filter-item-compact">
+                <label>Từ khóa</label>
+                <input type="text" class="form-control" id="filterKeyword" placeholder="" />
+            </div>
+            
+            <div class="filter-item-compact">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="filterFromDate" value="2020-01-01" />
+            </div>
+            
+            <div class="filter-item-compact">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="filterToDate" value="2025-11-09" />
+            </div>
+            
+            <div class="filter-item-compact">
+                <label>Trạng thái</label>
+                <select class="form-control" id="filterStatus">
+                    <option value="">Tất cả</option>
+                    <option value="Thành công">Thành công</option>
+                    <option value="ChềEduyệt">ChềEduyệt</option>
+                    <option value="Thu một phần">Thu một phần</option>
+                    <option value="Từ chối">Từ chối</option>
+                </select>
+            </div>
+            
+            <div class="filter-actions-compact">
+                <button type="button" class="btn btn-info btn-compact" onclick="searchDeposits()">
+                    <i class="fas fa-search"></i> Tìm kiếm
+                </button>
+                <button type="button" class="btn btn-warning btn-compact" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Xóa lọc
+                </button>
+                <button type="button" class="btn btn-success btn-compact" onclick="exportDeposits()">
+                    <i class="fas fa-file-excel"></i> Xuất Excel
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Deposits Table -->
+    <div class="deposits-table-container">
+        <!-- Bulk Actions Bar -->
+        <div id="bulkActionsBar" style="display: none; background: #e3f2fd; padding: 10px 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #90caf9;">
+            <span style="margin-right: 15px;"><strong id="selectedCount">0</strong> giao dịch được chọn</span>
+            <button class="btn btn-success btn-sm" onclick="bulkCollectFull()">
+                <i class="fas fa-check-double"></i> Thu tất cả (hàng loạt)
+            </button>
+            <button class="btn btn-warning btn-sm" onclick="bulkCollectPartial()">
+                <i class="fas fa-percent"></i> Thu một phần (hàng loạt)
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="clearSelection()">
+                <i class="fas fa-times"></i> BềEchọn
+            </button>
+        </div>
+        
+        <table class="table table-bordered table-hover" id="depositsTable">
+            <thead>
+                <tr>
+                    <th style="width: 40px;">
+                        <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()" />
+                    </th>
+                    <th>Tùy chọn</th>
+                    <th>Thời gian</th>
+                    <th>Thành viên nạp</th>
+                    <th>Mã giao dịch</th>
+                    <th>SềEtiền</th>
+                    <th>Ví</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody id="depositsTableBody">
+                <!-- Sample Data matching image -->
+                <tr data-deposit-id="1">
+                    <td><input type="checkbox" class="deposit-checkbox" onchange="updateBulkActions()" /></td>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(1, 'HUONGQUEEN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(1, 'HUONGQUEEN')">Thu tiền một phần</button>
+                    </td>
+                    <td>06-08-2025 15:02</td>
+                    <td class="text-primary">HUONGQUEEN</td>
+                    <td>IV00080214</td>
+                    <td class="text-success">11,915,392</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr data-deposit-id="2">
+                    <td><input type="checkbox" class="deposit-checkbox" onchange="updateBulkActions()" /></td>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(2, 'NGUYENHATTN1961')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(2, 'NGUYENHATTN1961')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 19:46</td>
+                    <td class="text-primary">NGUYENHATTN1961</td>
+                    <td>IV52341937</td>
+                    <td class="text-success">1,260,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(3, 'LUONGANHHANG')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(3, 'LUONGANHHANG')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 19:19</td>
+                    <td class="text-primary">LUONGANHHANG</td>
+                    <td>IV24000889</td>
+                    <td class="text-success">1,000,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(4, 'DAOTHANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(4, 'DAOTHANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 17:15</td>
+                    <td class="text-primary">DAOTHANHVP</td>
+                    <td>IV36826328</td>
+                    <td class="text-success">2,688,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(5, 'DOLINHTN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(5, 'DOLINHTN')">Thu tiền một phần</button>
+                    </td>
+                    <td>05-09-2025 11:37</td>
+                    <td class="text-primary">DOLINHTN</td>
+                    <td>IV27861800</td>
+                    <td class="text-success">3,616,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(6, 'NGUYENVVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(6, 'NGUYENVVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 19:49</td>
+                    <td class="text-primary">NGUYENVVP</td>
+                    <td>IV50770048</td>
+                    <td class="text-success">5,000,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(7, 'LENHUONG1979')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(7, 'LENHUONG1979')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 17:06</td>
+                    <td class="text-primary">LENHUONG1979</td>
+                    <td>IV11668472</td>
+                    <td class="text-success">2,520,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(8, 'BUIHIEN')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(8, 'BUIHIEN')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 18:57</td>
+                    <td class="text-primary">BUIHIEN</td>
+                    <td>IV48511737</td>
+                    <td class="text-success">8,252,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(9, 'TINMYT56')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(9, 'TINMYT56')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 16:22</td>
+                    <td class="text-primary">TINMYT56</td>
+                    <td>IV89653787</td>
+                    <td class="text-success">1,365,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(10, 'MAICHUVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(10, 'MAICHUVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>04-09-2025 11:26</td>
+                    <td class="text-primary">MAICHUVP</td>
+                    <td>IV27089156</td>
+                    <td class="text-success">4,256,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(11, 'HAILANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(11, 'HAILANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>03-09-2025 15:97</td>
+                    <td class="text-primary">HAILANHVP</td>
+                    <td>IV43668644</td>
+                    <td class="text-success">2,240,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button class="btn-approve" onclick="approveDeposit(12, 'LANANHVP')">Thu tiền tất cả</button>
+                        <button class="btn-reject" onclick="rejectDeposit(12, 'LANANHVP')">Thu tiền một phần</button>
+                    </td>
+                    <td>03-09-2025 12:57</td>
+                    <td class="text-primary">LANANHVP</td>
+                    <td>IV50233822</td>
+                    <td class="text-success">2,052,000</td>
+                    <td>Ví tiêu dùng</td>
+                    <td><span class="badge badge-success">Thành công</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-container" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+        <div class="pagination-info">
+            <span id="paginationInfo">Hiển thềE<strong id="currentPageStart">1</strong>-<strong id="currentPageEnd">10</strong> của <strong id="totalRecords">12</strong> giao dịch</span>
+        </div>
+        <div class="pagination-controls" style="display: flex; gap: 10px;">
+            <select class="form-control" id="pageSize" style="width: 120px;" onchange="changePageSize()">
+                <option value="10" selected>10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+                <option value="100">100 / trang</option>
+            </select>
+            <button class="btn btn-secondary" id="btnPrevPage" onclick="goToPrevPage()">
+                <i class="fas fa-chevron-left"></i> Trước
+            </button>
+            <span id="pageNumbers" style="display: flex; gap: 5px;"></span>
+            <button class="btn btn-secondary" id="btnNextPage" onclick="goToNextPage()">
+                Sau <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/demo-data.js"></script>
+    <script src="~/Scripts/deposits.js"></script>
+}

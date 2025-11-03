@@ -1,0 +1,274 @@
+@{
+    ViewBag.Title = "Thống kê";
+}
+
+<div class="statistics-container-v2">
+    <!-- Date Filter Section -->
+    <div class="filter-bar-top">
+        <div class="filter-inputs-group">
+            <div class="filter-item">
+                <label>Từ ngày</label>
+                <input type="date" class="form-control" id="fromDate" value="2025-09-01">
+            </div>
+            <div class="filter-item">
+                <label>Đến ngày</label>
+                <input type="date" class="form-control" id="toDate" value="2025-09-30">
+            </div>
+        </div>
+        <div class="filter-buttons-group">
+            <button type="button" class="btn btn-info" onclick="updateStatistics()">Thống kê</button>
+            <button type="button" class="btn btn-success" onclick="exportReport()">Xuất File</button>
+        </div>
+    </div>
+
+    <!-- Financial Statistics Section -->
+    <div class="stats-section-v2">
+        <div class="section-header-green">Thống kê tài chính</div>
+        <div class="stats-grid-v2 grid-3col">
+        <div class="stats-grid-v2 grid-3col">
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="totalDeposit">54,224,382</div>
+                <div class="card-label">Tổng nạp điểm</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="totalWithdraw">2,645,000</div>
+                <div class="card-label">Tổng rút</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="pendingWithdraw">2,645,000</div>
+                <div class="card-label">Chờ rút</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="consumerWallet">16,652,200</div>
+                <div class="card-label">Tổng VỊ tiêu dùng</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="rewardWallet">27,363,242</div>
+                <div class="card-label">Tổng vị VỊ thưởng</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="card-value" id="tax">620,900</div>
+                <div class="card-label">Tổng thuế TNCN</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Statistics Section -->
+    <div class="stats-section-v2">
+        <div class="section-header-green">Thống kê tổng đơn hàng</div>
+        <div class="stats-grid-v2 grid-4col">
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="card-value" id="totalSales">189,064,500</div>
+                <div class="card-label">Tổng bán sản phẩm</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="card-value" id="totalOrders">49</div>
+                <div class="card-label">Tổng đơn hàng</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="card-value" id="pendingOrders">6</div>
+                <div class="card-label">Đơn hàng chưa giao</div>
+            </div>
+            
+            <div class="stat-card-v2">
+                <div class="card-icon-topright">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="card-value" id="deliveredOrders">43</div>
+                <div class="card-label">Đơn hàng đã giao</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Order Statistics Section -->
+    <div class="stats-section-v2">
+        <div class="section-header-green">Thống kê đơn hàng hôm nay</div>
+        <div class="table-section-v2">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Loại đơn hàng</th>
+                            <th>Số lượng</th>
+                            <th>Tổng giá trị</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailyOrdersTable">
+                        <tr>
+                            <td colspan="5" class="text-center">Không có đơn hàng nào hôm nay</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function updateStatistics() {
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            
+            if (!fromDate || !toDate) {
+                toastr.warning('Vui lòng chọn khoảng thời gian');
+                return;
+            }
+            
+            if (new Date(fromDate) > new Date(toDate)) {
+                toastr.error('Ngày bắt đầu phải nhỏ hơn ngày kết thúc');
+                return;
+            }
+            
+            // Show loading
+            $('.statistics-container').addClass('loading');
+            
+            // Get Financial Data
+            $.ajax({
+                url: '@Url.Action("GetFinancialData", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        updateFinancialDisplay(response.data);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi tải dữ liệu tài chính');
+                }
+            });
+            
+            // Get Order Data
+            $.ajax({
+                url: '@Url.Action("GetOrderData", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        updateOrderDisplay(response.data);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                    $('.statistics-container').removeClass('loading');
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi tải dữ liệu đơn hàng');
+                    $('.statistics-container').removeClass('loading');
+                }
+            });
+        }
+        
+        function updateFinancialDisplay(data) {
+            $('#totalDeposit').text(formatNumber(data.totalDeposit));
+            $('#totalWithdraw').text(formatNumber(data.totalWithdraw));
+            $('#pendingWithdraw').text(formatNumber(data.pendingWithdraw));
+            $('#consumerWallet').text(formatNumber(data.consumerWallet));
+            $('#rewardWallet').text(formatNumber(data.rewardWallet));
+            $('#tax').text(formatNumber(data.tax));
+        }
+        
+        function updateOrderDisplay(data) {
+            $('#totalSales').text(formatNumber(data.totalSales));
+            $('#totalOrders').text(data.totalOrders);
+            $('#pendingOrders').text(data.pendingOrders);
+            $('#deliveredOrders').text(data.deliveredOrders);
+        }
+        
+        function formatNumber(num) {
+            return new Intl.NumberFormat('vi-VN').format(num);
+        }
+        
+        function exportReport() {
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+            
+            if (!fromDate || !toDate) {
+                toastr.warning('Vui lòng chọn khoảng thời gian');
+                return;
+            }
+            
+            $.ajax({
+                url: '@Url.Action("ExportReport", "Statistics")',
+                type: 'POST',
+                data: { 
+                    fromDate: fromDate, 
+                    toDate: toDate,
+                    reportType: 'comprehensive',
+                    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        if (response.downloadUrl) {
+                            window.open(response.downloadUrl, '_blank');
+                        }
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi xuất báo cáo');
+                }
+            });
+        }
+        
+        $(document).ready(function() {
+            // Set default dates (current month)
+            var today = new Date();
+            var firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            var lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            
+            $('#fromDate').val(firstDay.toISOString().split('T')[0]);
+            $('#toDate').val(lastDay.toISOString().split('T')[0]);
+            
+            // Auto-load statistics on page load
+            updateStatistics();
+        });
+    </script>
+}

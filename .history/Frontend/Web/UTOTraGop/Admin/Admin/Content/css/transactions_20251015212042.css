@@ -1,0 +1,933 @@
+﻿============================================= */
+
+.transactions-container {
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Filter Section */
+.transactions-filter {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    width: 90%;
+    box-sizing: border-box;
+}
+
+.transactions-container .filter-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.transactions-container .filter-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.transactions-container .filter-item label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.transactions-container .filter-item .form-control {
+    height: 36px;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.transactions-container .filter-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.transactions-container .filter-actions .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.transactions-container .btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.transactions-container .btn-info:hover {
+    background: #138496;
+}
+
+.transactions-container .btn-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.transactions-container .btn-warning:hover {
+    background: #e0a800;
+}
+
+.transactions-container .btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.transactions-container .btn-primary:hover {
+    background: #0056b3;
+}
+
+/* Transactions Table */
+.transactions-table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#transactionsTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+#transactionsTable thead {
+    background: #f8f9fa;
+}
+
+#transactionsTable th {
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    text-align: left;
+}
+
+#transactionsTable td {
+    padding: 10px;
+    font-size: 13px;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+#transactionsTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#transactionsTable .text-danger {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+    #transactionsTable .text-success {
+        color: #23ac90;
+        font-weight: 600;
+    }
+
+/* Action Button */
+.btn-action-sm {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-view {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #138496;
+    transform: scale(1.1);
+}
+
+/* Pagination */
+.transactions-pagination {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #666;
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-page {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-page:hover:not(:disabled) {
+    background: #e9ecef;
+}
+
+.btn-page.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.btn-page:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .filter-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .transactions-pagination {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .transactions-table-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-actions {
+        flex-direction: column;
+    }
+    
+    .filter-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* ===============================================
+   DEPOSITS PAGE STYLES
+   =============================================== */
+
+.deposits-container {
+    padding: 20px;
+}
+
+/* Compact Filter Section */
+.deposits-filter {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.filter-row-compact {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-item-compact {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+}
+
+.filter-item-compact label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.filter-item-compact .form-control {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    height: 36px;
+}
+
+.filter-actions-compact {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.btn-compact {
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    transition: all 0.2s ease;
+}
+
+.btn-compact:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.btn-compact i {
+    font-size: 12px;
+}
+
+/* Deposits Table */
+.deposits-table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#depositsTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+#depositsTable thead {
+    background: #f8f9fa;
+}
+
+#depositsTable th {
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    text-align: left;
+}
+
+#depositsTable td {
+    padding: 10px;
+    font-size: 13px;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+#depositsTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#depositsTable .text-primary {
+    color: #007bff;
+    font-weight: 600;
+}
+
+    #depositsTable .text-success {
+        color: #23ac90;
+        font-weight: 600;
+    }
+
+/* Action Buttons in Table */
+.btn-approve,
+.btn-reject {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin: 2px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-approve {
+    background: #23ac90;
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #c82333;
+    transform: translateY(-1px);
+}
+
+.btn-reject {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-reject:hover {
+    background: #c82333;
+    transform: translateY(-1px);
+}
+
+/* Badge Styles */
+#depositsTable .badge {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .filter-row-compact {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-row-compact {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-item-compact {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .filter-actions-compact {
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .btn-compact {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .deposits-table-container {
+        overflow-x: auto;
+    }
+    
+    .btn-approve,
+    .btn-reject {
+        display: block;
+        width: 100%;
+        margin: 2px 0;
+    }
+}
+
+
+/* ===============================================
+   TRANSFERS PAGE STYLES
+   =============================================== */
+
+.transfers-container {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 20px;
+    padding: 20px;
+    height: calc(100vh - 100px);
+}
+
+/* Left Panel: Transfer Form */
+.transfer-form-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    height: fit-content;
+
+}
+
+.transfer-form-panel .panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #B71C1C;
+}
+
+.transfer-form-panel .form-group {
+    margin-bottom: 18px;
+}
+
+.transfer-form-panel .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.transfer-form-panel .form-control {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+}
+
+.transfer-form-panel .form-control:focus {
+    outline: none;
+    border-color: #28a745;
+    box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.1);
+}
+
+    .transfer-form-panel .btn-confirm {
+        width: auto;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        background: #28a745;
+        color: white;
+        border: none;
+        background-color: #28a745;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+.transfer-form-panel .btn-confirm:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.transfer-form-panel .btn-confirm i {
+    font-size: 14px;
+}
+
+/* Right Panel: Transfer History */
+.transfer-history-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.transfer-history-panel .panel-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #B71C1C;
+}
+
+/* Transfer Filter */
+.transfer-filter {
+    background: #f8f9fa;
+    padding: 15px;
+    grid-template-columns: repeat(5, 1fr) auto;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* Transfer Table */
+.transfer-table-container {
+    flex: 1;
+    overflow: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+
+#transfersTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#transfersTable thead {
+    background: #f8f9fa;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#transfersTable th {
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    text-align: left;
+}
+
+#transfersTable td {
+    padding: 8px;
+    font-size: 13px;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+#transfersTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#transfersTable .text-primary {
+    color: #007bff;
+    font-weight: 600;
+}
+
+#transfersTable .text-right {
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .transfers-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    
+    .transfer-form-panel {
+        max-width: 100%;
+    }
+    
+    .transfer-history-panel {
+        height: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .transfers-container {
+        padding: 10px;
+    }
+    
+    .transfer-form-panel,
+    .transfer-history-panel {
+        padding: 15px;
+    }
+    
+    .transfer-table-container {
+        overflow-x: auto;
+    }
+    
+    #transfersTable {
+        font-size: 12px;
+    }
+    
+    #transfersTable th,
+    #transfersTable td {
+        padding: 6px;
+    }
+}
+
+
+/* ===============================================
+   WITHDRAWALS PAGE STYLES
+   =============================================== */
+
+.withdrawals-container {
+    padding: 20px;
+}
+
+/* Withdrawals Filter */
+.withdrawals-filter {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+    .withdrawals-filter .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) auto; /* 4 filters + 1 button group */
+        gap: 15px;
+        align-items: end;
+        margin-bottom: 15px;
+    }
+
+    .withdrawals-filter .filter-col,
+    .withdrawals-filter .filter-item {
+        display: flex;
+        flex-direction: column;
+    }
+.withdrawals-filter .filter-item label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.withdrawals-filter .form-control {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    height: 38px;
+}
+
+    .withdrawals-filter .filter-actions {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        justify-content: flex-start;
+    }
+
+.withdrawals-filter .btn-filter {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.withdrawals-filter .btn-filter:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.withdrawals-filter .btn-filter i {
+    font-size: 12px;
+}
+
+    .withdrawals-filter .btn-primary {
+        background: #23ac90;
+        color: white;
+    }
+
+        .withdrawals-filter .btn-primary:hover {
+            background: #27ac90;
+        }
+
+.withdrawals-filter .btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.withdrawals-filter .btn-warning:hover {
+    background: #e0a800;
+}
+
+.withdrawals-filter .btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.withdrawals-filter .btn-info:hover {
+    background: #138496;
+}
+
+/* Withdrawals Table */
+.withdrawals-table-container {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#withdrawalsTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+#withdrawalsTable thead {
+    background: #f8f9fa;
+}
+
+#withdrawalsTable th {
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border: 1px solid #dee2e6;
+    white-space: nowrap;
+    text-align: left;
+}
+
+#withdrawalsTable td {
+    padding: 10px;
+    font-size: 13px;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+#withdrawalsTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#withdrawalsTable .text-primary {
+    color: #007bff;
+    font-weight: 600;
+}
+
+#withdrawalsTable .text-right {
+    text-align: right;
+}
+
+#withdrawalsTable .text-muted {
+    color: #6c757d;
+}
+
+/* Detail Button */
+.btn-detail {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-detail:hover {
+    background: #e0a800;
+    transform: translateY(-1px);
+}
+
+/* Removed duplicate .btn-action - using the one in tragop section instead */
+
+.btn-action:hover {
+    transform: translateY(-1px);
+}
+
+.btn-approve {
+    background: #28a745;
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+.btn-cancel {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #c82333;
+}
+
+/* Badge Styles */
+#withdrawalsTable .badge {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: capitalize;
+}
+
+/* Pagination Info */
+.pagination-info {
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #6c757d;
+    border-top: 1px solid #dee2e6;
+    background: #f8f9fa;
+}
+
+.pagination-info span {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .withdrawals-filter .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .withdrawals-container {
+        padding: 10px;
+    }
+    
+    .withdrawals-filter {
+        padding: 15px;
+    }
+    
+    .withdrawals-filter .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .withdrawals-filter .filter-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .withdrawals-filter .btn-filter {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .withdrawals-table-container {
+        overflow-x: auto;
+    }
+    
+    .btn-action,
+    .btn-detail {
+        display: block;
+        width: auto;
+        margin: 2px 0;
+    }
+}
+
+
+/* ===============================================

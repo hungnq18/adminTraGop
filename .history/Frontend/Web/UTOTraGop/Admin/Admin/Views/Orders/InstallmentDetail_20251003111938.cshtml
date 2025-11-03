@@ -1,0 +1,523 @@
+@{
+    ViewBag.Title = "Chi tiết hồ sơ trả góp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="installment-detail-page">
+    
+    <!-- Page Title -->
+    <div class="page-header-detail">
+        <h2>[Chi tiết hồ sơ đã duyệt]</h2>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="detail-tabs">
+        <button class="detail-tab" onclick="location.href='@Url.Action("TraGop", "Orders")'">
+            <i class="fas fa-arrow-left"></i> Quay lại
+        </button>
+        <button class="detail-tab active">Chi tiết hồ sơ số HD001</button>
+        <button class="detail-tab tab-approved">
+            <i class="fas fa-check-circle"></i> Đã duyệt
+        </button>
+    </div>
+
+    <!-- Main Content Layout -->
+    <div class="detail-layout">
+        
+        <!-- Left Column (60%) -->
+        <div class="detail-left">
+            
+            <!-- General Info -->
+            <div class="card-section">
+                <h3 class="card-title">Thông tin chung</h3>
+                <div class="info-grid-2">
+                    <div class="info-row">
+                        <span class="info-label">Mã hồ sơ</span>
+                        <span class="info-value">HD001</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Mã đơn hàng</span>
+                        <span class="info-value">DH001</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Khách hàng</span>
+                        <span class="info-value">Nguyễn Văn A</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ngày duyệt</span>
+                        <span class="info-value">Ngày duyệt</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vận phẩm phụ trách</span>
+                        <span class="info-value">VP A</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ngày lập</span>
+                        <span class="info-value">12/09/2025 14:55</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Info -->
+            <div class="card-section">
+                <h3 class="card-title">Thông tin khách hàng</h3>
+                <div class="info-grid-2">
+                    <div class="info-row">
+                        <span class="info-label">CCCD</span>
+                        <span class="info-value">0123456789</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Số điện thoại</span>
+                        <span class="info-value">0909123987</span>
+                    </div>
+                    <div class="info-row full-width">
+                        <span class="info-label">Địa chỉ</span>
+                        <span class="info-value">243 Nguyễn Văn Lượng, Gò Vấp, TP Hồ Chí Minh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contract & Payment -->
+            <div class="card-section">
+                <h3 class="card-title">Hợp đồng & Thanh toán</h3>
+                <div class="payment-summary">
+                    <div class="payment-item">
+                        <span class="payment-label">Tổng giá trị hợp đồng</span>
+                        <span class="payment-value">25.000.000đ</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Trả trước</span>
+                        <span class="payment-value">13.000.000đ</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Số kỳ thanh toán</span>
+                        <span class="payment-value">12 kỳ</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Số kỳ đã trả</span>
+                        <span class="payment-value highlight">3/12 kỳ</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Số tiền đã trả</span>
+                        <span class="payment-value">16.000.000đ</span>
+                    </div>
+                    <div class="payment-item">
+                        <span class="payment-label">Còn lại</span>
+                        <span class="payment-value text-red">9.000.000đ</span>
+                    </div>
+                </div>
+                <div class="payment-note">
+                    Ghi chú thanh toán / lãi: Lãi suất ưu đãi 0% - Lần thanh toán gần nhất: 12/09/2025
+                </div>
+            </div>
+
+            <!-- Attachments -->
+            <div class="card-section">
+                <h3 class="card-title">Tài liệu đính kèm</h3>
+                <div class="attachment-list-new">
+                    <div class="attachment-row">
+                        <span>Hợp đồng góp (PDF)</span>
+                        <button class="btn-attachment">Xem</button>
+                    </div>
+                    <div class="attachment-row">
+                        <span>Ảnh CCCD</span>
+                        <button class="btn-attachment">Xem</button>
+                    </div>
+                    <div class="attachment-row">
+                        <span>Ảnh chân dung</span>
+                        <button class="btn-attachment">Xem</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column (40%) -->
+        <div class="detail-right">
+            
+            <!-- Actions -->
+            <div class="card-section">
+                <h3 class="card-title">Hành động</h3>
+                <div class="action-buttons-new">
+                    <button class="btn-action-new btn-remind" onclick="sendReminder()">
+                        <i class="fas fa-bell"></i> Nhắc nhở
+                    </button>
+                    <button class="btn-action-new btn-reject" onclick="showRejectConfirm()">
+                        <i class="fas fa-ban"></i> Từ chối
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="card-section">
+                <h3 class="card-title">Lịch sử thanh toán</h3>
+                <div class="payment-history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kỳ</th>
+                                <th>Ngày đến hạn</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày thanh toán</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>12/06/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-paid">Đã thanh toán</span></td>
+                                <td>12/06/2025 14:00</td>
+                                <td>Thanh toán kỳ 1 đúng hạn</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>10/06/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-paid">Đã thanh toán</span></td>
+                                <td>10/06/2025 09:23</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>12/07/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-paid">Đã thanh toán</span></td>
+                                <td>12/07/2025 14:29</td>
+                                <td>Thanh toán trễ 2 ngày</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>10/08/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-paid">Đã thanh toán</span></td>
+                                <td>10/08/2025 11:10</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>10/09/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-late">Trễ hạn</span></td>
+                                <td></td>
+                                <td>Trễ hạn</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>10/10/2025</td>
+                                <td>1.000.000đ</td>
+                                <td><span class="badge-pending">Chưa tới kỳ</span></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+/* Page Layout */
+.installment-detail-page {
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.page-header-detail {
+    margin-bottom: 15px;
+}
+
+.page-header-detail h2 {
+    font-size: 18px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Tabs */
+.detail-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-tab {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+}
+
+.detail-tab.active {
+    background: white;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.detail-tab.tab-approved {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.detail-tab:hover:not(.tab-approved) {
+    background: #f8f9fa;
+}
+
+/* Layout */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 20px;
+}
+
+/* Card Sections */
+.card-section {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* Info Grid */
+.info-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-row.full-width {
+    grid-column: span 2;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #666;
+}
+
+.info-value {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Payment Summary */
+.payment-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.payment-label {
+    font-size: 13px;
+    color: #666;
+}
+
+.payment-value {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.payment-value.highlight {
+    color: #007bff;
+    font-weight: 600;
+}
+
+.payment-value.text-red {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.payment-note {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Attachments */
+.attachment-list-new {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.attachment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.attachment-row span {
+    font-size: 14px;
+    color: #333;
+}
+
+.btn-attachment {
+    padding: 6px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-attachment:hover {
+    background: #0056b3;
+}
+
+/* Actions */
+.action-buttons-new {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-action-new {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-action-new.btn-remind {
+    background: #28a745;
+    color: white;
+}
+
+.btn-action-new.btn-remind:hover {
+    background: #218838;
+}
+
+.btn-action-new.btn-reject {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-action-new.btn-reject:hover {
+    background: #c82333;
+}
+
+/* Payment History Table */
+.payment-history-table {
+    overflow-x: auto;
+}
+
+.payment-history-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.payment-history-table th {
+    padding: 10px 8px;
+    background: #f8f9fa;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 12px;
+}
+
+.payment-history-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.badge-paid {
+    padding: 4px 10px;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 12px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.badge-late {
+    padding: 4px 10px;
+    background: #f8d7da;
+    color: #721c24;
+    border-radius: 12px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.badge-pending {
+    padding: 4px 10px;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 12px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-row.full-width {
+        grid-column: span 1;
+    }
+}
+</style>
+
+<script>
+    function viewAttachment(type) {
+        alert('Xem tài liệu: ' + type);
+    }
+</script>

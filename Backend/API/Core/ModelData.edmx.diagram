@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="698773c9efc3427797e0dd358ee10768" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="DataModel.AspNetRoles" Width="1.5" PointX="0.75" PointY="2.5" />
+        <EntityTypeShape EntityType="DataModel.AspNetUserClaims" Width="1.5" PointX="5.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DataModel.AspNetUserLogins" Width="1.5" PointX="5.75" PointY="3.75" />
+        <EntityTypeShape EntityType="DataModel.AspNetUsers" Width="1.5" PointX="3" PointY="1.125" />
+        <EntityTypeShape EntityType="DataModel.AspNetUserTokens" Width="1.5" PointX="5.75" PointY="6.75" />
+        <EntityTypeShape EntityType="DataModel.Banners" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DataModel.Cart" Width="1.5" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="DataModel.Configs" Width="1.5" PointX="2.75" PointY="7.75" />
+        <EntityTypeShape EntityType="DataModel.Installments" Width="1.5" PointX="7.75" PointY="5.75" />
+        <EntityTypeShape EntityType="DataModel.InvoiceProducts" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DataModel.Invoices" Width="1.5" PointX="4.75" PointY="9.75" />
+        <EntityTypeShape EntityType="DataModel.ProductCategories" Width="1.5" PointX="9.75" PointY="5.75" />
+        <EntityTypeShape EntityType="DataModel.Products" Width="1.5" PointX="9.75" PointY="9.75" />
+        <EntityTypeShape EntityType="DataModel.sysdiagrams" Width="1.5" PointX="11.75" PointY="0.75" />
+        <EntityTypeShape EntityType="DataModel.UserBalances" Width="1.5" PointX="11.75" PointY="3.75" />
+        <EntityTypeShape EntityType="DataModel.UserKYC" Width="1.5" PointX="11.75" PointY="6.75" />
+        <EntityTypeShape EntityType="DataModel.UserLoginHistory" Width="1.5" PointX="6.75" PointY="11.75" />
+        <EntityTypeShape EntityType="DataModel.UserTransactions" Width="1.5" PointX="0.75" PointY="12.75" />
+        <AssociationConnector Association="DataModel.AspNetUserRoles" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

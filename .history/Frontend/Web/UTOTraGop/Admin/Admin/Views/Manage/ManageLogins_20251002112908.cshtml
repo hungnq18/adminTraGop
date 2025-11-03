@@ -1,0 +1,117 @@
+﻿@using Admin.Models
+@using Microsoft.Owin.Security
+@model ManageLoginsViewModel
+@{
+    ViewBag.Title = "Quản lý đăng nhập ngoài";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-center align-items-center h-100">
+                    <div class="col-12 col-md-10 col-lg-8">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center p-4">
+                                <img src="~/Content/img/unilucky.png" class="img-fluid w-25 mb-4" alt="">
+                                <h3 class="text-white mb-4">Quản lý đăng nhập ngoài</h3>
+                                
+                                @if (!string.IsNullOrEmpty(ViewBag.StatusMessage))
+                                {
+                                    <div class="alert alert-success" role="alert">
+                                        @ViewBag.StatusMessage
+                                    </div>
+                                }
+
+                                @{
+                                    var loginProviders = Context.GetOwinContext().Authentication.GetExternalAuthenticationTypes();
+                                    if (loginProviders.Count() == 0) {
+                                        <div class="text-white">
+                                            <i class="fas fa-info-circle fa-2x mb-3"></i>
+                                            <p>Không có dịch vụ xác thực bên ngoài nào được cấu hình. Xem <a href="https://go.microsoft.com/fwlink/?LinkId=313242" target="_blank" class="main-login-link">bài viết này</a> để biết chi tiết về việc thiết lập ứng dụng ASP.NET này để hỗ trợ đăng nhập qua các dịch vụ bên ngoài.</p>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        if (Model.CurrentLogins.Count > 0)
+                                        {
+                                            <div class="mb-4">
+                                                <h5 class="text-white mb-3"><i class="fas fa-link me-2"></i>Đăng nhập đã đăng ký</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-dark table-striped">
+                                                        <tbody>
+                                                            @foreach (var account in Model.CurrentLogins)
+                                                            {
+                                                                <tr>
+                                                                    <td><i class="fab fa-@account.LoginProvider.ToLower() me-2"></i>@account.LoginProvider</td>
+                                                                    <td>
+                                                                        @if (ViewBag.ShowRemoveButton)
+                                                                        {
+                                                                            using (Html.BeginForm("RemoveLogin", "Manage"))
+                                                                            {
+                                                                                @Html.AntiForgeryToken()
+                                                                                @Html.Hidden("loginProvider", account.LoginProvider)
+                                                                                @Html.Hidden("providerKey", account.ProviderKey)
+                                                                                <input type="submit" class="btn btn-gradient-modal-signin btn-sm" value="Gỡ bỏ" title="Gỡ bỏ @account.LoginProvider khỏi tài khoản của bạn" />
+                                                                            }
+                                                                        }
+                                                                    </td>
+                                                                </tr>
+                                                            }
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        }
+                                        if (Model.OtherLogins.Count > 0)
+                                        {
+                                            <div class="mb-4">
+                                                <h5 class="text-white mb-3"><i class="fas fa-plus-circle me-2"></i>Thêm đăng nhập ngoài</h5>
+                                                using (Html.BeginForm("LinkLogin", "Manage"))
+                                                {
+                                                    @Html.AntiForgeryToken()
+                                                    <div id="socialLoginList" class="d-flex flex-wrap gap-2 justify-content-center">
+                                                        @foreach (AuthenticationDescription p in Model.OtherLogins)
+                                                        {
+                                                            <button type="submit" class="btn btn-gradient-modal-signin" id="@p.AuthenticationType" name="provider" value="@p.AuthenticationType" title="Đăng nhập bằng tài khoản @p.Caption của bạn">
+                                                                <i class="fab fa-@p.AuthenticationType.ToLower() me-2"></i>@p.AuthenticationType
+                                                            </button>
+                                                        }
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                }
+
+                                <div class="mt-4">
+                                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-gradient-modal-login" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}

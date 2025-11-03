@@ -1,0 +1,87 @@
+﻿@using UTOTraGop.Models
+@model LoginViewModel
+@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-start align-items-start h-100">
+                    <div class="main-login-wrapper col-12 col-md-9 col-lg-6 col-xl-5" style="margin-top: 100px;">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center">
+                                <img src="~/Content/img/unilucky.png" class="img-fluid w-50 my-3" alt="">
+                                
+                                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "mx-1 mt-2 mx-md-4 login", @id = "formLogin" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeholder = "Tên đăng nhập" })
+                            @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Mật khẩu" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col d-flex justify-content-center">
+                                            <div class="form-check">
+                                                @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input", @id = "form2Example31" })
+                                                @Html.LabelFor(m => m.RememberMe, "Ghi nhớ đăng nhập", new { @class = "form-check-label", @for = "form2Example31" })
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            @Html.ActionLink("Quên mật khẩu?", "ForgotPassword", null, new { @style = "color: white;" })
+                            </div>
+                        </div>
+                                    
+                                    <div class="d-flex justify-content-between w-100">
+                                        <div class="d-flex justify-content-center mx-2 mb-3 mb-lg-4">
+                                            @Html.ActionLink("ĐĂNG KÝ", "Register", null, new { @class = "btn btn-gradient-modal-signin w-100" })
+                    </div>
+                                        <div class="d-flex justify-content-center mx-2 mb-3 mb-lg-4">
+                                            <input type="submit" value="ĐĂNG NHẬP" class="btn btn-gradient-modal-login w-100" />
+                        </div>
+                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+        </div>
+        </div>
+    </div>
+    </section>
+</main>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        const swiperFirstBanner = new Swiper('.swiper-first-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+
+        const swiperContentBanner = new Swiper('.swiper-content-banner', {
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            }
+        });
+    </script>
+}

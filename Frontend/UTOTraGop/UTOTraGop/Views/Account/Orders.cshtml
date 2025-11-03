@@ -1,0 +1,871 @@
+﻿@{
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+@Html.AntiForgeryToken()
+
+<div class="main-content d-flex flex-column hiden-scroll-bar" style="min-height: calc(100dvh - 110px);padding-top: 40px;">
+    <div class="table-content container quan-ly-don-hang">
+    <nav class="container breadcrumb-custom primary-block" style="--bs-breadcrumb-divider: '>'" aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">@Html.ActionLink("Trang Chủ", "Index", "Home")</li>
+                <li class="breadcrumb-item"><a href="">Quản lý đơn hàng</a></li>
+        </ol>
+    </nav>
+        <div class="dropdown hide-on-pc">
+            <a style="background-color: #a20401; color: white; margin-bottom: 10px" class="w-100 btn dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                VÍ UNILUCKY
+            </a>
+            <ul class="w-100 dropdown-menu" aria-labelledby="dropdownMenuLink">
+                <li><a href="@Url.Action("Finance", "Account")" style="width: 100%; padding: 10px">UniLucky</a></li>
+                <li><a href="#" style="width: 100%; padding: 10px">UniLucky Voucher</a></li>
+                <li><a href="#" style="width: 100%; padding: 10px">UniLucky Promotion</a></li>
+                <li><a href="#" style="width: 100%; padding: 10px">UniLucky Point</a></li>
+            </ul>
+        </div>
+        
+        <ul class="mt-4 tab-wallet nav nav-tabs tab-control" style="padding: 0; list-style: none; margin: 0">
+            <li class="active">
+                <a href="#menu1" data-bs-toggle="tab" class="deposit-tab active"><i class="las la-history"></i> <span>Đơn hàng trả góp</span></a>
+            </li>
+            <li class="">
+                <a href="#menu3" data-bs-toggle="tab" class=""><i class="las la-upload"></i> <span>Đơn hàng đổi điểm</span></a>
+            </li>
+        </ul>
+
+        <div class="tab-content table-quan-ly-don-hang">
+            <!-- TAB 1: ĐƠN HÀNG TRẢ GÓP -->
+            <div class="tab-pane fade active show" id="menu1" style="overflow-x: scroll">
+                <table class="table transaction-table" id="table1">
+                    <thead>
+                        <tr class="data-item data-head">
+                            <th class="data-col th-stt">STT</th>
+                            <th class="data-col th-time">Thời gian</th>
+                            <th class="data-col th-code">Mã giao dịch</th>
+                            <th class="data-col th-san-pham-tra-gop">Sản phẩm trả góp</th>
+                            <th class="data-col th-so-tien-tra-truoc">Số tiền trả trước</th>
+                            <th class="data-col th-so-tien-tra-gop-hang-thang">Số tiền trả góp hàng tháng</th>
+                            <th class="data-col th-trang-thai-ho-so">Trạng thái hồ sơ</th>
+                            <th class="data-col th-thanh-toan-tra-truoc">Thanh toán trả trước</th>
+                            <th class="data-col th-thanh-toan-tra-gop">Thanh toán trả góp</th>
+                            <th class="data-col th-ho-so-tra-gop">Hồ sơ trả góp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            // Handle both JArray and List<dynamic>
+                            var tragopOrdersObj = ViewBag.TragopOrders;
+                            var tragopOrders = new List<dynamic>();
+                            
+                            if (tragopOrdersObj is Newtonsoft.Json.Linq.JArray jArray)
+                            {
+                                // Convert JArray to List to avoid JProperty issues
+                                foreach (var item in jArray)
+                                {
+                                    tragopOrders.Add(item);
+                                }
+                            }
+                            else if (tragopOrdersObj is IEnumerable<dynamic> enumerable)
+                            {
+                                tragopOrders = enumerable.ToList();
+                            }
+                            
+                            if (tragopOrders != null && tragopOrders.Any())
+                            {
+                                int stt = 1;
+                                foreach (var order in tragopOrders)
+                                {
+                                    // Access properties through indexer for JObject compatibility
+                                    string invoiceCode = order["invoiceCode"]?.ToString() ?? "";
+                                    string customerName = order["customerName"]?.ToString() ?? "";
+                                    
+                                    decimal downPayment = 0;
+                                    try 
+                                    { 
+                                        if (order["downPayment"] != null)
+                                        {
+                                            downPayment = Convert.ToDecimal(order["downPayment"]);
+                                        }
+                                    } 
+                                    catch { downPayment = 0; }
+                                    
+                                    decimal monthlyPayment = 0;
+                                    try 
+                                    { 
+                                        if (order["monthlyPayment"] != null)
+                                        {
+                                            monthlyPayment = Convert.ToDecimal(order["monthlyPayment"]);
+                                        }
+                                    } 
+                                    catch { monthlyPayment = 0; }
+                                    
+                                    // OrderStatus: 0=Pending/Chờ duyệt, 1=Approved/Đã duyệt, 2=Rejected/Từ chối
+                                    int orderStatus = 0;
+                                    try 
+                                    { 
+                                        if (order["orderStatus"] != null)
+                                        {
+                                            orderStatus = Convert.ToInt32(order["orderStatus"]);
+                                        }
+                                    } 
+                                    catch { orderStatus = 0; }
+                                    
+                                    // PaymentStatus: 0=Unpaid/Chưa thanh toán, 1=Paid/Đã thanh toán
+                                    int paymentStatus = 0;
+                                    string paymentStatusRaw = "";
+                                    try 
+                                    { 
+                                        if (order["paymentStatus"] != null)
+                                        {
+                                            paymentStatusRaw = order["paymentStatus"]?.ToString() ?? "";
+                                            paymentStatus = Convert.ToInt32(order["paymentStatus"]);
+                                        }
+                                    } 
+                                    catch (Exception ex) 
+                                    { 
+                                        paymentStatus = 0;
+                                        // Debug: Log lỗi parse
+                                        System.Diagnostics.Debug.WriteLine($"Invoice {invoiceCode}: PaymentStatus parse error. Raw value: '{paymentStatusRaw}', Error: {ex.Message}");
+                                    }
+                                    
+                                    int invoiceId = 0;
+                                    try 
+                                    { 
+                                        if (order["invoiceId"] != null)
+                                        {
+                                            invoiceId = Convert.ToInt32(order["invoiceId"]);
+                                        }
+                                    } 
+                                    catch { invoiceId = 0; }
+                                    
+                                    DateTime? createdDate = null;
+                                    try 
+                                    { 
+                                        var dateValue = order["createdDate"];
+                                        if (dateValue != null)
+                                        {
+                                            createdDate = Convert.ToDateTime(dateValue);
+                                        }
+                                    } 
+                                    catch { }
+                                    
+                                    <tr data-invoice-id="@invoiceId" data-order-status="@orderStatus" data-payment-status="@paymentStatus">
+                                        <td>@stt</td>
+                                        <td><i>@(createdDate?.ToString("dd/MM/yyyy") ?? "")</i></td>
+                                        <td>
+                                            <span class="text-orange">@invoiceCode</span>
+                                            @* DEBUG: Hiển thị raw payment status *@
+                                            @if (!string.IsNullOrEmpty(paymentStatusRaw))
+                                            {
+                                                <small style="display:block;color:#999;font-size:10px;">PS:@paymentStatusRaw→@paymentStatus</small>
+                                            }
+                                        </td>
+                                        <td><span class="text-orange">@customerName</span></td>
+                                        <td>@downPayment.ToString("N0")đ</td>
+                                        <td>@monthlyPayment.ToString("N0")đ</td>
+                                        <td>
+                                            <select class="status-select" disabled>
+                                                @if (orderStatus == 1)
+                                                {
+                                                    @* Approved/Đã duyệt *@
+                                                    <option class="status-green" selected>Được duyệt</option>
+                                                }
+                                                else if (orderStatus == 2)
+                                                {
+                                                    @* Rejected/Từ chối *@
+                                                    <option class="status-red" selected>Từ chối</option>
+                                                }
+                                                else
+                                                {
+                                                    @* 0 = Pending/Chờ duyệt *@
+                                                    <option class="status-yellow" selected>Chờ duyệt</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td>
+                                            @if (orderStatus == 1 && paymentStatus == 0)
+                                            {
+                                                <!-- Đã duyệt nhưng chưa thanh toán trả trước -->
+                                                <button class="table-button btn-tra-truoc active" 
+                                                        data-invoice-id="@invoiceId"
+                                                        data-down-payment="@downPayment"
+                                                        onclick="handlePayDownPayment(this)">
+                                                    <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                                                </button>
+                                            }
+                                            else if (orderStatus == 1 && paymentStatus == 1)
+                                            {
+                                                <!-- Đã thanh toán trả trước -->
+                                                <button class="table-button" disabled style="background: #6c757d; cursor: not-allowed;">
+                                                    <i class="fa-solid fa-check"></i> ĐÃ TRẢ TRƯỚC
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <!-- Chưa duyệt hoặc bị từ chối -->
+                                                <button class="table-button" disabled style="opacity: 0.5; cursor: not-allowed;">
+                                                    <i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC
+                                                </button>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (orderStatus == 1 && paymentStatus == 1)
+                                            {
+                                                <!-- Đã duyệt VÀ đã thanh toán trả trước → Cho phép trả góp -->
+                                                <button class="table-button btn-tra-gop active" 
+                                                        onclick="window.location.href='@Url.Action("InstallmentInfo", "Account", new { invoiceId = invoiceId })'">
+                                                    <i class="fa-solid fa-credit-card"></i> TRẢ SAU
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <!-- Chưa đủ điều kiện trả góp -->
+                                                <button class="table-button" disabled style="opacity: 0.5; cursor: not-allowed;">
+                                                    <i class="fa-solid fa-credit-card"></i> TRẢ SAU
+                                            </button>
+                                            }
+                                        </td>
+                                        <td>
+                                            <button class="table-button active" 
+                                                    onclick="window.location.href='@Url.Action("Details", "Account", new { id = invoiceId })'">
+                                                <i class="fa-solid fa-eye"></i> XEM HỒ SƠ
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    stt++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="10" class="text-center">Chưa có đơn hàng trả góp</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TAB 2: ĐƠN HÀNG ĐỔI ĐIỂM -->
+            <div class="tab-pane fade" id="menu3" style="overflow-x: scroll">
+                <table class="table transaction-table" id="table3">
+                    <thead>
+                        <tr class="data-item data-head">
+                            <th id="th-stt" class="data-col">STT</th>
+                            <th id="th-time" class="data-col">Thời gian</th>
+                            <th id="th-order-code" class="data-col">Mã đơn hàng</th>
+                            <th id="th-amount" class="data-col">Số tiền</th>
+                            <th id="th-payment-status" class="data-col">Trạng thái thanh toán</th>
+                            <th id="th-delivery-status" class="data-col">Trạng thái giao hàng</th>
+                            <th id="th-details" class="data-col">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            var doidiemOrders = ViewBag.DoidiemOrders as IEnumerable<dynamic>;
+                            
+                            if (doidiemOrders != null && doidiemOrders.Any())
+                            {
+                                int stt = 1;
+                                foreach (var order in doidiemOrders)
+                                {
+                                    <tr>
+                                        <td>@stt</td>
+                                        <td><i>@(order.CreatedDate?.ToString("dd/MM/yyyy") ?? "")</i></td>
+                                        <td><span class="text-orange">@(order.InvoiceCode ?? "")</span></td>
+                                        <td>@((order.TotalAmount ?? 0).ToString("N0"))đ</td>
+                                        <td>
+                                            <select class="status-select" disabled>
+                                                @if (order.PaymentStatus == "Paid")
+                                                {
+                                                    <option class="status-green" selected>Đã thanh toán</option>
+                                                }
+                                                else
+                                                {
+                                                    <option class="status-gray" selected>Chưa thanh toán</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="status-select" disabled>
+                                                @{
+                                                    int doiDiemStatus = 0;
+                                                    try { doiDiemStatus = Convert.ToInt32(order.OrderStatus ?? 0); } catch { }
+                                                }
+                                                @if (doiDiemStatus == 1)
+                                                {
+                                                    @* Approved/Đã giao hàng *@
+                                                    <option class="status-green" selected>Đã giao hàng</option>
+                                                }
+                                                else if (doiDiemStatus == 2)
+                                                {
+                                                    @* Rejected/Đã hủy *@
+                                                    <option class="status-red" selected>Đã hủy</option>
+                                                }
+                                                else
+                                                {
+                                                    @* 0 = Pending/Đang chờ *@
+                                                    <option class="status-yellow" selected>Đang chờ xác nhận</option>
+                                                }
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <button class="table-button active" 
+                                                    onclick="window.location.href='@Url.Action("Details", "Order", new { id = order.InvoiceId, type = "doidiem" })'">
+                                                Chi tiết
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    stt++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center">Chưa có đơn hàng đổi điểm</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Xác nhận Trả Trước -->
+<div class="modal fade" id="confirmPaymentModal" tabindex="-1" aria-labelledby="confirmPaymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content confirm-payment-modal">
+            <div class="modal-header confirm-payment-modal__header">
+                <h5 class="modal-title confirm-payment-modal__title">
+                    <i class="fa-solid fa-circle-exclamation"></i> XÁC NHẬN THANH TOÁN
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body confirm-payment-modal__body">
+                <p class="confirm-payment-modal__message">
+                    Bạn có chắc muốn thanh toán trả trước <strong id="confirm-amount">0đ</strong>?
+                </p>
+                <p class="confirm-payment-modal__note">
+                    <i class="fa-solid fa-wallet"></i> Số tiền sẽ được trừ từ ví của bạn.
+                </p>
+            </div>
+            <div class="modal-footer confirm-payment-modal__footer">
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">
+                    <i class="fa-solid fa-xmark"></i> Hủy
+                </button>
+                <button type="button" class="btn btn-confirm" id="btnConfirmPayment">
+                    <i class="fa-solid fa-check"></i> Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Payment - Chuyển tiền -->
+<div class="modal quan-ly-don-hang-modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="width: fit-content; max-width: fit-content">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thông tin chuyển tiền</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <strong>Số dư không đủ!</strong><br>
+                    Số dư hiện tại: <span id="modal-current-balance">0đ</span><br>
+                    Số tiền cần: <span id="modal-required-amount">0đ</span><br>
+                    Thiếu: <span id="modal-shortfall">0đ</span>
+                </div>
+                <div class="container p-0">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; min-height: 168px">
+                                <table>
+                                    <tbody>
+                                        <tr>
+                                            <th colspan="2" class="text-center">
+                                                <h4 style="font-size: 18px">Thông tin chuyển tiền</h4>
+                                            </th>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td><div class="mt-2"></div></td>
+                                            <td><div class=""></div></td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Ngân hàng:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="SACOMBANK">
+                                                <span id="modal-bank-name">SACOMBANK</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Chi nhánh:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="Ho Chi Minh">
+                                                <span id="modal-branch">Ho Chi Minh</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Chủ tài khoản:</td>
+                                            <td class="d-flex justify-content-end copy" data-text="DAM TO UYEN">
+                                                <span id="modal-account-holder">DAM TO UYEN</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Số tài khoản:</td>
+                                            <td class="d-flex justify-content-end">
+                                                <b class="copy" data-text="060242421291">
+                                                    <span id="modal-account-number">060242421291</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td>Ghi chú:</td>
+                                            <td class="d-flex justify-content-end">
+                                                <b style="color: #f74e4e" class="copy" data-text="">
+                                                    <span id="modal-transfer-note">UN_INVOICE</span> &nbsp; <i class="fa fa-clone" aria-hidden="true"></i>
+                                                </b>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 checkout-qr">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode d-flex flex-column justify-content-center align-content-center p-2" style="text-align: center">
+                                <img src="~/Content/images/qr.png" style="width: 125px; max-width: 100%; margin-bottom: 10px; margin: auto; margin-bottom: 0; margin-top: 0;" />
+                                <div>
+                                    <b style="border-bottom: unset; font-size: 12px">QUÉT MÃ QR ĐỂ CHUYỂN TIỀN</b>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="info-deposit card card-block card-stretch card-height rtl-mode" style="padding: 10px; overflow-x: auto; min-height: 168px">
+                                <h3 class="title-name text-center text-lg">
+                                    <i class="fa fa-exclamation-triangle" style="color: orange"></i>
+                                    <b>Lưu ý</b>
+                                </h3>
+                                <div class="gaps-1x"></div>
+                                <ul class="content-note text-xs font-bold">
+                                    <li><span>1. Quét mã QR bên phải để thanh toán nhanh với đúng số tiền và nội dung.</span></li>
+                                    <li><span>2. Nếu không quét được mã, vui lòng chuyển khoản thủ công theo thông tin bên cạnh.</span></li>
+                                    <li><span>- Ghi đúng nội dung chuyển khoản (Phần ghi chú) để hệ thống tự động xác nhận.</span></li>
+                                    <li><span>- Ghi chú chuyển chỉ được sử dụng một lần duy nhất.</span></li>
+                                    <li><span>- Số tiền sẽ tự động cập nhật khi hệ thống ngân hàng xác nhận.</span></li>
+                                    <li><span>- Nếu chuyển từ ngân hàng khác, xác nhận có thể mất đến 24 giờ.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                <a href="@Url.Action("Finance", "Account")" class="btn btn-primary">
+                    Đi đến ví của tôi <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Đổi Điểm -->
+<div class="modal fade" id="modalDoiDiem" tabindex="-1" aria-labelledby="modalDoiDiemLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 1200px; min-width: 50%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body grid-two-cols bg-gray gap-md">
+                <!-- Order Info -->
+                <div class="card-section" data-section="order-info">
+                    <h5 class="section-title">Thông tin đơn hàng</h5>
+                    <ul class="info-list">
+                        <li>
+                            <span class="label">Thời gian:</span>
+                            <span class="value value-time">08-04-2025 08:53</span>
+                        </li>
+                        <li>
+                            <span class="label">Mã đơn:</span>
+                            <span class="value value-order-code">UNIMART_V080425085310</span>
+                        </li>
+                        <li>
+                            <span class="label">Sản phẩm:</span>
+                            <span class="value value-products">
+                                Kẹo Dứa Sáp Dẻo Muối Bào Châu 50g (sl: 1) | Kẹo Dứa Sáp Vicosap Vị Lá Dứa [Túi 100g] (sl: 2)
+                            </span>
+                        </li>
+                        <li>
+                            <span class="label">Tạm tính:</span>
+                            <span class="value value-subtotal">835.000 đ</span>
+                        </li>
+                        <li>
+                            <span class="label">Phí giao hàng:</span>
+                            <span class="value value-shipping-fee">0 đ</span>
+                        </li>
+                        <li>
+                            <span class="label">Voucher khuyến mãi:</span>
+                            <span class="value value-voucher">0 đ</span>
+                        </li>
+                        <li>
+                            <span class="label">Tổng tiền:</span>
+                            <span class="value value-total"><strong>835.000 đ</strong></span>
+                        </li>
+                        <li>
+                            <span class="label">Thanh toán:</span>
+                            <span class="value value-payment-status">Đã thanh toán</span>
+                        </li>
+                        <li>
+                            <span class="label">Giao hàng:</span>
+                            <span class="value value-delivery-status">Đã giao hàng</span>
+                        </li>
+                    </ul>
+                    <div class="shipping-method">
+                        <span class="label">Đơn vị vận chuyển:</span>
+                        <span class="value value-shipping-method">best_express</span>
+                    </div>
+                    <button class="btn-danger btn">Hủy đơn</button>
+                </div>
+                <!-- Shipping Info -->
+                <div class="card-section" data-section="shipping-info">
+                    <h5 class="section-title">Thông tin nhận hàng</h5>
+                    <ul class="info-list">
+                        <li>
+                            <span class="label">Họ tên người nhận:</span>
+                            <span class="value value-recipient-name">quanlynvphcm</span>
+                        </li>
+                        <li>
+                            <span class="label">Số điện thoại:</span>
+                            <span class="value value-recipient-phone">096****8331</span>
+                        </li>
+                        <li>
+                            <span class="label">Địa chỉ nhận hàng:</span>
+                            <span class="value value-recipient-address">(Chưa cung cấp)</span>
+                        </li>
+                        <li>
+                            <span class="label">Ghi chú:</span>
+                            <span class="value value-note">(Không có)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Khu Vực -->
+<div class="modal fade" id="modalKhuVuc" tabindex="-1" aria-labelledby="modalKhuVucLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: max-content; min-width: 50%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="installment-modal__header">
+                    <h3 class="installment-modal__title">THÔNG TIN TRẢ GÓP KHÁCH HÀNG</h3>
+                    <h3 class="installment-modal__name">[TÊN]</h3>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bg-gray installment-modal">
+                <ul class="installment-modal__info">
+                    <li>
+                        <span class="label label-time">Thời gian</span>
+                        <span class="value value-time">[time]</span>
+                    </li>
+                    <li>
+                        <span class="label label-order-code">Mã đơn</span>
+                        <span class="value value-order-code">[madon]</span>
+                    </li>
+                    <li>
+                        <span class="label label-product-name">Sản phẩm</span>
+                        <span class="value value-product-name">[Tên sản phẩm]</span>
+                    </li>
+                    <li>
+                        <span class="label label-price">Giá sản phẩm</span>
+                        <span class="value value-price">[price]</span>
+                    </li>
+                    <li>
+                        <span class="label label-total">Tổng tiền trả sau</span>
+                        <span class="value value-total">[n]</span>
+                    </li>
+                    <li>
+                        <span class="label label-each-term">Số tiền cần thanh toán mỗi kỳ</span>
+                        <span class="value value-each-term">[n1]</span>
+                    </li>
+                    <li>
+                        <span class="label label-paid-term">Số kỳ đã thanh toán</span>
+                        <span class="value value-paid-term">[n1]</span>
+                    </li>
+                    <li>
+                        <span class="label label-late-term">Số kỳ quá hạn thanh toán</span>
+                        <span class="value value-late-term">[n2]</span>
+                    </li>
+                    <li>
+                        <span class="label label-due-date">Ngày hạn thanh toán</span>
+                        <span class="value value-due-date">[date]</span>
+                    </li>
+                    <li>
+                        <span class="label label-final-date">Ngày thanh toán cuối cùng</span>
+                        <span class="value value-final-date">[date1]</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        /* Tăng max-width cho container để hiển thị đầy đủ các cột */
+        .quan-ly-don-hang.container {
+            max-width: 1400px;
+        }
+        
+        /* Đảm bảo bảng có đủ không gian */
+        .table-quan-ly-don-hang .table {
+            min-width: 1300px;
+        }
+
+        /* Modal Xác nhận Thanh toán */
+        .confirm-payment-modal .modal-content {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .confirm-payment-modal__header {
+            background: linear-gradient(135deg, #a20401 0%, #7a0301 100%);
+            color: white;
+            border: none;
+            padding: 20px 25px;
+        }
+
+        .confirm-payment-modal__title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .confirm-payment-modal__body {
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .confirm-payment-modal__message {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .confirm-payment-modal__message strong {
+            color: #a20401;
+            font-size: 18px;
+        }
+
+        .confirm-payment-modal__note {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .confirm-payment-modal__note i {
+            color: #a20401;
+        }
+
+        .confirm-payment-modal__footer {
+            border: none;
+            padding: 15px 25px 25px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-payment-modal__footer .btn {
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .confirm-payment-modal__footer .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .confirm-payment-modal__footer .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+        }
+
+        .confirm-payment-modal__footer .btn-confirm {
+            background: linear-gradient(135deg, #a20401 0%, #7a0301 100%);
+            color: white;
+        }
+
+        .confirm-payment-modal__footer .btn-confirm:hover {
+            background: linear-gradient(135deg, #8a0301 0%, #6a0201 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(162, 4, 1, 0.4);
+        }
+
+        .confirm-payment-modal__footer .btn-confirm:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+    
+    <script>
+        $(document).ready(function() {
+            $('.tab-control li').on('click', function() {
+                $('.tab-control li').removeClass('active');
+                $(this).addClass('active');
+            });
+        });
+
+        // Handle thanh toán trả trước
+        async function handlePayDownPayment(button) {
+            const invoiceId = $(button).data('invoice-id');
+            const downPayment = $(button).data('down-payment');
+            
+            // Hiển thị modal xác nhận
+            $('#confirm-amount').text(downPayment.toLocaleString('vi-VN') + 'đ');
+            
+            // Lưu lại button và data để xử lý sau khi confirm
+            window.currentPaymentButton = button;
+            window.currentPaymentData = { invoiceId, downPayment };
+            
+            // Hiển thị modal
+            $('#confirmPaymentModal').modal('show');
+        }
+
+        // Xử lý khi click nút xác nhận trong modal
+        $('#btnConfirmPayment').on('click', async function() {
+            const button = window.currentPaymentButton;
+            const { invoiceId, downPayment } = window.currentPaymentData;
+            
+            // Ẩn modal xác nhận
+            $('#confirmPaymentModal').modal('hide');
+            
+            // Disable button
+            $(button).prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý...');
+
+            try {
+                // Get AntiForgeryToken
+                const token = $('input[name="__RequestVerificationToken"]').val();
+                
+                const controllerUrl = '@Url.Action("PayDownPayment", "Account")';
+
+                console.log('===== PAY DOWN PAYMENT DEBUG =====');
+                console.log('Controller URL:', controllerUrl);
+                console.log('InvoiceId:', invoiceId);
+                console.log('WalletType:', 0);
+
+                // Call Frontend Controller (not Backend API directly)
+                const response = await fetch(controllerUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams({
+                        __RequestVerificationToken: token,
+                        invoiceId: invoiceId,
+                        walletType: 0
+                    })
+                });
+
+                console.log('Response Status:', response.status);
+                console.log('Response OK:', response.ok);
+
+                const data = await response.json();
+                console.log('Response Data:', data);
+                
+                // Hỗ trợ cả PascalCase (code mới) và lowercase (server cũ)
+                const status = data.Status ?? data.status;
+                const message = data.Message ?? data.message;
+                const result = data.Result ?? data.result;
+                
+                console.log('Parsed Status:', status);
+                console.log('Parsed Message:', message);
+
+                if (status === true) {
+                    alert(message);
+                    // Reload page to update UI
+                    window.location.reload();
+                } else if (message === 'INSUFFICIENT_BALANCE' && result) {
+                    // Số dư không đủ → Hiển thị modal chuyển tiền
+                    
+                    // Update modal content (hỗ trợ cả 2 format)
+                    const currentBalance = result.CurrentBalance ?? result.currentBalance ?? 0;
+                    const requiredAmount = result.RequiredAmount ?? result.requiredAmount ?? 0;
+                    const shortfall = result.Shortfall ?? result.shortfall ?? 0;
+                    const bankInfo = result.BankInfo ?? result.bankInfo;
+                    
+                    $('#modal-current-balance').text(currentBalance.toLocaleString('vi-VN') + 'đ');
+                    $('#modal-required-amount').text(requiredAmount.toLocaleString('vi-VN') + 'đ');
+                    $('#modal-shortfall').text(shortfall.toLocaleString('vi-VN') + 'đ');
+                    
+                    if (bankInfo) {
+                        $('#modal-bank-name').text(bankInfo.BankName ?? bankInfo.bankName ?? '');
+                        $('#modal-branch').text(bankInfo.Branch ?? bankInfo.branch ?? '');
+                        $('#modal-account-holder').text(bankInfo.AccountHolder ?? bankInfo.accountHolder ?? '');
+                        $('#modal-account-number').text(bankInfo.AccountNumber ?? bankInfo.accountNumber ?? '');
+                        $('#modal-transfer-note').text(bankInfo.TransferNote ?? bankInfo.transferNote ?? '');
+                        
+                        // Update data-text for copy functionality
+                        $('.copy[data-text]').each(function() {
+                            const text = $(this).find('span').text();
+                            $(this).attr('data-text', text);
+                        });
+                    }
+                    
+                    // Show modal
+                    $('#paymentModal').modal('show');
+                    
+                    // Re-enable button
+                    $(button).prop('disabled', false).html('<i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC');
+                } else {
+                    alert(message || 'Có lỗi xảy ra');
+                    // Re-enable button
+                    $(button).prop('disabled', false).html('<i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC');
+                }
+            } catch (error) {
+                console.error('===== LỖI THANH TOÁN TRẢ TRƯỚC =====');
+                console.error('Error Type:', error.name);
+                console.error('Error Message:', error.message);
+                console.error('Error Stack:', error.stack);
+                console.error('Full Error:', error);
+                
+                alert('Có lỗi xảy ra khi thanh toán: ' + error.message);
+                // Re-enable button
+                $(button).prop('disabled', false).html('<i class="fa-solid fa-wallet"></i> TRẢ TRƯỚC');
+            }
+        });
+
+        // Copy functionality for payment modal
+        $(document).on('click', '.copy', function() {
+            var text = $(this).attr('data-text');
+            if (!text) {
+                text = $(this).find('span').text();
+            }
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Đã copy: ' + text);
+            }).catch(function(err) {
+                console.error('Copy failed', err);
+            });
+        });
+    </script>
+}

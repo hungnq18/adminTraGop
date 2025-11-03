@@ -1,0 +1,439 @@
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                              UTOTRAGOP - SƠ ĐỒ CƠ SỞ DỮ LIỆU HOÀN CHỈNH                                   ║
+║                                   18 BẢNG - KHÔNG CÓ RÀNG BUỘC KHÓA NGOẠI                                  ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                      PHẦN 1: NGƯỜI DÙNG & XÁC THỰC (10 BẢNG)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐      ┌─────────────────────────────────────────────┐
+│         AspNetRoles (Vai trò)               │      │         AspNetUsers (Người dùng)            │
+├─────────────────────────────────────────────┤      ├─────────────────────────────────────────────┤
+│ 🔑 Id               NVARCHAR(128) PK        │      │ 🔑 Id               NVARCHAR(128) PK        │
+│    Name             NVARCHAR(256) DUY NHẤT  │      │    UserName         NVARCHAR(128)           │
+│    Description      NVARCHAR(500)           │      │    Email            NVARCHAR(256)           │
+│    CreatedDate      DATETIME2               │      │    EmailConfirmed   BIT                     │
+│    UpdatedDate      DATETIME2               │      │    PasswordHash     NVARCHAR(MAX)           │
+└─────────────────────────────────────────────┘      │    PhoneNumber      NVARCHAR(10)            │
+              ↓                                      │    PhoneNumberConfirmed BIT                 │
+              ↓                                      │    TwoFactorEnabled BIT                     │
+              ↓                                      │    DateCreate       DATETIME                │
+┌─────────────────────────────────────────────┐      │    UpdatedDate      DATETIME                │
+│    AspNetUserRoles (User-Vai trò)          │      │    LastLoginDate    DATETIME                │
+├─────────────────────────────────────────────┤      │    IsActive         BIT                     │
+│ 🔑 UserId           NVARCHAR(128) PK        │      │    IsDeleted        BIT                     │
+│ 🔑 RoleId           NVARCHAR(128) PK        │      │    FullName         NVARCHAR(200)           │
+│    (Nhiều-nhiều)                            │      │    SponsorId        NVARCHAR(128)           │
+└─────────────────────────────────────────────┘      │    SponsorNode      NVARCHAR(200)           │
+              ↑                                      │    SponsorFloor     INT                     │
+              └──────────────────────────────────────│    ReferralCode     NVARCHAR(50)            │
+                                                     │    Avatar           NVARCHAR(500)           │
+                                                     │    CodeVerify       NVARCHAR(50)            │
+                                                     └─────────────────────────────────────────────┘
+                                                                  ↓
+                       ┌──────────────────────────────────────────┴────────────────────────────────────────┐
+                       ↓                             ↓                             ↓                       ↓
+     ┌─────────────────────────────┐  ┌────────────────────────────┐  ┌──────────────────────────┐ ┌────────────────────────┐
+     │   AspNetUserClaims          │  │   AspNetUserLogins         │  │  AspNetUserTokens        │ │  UserLoginHistory      │
+     │   (Quyền hạn user)          │  │   (Đăng nhập ngoài)        │  │  (Token user)            │ │  (Lịch sử đăng nhập)   │
+     ├─────────────────────────────┤  ├────────────────────────────┤  ├──────────────────────────┤ ├────────────────────────┤
+     │ 🔑 Id    INT PK             │  │ 🔑 Id      INT PK          │  │ 🔑 UserId    NVARCHAR(128│ │ 🔑 LoginHistoryId      │
+     │    UserId NVARCHAR(128)     │  │    UserId  NVARCHAR(128)   │  │ 🔑 LoginProvider         │ │       BIGINT PK        │
+     │    ClaimType   NVARCHAR(MAX)│  │    IP      NVARCHAR(100)   │  │ 🔑 Name      NVARCHAR(128│ │    UserId              │
+     │    ClaimValue  NVARCHAR(MAX)│  │    Location NVARCHAR(50)   │  │    Value     NVARCHAR(MAX│ │       NVARCHAR(128)    │
+     └─────────────────────────────┘  └────────────────────────────┘  └──────────────────────────┘ │    LoginDate           │
+                                                                                                     │       DATETIME2        │
+                                                                                                     │    LogoutDate          │
+                                                                                                     │       DATETIME2        │
+                                                                                                     │    LoginStatus         │
+                                                                                                     │       NVARCHAR(50)     │
+                                                                                                     │    FailureReason       │
+                                                                                                     │       NVARCHAR(200)    │
+                                                                                                     │    IPAddress           │
+                                                                                                     │       NVARCHAR(50)     │
+                                                                                                     │    UserAgent           │
+                                                                                                     │       NVARCHAR(1000)   │
+                                                                                                     │    Browser             │
+                                                                                                     │       NVARCHAR(100)    │
+                                                                                                     │    DeviceType          │
+                                                                                                     │       NVARCHAR(50)     │
+                                                                                                     │    SessionId           │
+                                                                                                     │       NVARCHAR(200)    │
+                                                                                                     │    IsActive   BIT      │
+                                                                                                     └────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐      ┌────────────────────────────────┐
+│                       UserKYC (Xác minh danh tính)                   │      │   UserBalances (Số dư ví)      │
+├─────────────────────────────────────────────────────────────────────┤      ├────────────────────────────────┤
+│ 🔑 UserId           NVARCHAR(128) PK                                │      │ 🔑 Id    UNIQUEIDENTIFIER PK   │
+│    FullName         NVARCHAR(200)                                   │      │    UserId      NVARCHAR(128)   │
+│    FirstName        NVARCHAR(100)                                   │      │    WalletType  INT             │
+│    LastName         NVARCHAR(100)                                   │      │    Balance     DECIMAL(18,0)   │
+│    Gender           NVARCHAR(10)                                    │      └────────────────────────────────┘
+│    DateOfBirth      DATE                                            │
+│    IdentityNumber   NVARCHAR(50)                                    │      ┌────────────────────────────────────┐
+│    IdentityIssueDate DATE                                           │      │ UserTransactions (Giao dịch)       │
+│    IdentityIssuePlace NVARCHAR(200)                                 │      ├────────────────────────────────────┤
+│    Address          NVARCHAR(500)                                   │      │ 🔑 Id    UNIQUEIDENTIFIER PK       │
+│    Ward             NVARCHAR(100)                                   │      │    UserId      NVARCHAR(128)       │
+│    District         NVARCHAR(100)                                   │      │    UserIdIncurred NVARCHAR(128)    │
+│    City             NVARCHAR(100)                                   │      │    TransactionType INT             │
+│    Country          NVARCHAR(100)                                   │      │    WalletType      INT             │
+│    AlternativePhone NVARCHAR(50)                                    │      │    CommissionType  INT             │
+│    EmergencyContact NVARCHAR(200)                                   │      │    Amount          DECIMAL(18,0)   │
+│    EmergencyPhone   NVARCHAR(50)                                    │      │    Fee             DECIMAL(18,0)   │
+│    FrontImage       NVARCHAR(500)  ← Ảnh CMND mặt trước             │      │    NetPay          DECIMAL(18,0)   │
+│    BackImage        NVARCHAR(500)  ← Ảnh CMND mặt sau              │      │    Code            NVARCHAR(10)    │
+│    PortraitImage    NVARCHAR(500)  ← Ảnh chân dung                 │      │    Status          BIT             │
+│    Status           INT                                             │      │    IsConfirm       BIT             │
+│    RejectReason     NVARCHAR(500)                                   │      │    DateCreate      DATETIME        │
+│    CreatedDate      DATETIME                                        │      └────────────────────────────────────┘
+│    UpdatedDate      DATETIME                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                                    PHẦN 2: HỆ THỐNG (2 BẢNG)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐      ┌──────────────────────────────────────────────────┐
+│          Configs (Cấu hình)                 │      │              Banners (Banner quảng cáo)          │
+├─────────────────────────────────────────────┤      ├──────────────────────────────────────────────────┤
+│ 🔑 Id            INT PK                     │      │ 🔑 BannerId       INT PK                         │
+│    GmailAccount  NVARCHAR(100)              │      │    Title          NVARCHAR(500)                  │
+│    GmailPassword NVARCHAR(100)              │      │    Description    NVARCHAR(MAX)                  │
+│    Port          INT                        │      │    ImageUrl       NVARCHAR(1000)                 │
+│    SMTP          NVARCHAR(100)              │      │    LinkUrl        NVARCHAR(1000)                 │
+│    CompanyName   NVARCHAR(500)              │      │    TargetType     NVARCHAR(20)                   │
+└─────────────────────────────────────────────┘      │    Position       NVARCHAR(50)                   │
+                                                     │    DisplayOrder   INT                            │
+                                                     │    StartDate      DATETIME2                      │
+                                                     │    EndDate        DATETIME2                      │
+                                                     │    IsActive       BIT                            │
+                                                     │    ViewCount      INT                            │
+                                                     │    ClickCount     INT                            │
+                                                     │    CreatedDate    DATETIME2                      │
+                                                     └──────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                                    PHẦN 3: SẢN PHẨM (2 BẢNG)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────┐
+│    ProductCategories (Danh mục sản phẩm)    │
+├─────────────────────────────────────────────┤
+│ 🔑 CategoryId          INT (PK)             │
+│    CategoryName        NVARCHAR(200)        │
+│    CategoryCode        NVARCHAR(50) DUY NHẤT│
+│                                             │
+│ ⚡ NODE PATTERN (giống SponsorNode)         │
+│    ParentCategoryId    INT (chỉ reference)  │
+│    CategoryNode        NVARCHAR(200)        │
+│                        ← "001", "001.001"   │
+│    Floor               INT                  │
+│                        ← Cấp độ (0,1,2...)  │
+│                                             │
+│    Description         NVARCHAR(MAX)        │
+│    Icon                NVARCHAR(500)        │
+│    DisplayOrder        INT                  │
+│    IsActive            BIT                  │
+│    CreatedDate         DATETIME             │
+└─────────────────────────────────────────────┘
+                    ↓
+                    ↓ (CategoryNode)
+                    ↓
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│                             Products (Sản phẩm - ĐƠN GIẢN HÓA)                               │
+├──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 🔑 ProductId           INT (PK)                                                              │
+│    ProductCode         NVARCHAR(50) DUY NHẤT                                                 │
+│    ProductName         NVARCHAR(500)                                                         │
+│                                                                                              │
+│ ⚡ NODE PATTERN (không dùng CategoryId để query)                                             │
+│    CategoryId          INT (chỉ reference)                                                   │
+│    CategoryNode        NVARCHAR(200) NOT NULL  ← Copy từ ProductCategories.CategoryNode     │
+│                                                                                              │
+│ 📝 Mô tả                                                                                     │
+│    Description         NVARCHAR(MAX)                                                         │
+│    ShortDescription    NVARCHAR(1000)                                                        │
+│                                                                                              │
+│ 💰 Giá cả                                                                                    │
+│    Price               DECIMAL(18,2)     ← Giá gốc                                           │
+│    SalePrice           DECIMAL(18,2)     ← Giá khuyến mãi                                    │
+│    CostPrice           DECIMAL(18,2)     ← Giá vốn                                           │
+│                                                                                              │
+│ 📅 Trả góp                                                                                   │
+│    InstallmentPrice    DECIMAL(18,2)     ← Giá trả góp hàng tháng                            │
+│    InstallmentMonths   INT               ← Số tháng (6, 12, 24, 36...)                       │
+│    IsInstallment       BIT               ← Có hỗ trợ trả góp?                                │
+│    MinDownPaymentPercent INT (DEFAULT 40) ← % trả trước tối thiểu                            │
+│    MaxDownPaymentPercent INT (DEFAULT 60) ← % trả trước tối đa                               │
+│                                                                                              │
+│ ⭐ Đổi điểm                                                                                   │
+│    PointsPrice         INT               ← Giá bằng điểm                                     │
+│    IsPointsExchange    BIT               ← Có hỗ trợ đổi điểm?                               │
+│                                                                                              │
+│ 📦 Giá sỉ                                                                                    │
+│    WholesalePrice      DECIMAL(18,2)     ← Giá sỉ                                            │
+│    MinWholesaleQty     INT               ← Số lượng tối thiểu mua sỉ                         │
+│    IsWholesale         BIT               ← Có bán sỉ?                                        │
+│                                                                                              │
+│ 🖼️ Hình ảnh (Đơn giản - Không có bảng riêng)                                                │
+│    MainImage           NVARCHAR(1000)                                                        │
+│    Image2              NVARCHAR(1000)                                                        │
+│    Image3              NVARCHAR(1000)                                                        │
+│    Image4              NVARCHAR(1000)                                                        │
+│    Image5              NVARCHAR(1000)                                                        │
+│                                                                                              │
+│ 🎨 Thuộc tính (JSON - Không có bảng riêng)                                                   │
+│    Attributes          NVARCHAR(MAX)     ← {"color":["Đỏ","Xanh"], "size":["M","L"]}        │
+│                                                                                              │
+│ 📊 Kho & Thông tin                                                                           │
+│    StockQty            INT                                                                   │
+│    Unit                NVARCHAR(50)                                                          │
+│    Brand               NVARCHAR(200)                                                         │
+│    Warranty            NVARCHAR(200)                                                         │
+│    Weight              DECIMAL(18,2)                                                         │
+│    ViewCount           INT                                                                   │
+│    SoldCount           INT                                                                   │
+│                                                                                              │
+│ ✅ Trạng thái                                                                                │
+│    IsActive            BIT                                                                   │
+│    IsFeatured          BIT                                                                   │
+│    IsHot               BIT                                                                   │
+│    IsNew               BIT                                                                   │
+│                                                                                              │
+│    CreatedDate         DATETIME                                                             │
+│    UpdatedDate         DATETIME                                                             │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                                  PHẦN 4: THƯƠNG MẠI ĐIỆN TỬ (4 BẢNG)
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+        Sản phẩm ───→ Giỏ hàng              Hóa đơn ───→ Chi tiết hóa đơn
+                ↓                                   ↓
+                                                    ↓
+                                              Lịch trả góp
+
+┌──────────────────────────────┐   ┌─────────────────────────────────────────────────────────┐
+│       Cart (Giỏ hàng)        │   │              Invoices (Hóa đơn)                         │
+├──────────────────────────────┤   ├─────────────────────────────────────────────────────────┤
+│ 🔑 CartId       INT (PK)     │   │ 🔑 InvoiceId         INT (PK)                           │
+│    UserId       NVARCHAR(128)│   │    InvoiceCode       NVARCHAR(50) DUY NHẤT              │
+│    ProductId    INT          │   │    UserId            NVARCHAR(128)                      │
+│                              │   │                                                         │
+│ 📦 Thông tin sản phẩm        │   │ 📋 Loại hóa đơn (BẮT BUỘC)                               │
+│    ProductName  NVARCHAR(500)│   │    InvoiceType       NVARCHAR(20) NOT NULL              │
+│    ProductCode  NVARCHAR(50) │   │                      (tragop, doidiem, giasi)           │
+│    ProductImage NVARCHAR(1000│   │                                                         │
+│    Price        DECIMAL(18,2)│   │ 👤 Thông tin khách hàng                                  │
+│                              │   │    CustomerName      NVARCHAR(200)                      │
+│ 🔢 Số lượng                  │   │    CustomerPhone     NVARCHAR(20)                       │
+│    Quantity     INT          │   │    CustomerEmail     NVARCHAR(256)                      │
+│    TotalPrice   DECIMAL(18,2)│   │    ShippingAddress   NVARCHAR(500)                      │
+│                              │   │    Ward              NVARCHAR(100)                      │
+│ 🎨 Thuộc tính                 │   │    District          NVARCHAR(100)                      │
+│    SelectedAttributes        │   │    City              NVARCHAR(100)                      │
+│                NVARCHAR(MAX) │   │                                                         │
+│                              │   │ 💰 Giá cả                                                │
+│ 🏷️ Loại giỏ hàng (BẮT BUỘC) │   │    SubTotal          DECIMAL(18,2)                      │
+│    CartType     NVARCHAR(20) │   │    ShippingFee       DECIMAL(18,2)                      │
+│         NOT NULL             │   │    Discount          DECIMAL(18,2)                      │
+│    CreatedDate  DATETIME     │   │    TotalAmount       DECIMAL(18,2)                      │
+│    UpdatedDate  DATETIME     │   │                                                         │
+└──────────────────────────────┘   │ 📅 Thông tin trả góp (nếu là trả góp)                    │
+                                   │    InstallmentMonths INT                                │
+                                   │    MonthlyPayment    DECIMAL(18,2)                      │
+                                   │    DownPayment       DECIMAL(18,2)                      │
+                                   │                                                         │
+                                   │ ⭐ Điểm (nếu đổi điểm)                                   │
+                                   │    PointsUsed        INT                                │
+                                   │                                                         │
+                                   │ 💳 Thanh toán                                            │
+                                   │    PaymentMethod     NVARCHAR(50)                       │
+                                   │    PaymentStatus     NVARCHAR(50)                       │
+                                   │    PaidAmount        DECIMAL(18,2)                      │
+                                   │                                                         │
+                                   │ 📦 Trạng thái đơn hàng                                   │
+                                   │    OrderStatus       NVARCHAR(50)                       │
+                                   │                                                         │
+                                   │ 🚚 Giao hàng                                             │
+                                   │    ShippingProvider  NVARCHAR(100)                      │
+                                   │    TrackingNumber    NVARCHAR(100)                      │
+                                   │    ShippedDate       DATETIME                           │
+                                   │    DeliveredDate     DATETIME                           │
+                                   │                                                         │
+                                   │ 📝 Ghi chú                                               │
+                                   │    CustomerNote      NVARCHAR(MAX)                      │
+                                   │    AdminNote         NVARCHAR(MAX)                      │
+                                   │                                                         │
+                                   │    CreatedDate       DATETIME                           │
+                                   │    UpdatedDate       DATETIME                           │
+                                   │    CreatedBy         NVARCHAR(128)                      │
+                                   │    UpdatedBy         NVARCHAR(128)                      │
+                                   └─────────────────────────────────────────────────────────┘
+                                              ↓                        ↓
+                                              ↓ (InvoiceId)            ↓ (InvoiceId)
+                                              ↓                        ↓
+                      ┌───────────────────────────────────┐   ┌──────────────────────────────────┐
+                      │   InvoiceProducts                 │   │     Installments                 │
+                      │   (Chi tiết hóa đơn)              │   │     (Lịch trả góp)               │
+                      ├───────────────────────────────────┤   ├──────────────────────────────────┤
+                      │ 🔑 InvoiceProductId  INT (PK)     │   │ 🔑 InstallmentId    INT (PK)     │
+                      │    InvoiceId         INT          │   │    InvoiceId        INT          │
+                      │    ProductId         INT          │   │    UserId           NVARCHAR(128)│
+                      │                                   │   │                                  │
+                      │ 📦 Thông tin sản phẩm (lưu lại)   │   │ 📅 Kỳ trả góp                     │
+                      │    ProductCode       NVARCHAR(50) │   │    InstallmentNumber    INT      │
+                      │    ProductName       NVARCHAR(500)│   │    TotalInstallments    INT      │
+                      │    ProductImage      NVARCHAR(1000│   │                                  │
+                      │                                   │   │ 💰 Số tiền                        │
+                      │ 💰 Giá cả                          │   │    Amount            DECIMAL(18,2│
+                      │    Price             DECIMAL(18,2)│   │    LateFee           DECIMAL(18,2│
+                      │    Quantity          INT          │   │    PaidAmount        DECIMAL(18,2│
+                      │    TotalPrice        DECIMAL(18,2)│   │                                  │
+                      │                                   │   │ 📅 Ngày hạn                       │
+                      │ 🎨 Thuộc tính đã chọn              │   │    DueDate           DATETIME    │
+                      │    SelectedAttributes             │   │    PaidDate          DATETIME    │
+                      │                      NVARCHAR(MAX)│   │                                  │
+                      │                                   │   │ ✅ Trạng thái                     │
+                      │ ⭐ Điểm                            │   │    Status            NVARCHAR(50)│
+                      │    PointsUsed        INT          │   │                                  │
+                      │                                   │   │ 💳 Thanh toán                     │
+                      │    CreatedDate       DATETIME     │   │    PaymentMethod     NVARCHAR(50)│
+                      └───────────────────────────────────┘   │    TransactionRef    NVARCHAR(200│
+                                                              │                                  │
+                                                              │    Note              NVARCHAR(MAX│
+                                                              │    CreatedDate       DATETIME    │
+                                                              │    UpdatedDate       DATETIME    │
+                                                              └──────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                                         TÓM TẮT QUAN HỆ
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+XÁC THỰC:
+AspNetRoles (1) ─────→ (N) AspNetUserRoles ←───── (N) AspNetUsers (1)
+AspNetUsers (1) ─────→ (N) AspNetUserClaims
+AspNetUsers (1) ─────→ (N) AspNetUserLogins
+AspNetUsers (1) ─────→ (N) AspNetUserTokens
+AspNetUsers (1) ─────→ (N) UserLoginHistory
+AspNetUsers (1) ─────→ (1) UserKYC
+AspNetUsers (1) ─────→ (N) UserBalances
+AspNetUsers (1) ─────→ (N) UserTransactions
+AspNetUsers (1) ─────→ (N) AspNetUsers (Tự liên kết qua SponsorId - Cây giới thiệu)
+
+SẢN PHẨM:
+ProductCategories (1) ─────→ (N) Products
+ProductCategories (1) ─────→ (N) ProductCategories (Tự liên kết - Phân cấp danh mục)
+
+THƯƠNG MẠI ĐIỆN TỬ:
+Products (1) ─────→ (N) Cart
+Products (1) ─────→ (N) InvoiceProducts
+AspNetUsers (1) ─────→ (N) Cart
+AspNetUsers (1) ─────→ (N) Invoices
+Invoices (1) ─────→ (N) InvoiceProducts
+Invoices (1) ─────→ (N) Installments
+AspNetUsers (1) ─────→ (N) Installments
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+                                            GHI CHÚ
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+✅ KHÔNG CÓ RÀNG BUỘC KHÓA NGOẠI - Tất cả quan hệ là "liên kết mềm" (chỉ lưu ID, không ràng buộc)
+
+✅ TỔNG CỘNG: 18 BẢNG
+   • Người dùng & Xác thực: 10 bảng
+   • Hệ thống: 2 bảng
+   • Sản phẩm: 2 bảng
+   • Thương mại điện tử: 4 bảng
+
+✅ CẤU TRÚC ĐƠN GIẢN HÓA:
+   • Bảng Products bao gồm ảnh (MainImage, Image2-5) - Không có bảng ProductImages riêng
+   • Bảng Products bao gồm thuộc tính dạng JSON - Không có bảng ProductAttributes riêng
+   • Dùng Invoices thay Orders (tên linh hoạt hơn)
+   • Dùng InvoiceProducts thay OrderItems
+
+⚠️ WEBSITE CHỈ CÓ 3 LOẠI GIAO DỊCH (KHÔNG CÓ MUA BÁN THÔNG THƯỜNG):
+   1. TRẢ GÓP (Installment) - IsInstallment = 1
+   2. ĐỔI ĐIỂM (Points Exchange) - IsPointsExchange = 1
+   3. GIÁ SỈ (Wholesale) - IsWholesale = 1
+   
+   → Mỗi sản phẩm PHẢI có ít nhất 1 trong 3 flags = 1
+   → Một sản phẩm có thể hỗ trợ cả 3 loại (vừa trả góp, vừa đổi điểm, vừa giá sỉ)
+
+✅ TRẢ GÓP - PHẦN TRĂM TRẢ TRƯỚC:
+   • MinDownPaymentPercent: Tối thiểu phải trả trước (mặc định: 40%)
+   • MaxDownPaymentPercent: Tối đa được trả trước (mặc định: 60%)
+   
+   • HẦU HẾT SẢN PHẨM: Min=40%, Max=60%
+     → Khách chọn: 40%, 50%, 60%
+   
+   • SẢN PHẨM ĐẶC BIỆT: Min=20%, Max=50%
+     → Khách chọn: 20%, 30%, 40%, 50% (giới hạn tối đa 50%)
+   
+   • Ví dụ thực tế:
+     - iPhone 15 Pro (đặc biệt): Min=20%, Max=50% → Button: "ĐĂNG KÝ TRẢ GÓP (Tối đa 50%)"
+     - Samsung S23 Ultra (thông thường): Min=40%, Max=60% → Button: "ĐĂNG KÝ TRẢ GÓP"
+     - MacBook Pro (thông thường): Min=40%, Max=60% → Button: "ĐĂNG KÝ TRẢ GÓP"
+
+✅ BẢNG INSTALLMENTS - Quản lý lịch trả góp chi tiết:
+   • Liên kết với InvoiceId (KHÔNG phải OrderId)
+   • Mỗi kỳ trả góp = 1 dòng
+   • Đơn trả góp 24 tháng = 24 dòng trong Installments
+   • Theo dõi: DueDate (Ngày đến hạn), PaidDate (Ngày trả), Status (Trạng thái), LateFee (Phí trễ)
+
+✅ THUỘC TÍNH JSON - Thuộc tính sản phẩm lưu dạng JSON trong Products.Attributes
+   Ví dụ: {"color":["Đỏ","Xanh","Vàng"], "size":["S","M","L","XL"]}
+
+✅ BẢNG CART - Giỏ hàng BẮT BUỘC phải có loại (BẮT BUỘC):
+   • CartType (NOT NULL): tragop, doidiem, giasi
+   • KHÔNG CÓ 'normal' - website này không có mua bán thông thường
+
+✅ CHỈ MỤC (INDEXES) - ⚡ TỐI ÁU VỚI NODE PATTERN:
+   • ProductCategories: CategoryNode+IsActive, CreatedDate DESC
+   • Products: CategoryNode+IsActive+CreatedDate DESC, IsInstallment+IsActive+CreatedDate DESC,
+              IsPointsExchange+IsActive+CreatedDate DESC, IsWholesale+IsActive+CreatedDate DESC,
+              IsFeatured+IsActive, UpdatedDate DESC
+   • Cart: UserId+CartType+CreatedDate DESC, ProductId, UpdatedDate DESC
+   • Invoices: UserId+InvoiceType+CreatedDate DESC, UserId+OrderStatus+CreatedDate DESC,
+              OrderStatus+CreatedDate DESC, PaymentStatus+CreatedDate DESC,
+              UpdatedDate DESC, ShippedDate DESC, DeliveredDate DESC
+   • InvoiceProducts: InvoiceId, ProductId+CreatedDate DESC
+   • Installments: InvoiceId+InstallmentNumber, UserId+Status+DueDate, Status+DueDate,
+                  DueDate, PaidDate DESC, CreatedDate DESC, UpdatedDate DESC
+   
+   ⚠️ LƯU Ý: Thứ tự columns trong index PHẢI MATCH với thứ tự trong WHERE clause!
+
+✅ TƯƠNG THÍCH ASP.NET IDENTITY:
+   • AspNetUsers, AspNetRoles, AspNetUserRoles theo chuẩn schema
+   • Tương thích với ASP.NET Identity Framework
+   • Hỗ trợ đăng nhập ngoài, claims, tokens, 2FA
+
+✅ HỆ THỐNG GIỚI THIỆU (REFERRAL):
+   • SponsorId: Liên kết đến user cha (người giới thiệu)
+   • SponsorNode: Vị trí node cây nhị phân (vd: "root-0-1-2")
+   • SponsorFloor: Tầng trong cây giới thiệu
+   • ReferralCode: Mã giới thiệu duy nhất cho mỗi user
+
+⚡ NODE PATTERN - TỐI ÁU QUERY (giống SponsorNode):
+   • ProductCategories có CategoryNode + Floor
+   • Products có CategoryNode (copy từ ProductCategories)
+   • Query: WHERE CategoryNode LIKE '001%' lấy tất cả sản phẩm trong danh mục + con cháu
+   • Lợi ích:
+     - Siêu nhanh với index
+     - Chỉ 1 query, không cần JOIN
+     - Không cần recursive query
+   • Ví dụ:
+     - Danh mục "Điện thoại": CategoryNode = "001"
+     - Danh mục con "iPhone": CategoryNode = "001.001"
+     - Query: WHERE CategoryNode LIKE '001%' → Lấy cả "Điện thoại" + "iPhone"
+
+✅ XÁC MINH DANH TÍNH (KYC):
+   • Đầy đủ trường thông tin định danh
+   • Upload tài liệu (Mặt trước, Mặt sau, Chân dung)
+   • Theo dõi trạng thái (Chờ duyệt, Đã duyệt, Từ chối)
+
+═══════════════════════════════════════════════════════════════════════════════════════════════════════════

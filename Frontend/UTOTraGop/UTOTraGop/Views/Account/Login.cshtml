@@ -1,0 +1,121 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="main-login">
+    <section class="vh-100 bg-image">
+        <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+            <div class="container h-100">
+                <div class="row d-flex justify-content-start align-items-start h-100">
+                    <div class="main-login-wrapper col-12 col-md-9 col-lg-6 col-xl-5" style="margin-top: 100px;">
+                        <div class="card card-bg" style="border-radius: 15px;">
+                            <div class="card-body card-bg-form text-center">
+                                <img src="~/Content/images/logo-white.png" class="img-fluid w-50 my-3" alt="">
+                                
+                                @* Error message from Controller *@
+                                @if (ViewBag.Error != null)
+                                {
+                                    <div class="alert alert-danger">@ViewBag.Error</div>
+                                }
+                                @if (TempData["SuccessMessage"] != null)
+                                {
+                                    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                                }
+                                
+                                @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "mx-1 mt-2 mx-md-4 login", @id = "formLogin" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-user fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="text" 
+                                                   name="UserName" 
+                                                   class="form-control text-start" 
+                                                   placeholder="Tên đăng nhập" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   id="form3Example1c" 
+                                                   required />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex flex-row align-items-center mb-3 form-input-custom">
+                                        <i class="fas fa-lock fa-lg me-3 fa-fw"></i>
+                                        <div class="form-outline flex-fill mb-0">
+                                            <input type="password" 
+                                                   name="Password" 
+                                                   class="form-control text-start" 
+                                                   placeholder="Mật khẩu" 
+                                                   style="text-align: left !important; padding-left: 15px !important;"
+                                                   id="form3Example4c" 
+                                                   required />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col d-flex justify-content-center">
+                                            <div class="form-check">
+                                                <input type="checkbox" name="RememberMe" value="true" class="form-check-input" id="form2Example31" checked="checked" />
+                                                <label class="form-check-label" for="form2Example31">Ghi nhớ đăng nhập</label>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <a style="color: white;" href="@Url.Action("ForgotPassword", "Account")">Quên mật khẩu?</a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between w-100">
+                                        <div class="d-flex justify-content-center mx-2 mb-3 mb-lg-4">
+                                            <a href="@Url.Action("Register", "Account")" class="btn btn-gradient-modal-signin w-100">
+                                                ĐĂNG KÝ
+                                            </a>
+                                        </div>
+                                        <div class="d-flex justify-content-center mx-2 mb-3 mb-lg-4">
+                                            <button type="submit" class="btn btn-gradient-modal-login w-100">ĐĂNG NHẬP</button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Styles {
+    <style>
+        /* TĂNG KHOẢNG CÁCH giữa icon và input */
+        .main-login .form-input-custom .fa {
+            margin-right: 15px !important;
+        }
+        
+        /* CĂN LỀ TRÁI cho tất cả input - QUAN TRỌNG */
+        .main-login .form-input-custom input.form-control,
+        .main-login input.form-control,
+        .card-bg-form input.form-control {
+            text-align: left !important;
+            padding-left: 15px !important;
+            direction: ltr !important;
+        }
+        
+        /* Placeholder căn trái */
+        .main-login .form-input-custom input.form-control::placeholder,
+        .main-login input.form-control::placeholder,
+        .card-bg-form input.form-control::placeholder {
+            text-align: left !important;
+        }
+        
+        /* Form outline căn trái */
+        .form-outline {
+            text-align: left !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/Content/js/jquery.validate.min.js"></script>
+    <script src="~/Content/js/jquery.validate.unobtrusive.min.js"></script>
+}

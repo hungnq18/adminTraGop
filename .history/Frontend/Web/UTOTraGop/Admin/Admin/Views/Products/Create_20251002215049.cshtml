@@ -1,0 +1,121 @@
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+}
+
+<div class="add-product-container">
+    <h2 class="page-title">Thêm sản phẩm</h2>
+    
+    <form id="addProductForm" class="product-form" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        
+        <div class="form-group-custom">
+            <label for="productName">Tên sản phẩm</label>
+            <input type="text" class="form-control" id="productName" name="productName" required />
+        </div>
+        
+        <div class="form-group-custom">
+            <label for="productSKU">Mã sản phẩm (SKU)</label>
+            <input type="text" class="form-control" id="productSKU" name="productSKU" placeholder="Bỏ trống để tạo tự động" />
+        </div>
+        
+        <div class="form-group-custom">
+            <label for="productPrice">Giá</label>
+            <input type="number" class="form-control" id="productPrice" name="productPrice" min="0" step="1000" required />
+        </div>
+        
+        <div class="form-group-custom">
+            <label for="productNote">Ghi chú</label>
+            <textarea class="form-control" id="productNote" name="productNote" rows="3"></textarea>
+        </div>
+        
+        <div class="form-group-custom">
+            <label for="productImage">Ảnh sản phẩm</label>
+            <div class="custom-file-input">
+                <input type="file" class="form-control-file" id="productImage" name="productImage" accept="image/*" />
+                <label class="file-label" for="productImage">
+                    <span class="file-button">Choose File</span>
+                    <span class="file-name">No file chosen</span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="form-group-custom">
+            <label for="productDescription">Mô tả sản phẩm</label>
+            <textarea id="productDescription" name="productDescription"></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Lưu sản phẩm
+            </button>
+            <a href="@Url.Action("Index", "Products")" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Hủy
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <!-- TinyMCE Editor -->
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        // Initialize TinyMCE
+        tinymce.init({
+            selector: '#productDescription',
+            height: 400,
+            menubar: true,
+            plugins: [
+                'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            ],
+            toolbar: 'undo redo | formatselect | bold italic underline strikethrough | ' +
+                'alignleft aligncenter alignright alignjustify | ' +
+                'bullist numlist outdent indent | removeformat | image link | code',
+            content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; }',
+            language: 'vi',
+            branding: false,
+            promotion: false
+        });
+        
+        // Custom file input display
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            var fileName = e.target.files[0]?.name || 'No file chosen';
+            document.querySelector('.file-name').textContent = fileName;
+        });
+        
+        // Form submission
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get TinyMCE content
+            var description = tinymce.get('productDescription').getContent();
+            
+            // Here you would normally send the data to the server
+            var formData = new FormData(this);
+            formData.set('productDescription', description);
+            
+            // Example AJAX call
+            $.ajax({
+                url: '@Url.Action("Create", "Products")',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response) {
+                    if (response.success) {
+                        toastr.success('Thêm sản phẩm thành công!');
+                        setTimeout(function() {
+                            window.location.href = '@Url.Action("Index", "Products")';
+                        }, 1500);
+                    } else {
+                        toastr.error(response.message || 'Có lỗi xảy ra');
+                    }
+                },
+                error: function() {
+                    toastr.error('Có lỗi xảy ra khi thêm sản phẩm');
+                }
+            });
+        });
+    </script>
+}
